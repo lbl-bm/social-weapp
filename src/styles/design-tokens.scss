@@ -1,0 +1,137 @@
+/**
+ * 设计令牌 Design Tokens
+ * Taro 会自动将 px 转换为 rpx（1:2）
+ */
+
+// 颜色系统
+// 背景色
+$color-bg: #ffffff;
+$color-bg-muted: #f7f8fa;
+$color-bg-secondary: #f2f3f5;
+
+// 文字颜色
+$color-text: #000000;
+$color-text-secondary: #666666;
+$color-text-muted: #999999;
+$color-text-placeholder: #cccccc;
+
+// 主题色
+$color-primary: #000000;
+$color-primary-light: #333333;
+$color-primary-lighter: #666666;
+
+// 按钮颜色
+$color-button-primary: #000000;
+$color-button-secondary: #f0f0f0;
+
+// 边框颜色
+$color-border: #e8e8e8;
+$color-border-light: #f0f0f0;
+
+// 功能色
+$color-success: #52c41a;
+$color-warning: #faad14;
+$color-error: #ff4d4f;
+$color-info: #1890ff;
+
+// 字体系统
+// 字体大小
+$font-size-xs: 20px;
+$font-size-sm: 22px;
+$font-size-base: 24px;
+$font-size-md: 26px;
+$font-size-lg: 28px;
+$font-size-xl: 32px;
+$font-size-2xl: 36px;
+$font-size-3xl: 40px;
+$font-size-4xl: 48px;
+$font-size-5xl: 56px;
+
+// 字重
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// 行高
+$line-height-tight: 1.2;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.8;
+
+
+// 间距系统（8pt 网格）
+$space-2: 4px;
+$space-4: 8px;
+$space-6: 12px;
+$space-8: 16px;
+$space-10: 20px;
+$space-12: 24px;
+$space-16: 32px;
+$space-20: 40px;
+$space-24: 48px;
+$space-28: 56px;
+$space-32: 64px;
+$space-40: 80px;
+$space-48: 96px;
+$space-64: 128px;
+
+// 圆角系统
+$radius-none: 0;
+$radius-xs: 8px;
+$radius-sm: 16px;
+$radius-md: 24px;
+$radius-lg: 32px;
+$radius-xl: 48px;
+$radius-2xl: 64px;
+$radius-round: 9999px;
+
+// 阴影系统
+$shadow-none: none;
+$shadow-xs: 0 2px 4px rgba(0, 0, 0, 0.02);
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.04);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+$shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.12);
+
+// 卡片阴影
+$shadow-card: $shadow-md;
+$shadow-card-hover: $shadow-lg;
+
+// 尺寸系统
+// 头像尺寸
+$avatar-xs: 48px;
+$avatar-sm: 64px;
+$avatar-md: 80px;
+$avatar-lg: 112px;
+$avatar-xl: 140px;
+
+// 图标尺寸
+$icon-xs: 16px;
+$icon-sm: 20px;
+$icon-md: 24px;
+$icon-lg: 32px;
+$icon-xl: 40px;
+
+// 按钮高度
+$button-height-sm: 56px;
+$button-height-md: 72px;
+$button-height-lg: 88px;
+
+// 输入框高度
+$input-height-sm: 56px;
+$input-height-md: 72px;
+$input-height-lg: 88px;
+
+// 过渡动画
+$transition-fast: 0.15s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Z-index 层级
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;

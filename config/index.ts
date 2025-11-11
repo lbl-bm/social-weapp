@@ -1,0 +1,76 @@
+// Taro 项目主配置文件
+import { defineConfig } from '@tarojs/cli'
+
+export default defineConfig({
+  projectName: 'heartWall-weapp',
+  date: '2025-11-11',
+  designWidth: 750,
+  deviceRatio: {
+    640: 2.34 / 2,
+    750: 1,
+    828: 1.81 / 2,
+  },
+  sourceRoot: 'src',
+  outputRoot: 'dist',
+  // 框架与插件配置
+  plugins: ['@tarojs/plugin-framework-react'],
+  framework: 'react',
+  compiler: 'webpack5',
+  cache: { enable: true },
+  alias: {
+    '@': 'src',
+  },
+  // 小程序端构建配置
+  mini: {
+    webpackChain(chain) {
+      // 修复 Webpack 5 在小程序中的运行时问题
+      chain.optimization.runtimeChunk({
+        name: 'runtime'
+      })
+      chain.merge({
+        output: {
+          globalObject: 'wx'
+        }
+      })
+    },
+    postcss: {
+      pxtransform: {
+        enable: true,
+        config: {},
+      },
+      cssModules: {
+        enable: true,
+        config: {
+          namingPattern: 'module',
+          generateScopedName: '[name]__[local]___[hash:base64:5]',
+        },
+      },
+    },
+    // 配置 Sass 别名解析
+    sassLoaderOption: {
+      additionalData: `$prefix: '@/';`,
+      sassOptions: {
+        includePaths: [process.cwd() + '/src']
+      }
+    },
+  },
+  // H5 端构建配置（可用于本地浏览器调试）
+  h5: {
+    publicPath: '/',
+    staticDirectory: 'static',
+    esnextModules: ['@tarojs/components'],
+    postcss: {
+      autoprefixer: {
+        enable: true,
+        config: {},
+      },
+      cssModules: {
+        enable: true,
+        config: {
+          namingPattern: 'module',
+          generateScopedName: '[name]__[local]___[hash:base64:5]',
+        },
+      },
+    },
+  },
+})

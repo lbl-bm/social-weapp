@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    // 目标与模块设置，遵循 Taro 推荐
+    "target": "ES2017",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+
+    // JSX 交由 Babel 处理，避免 react/jsx-runtime 解析报错
+    "jsx": "preserve",
+
+    // 严格模式与常用编译选项
+    "strict": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+
+    // 仅类型检查，不输出编译产物，避免覆盖 JS 输入文件
+    "noEmit": true,
+
+    // 类型库（不包含 @tarojs/taro，依赖包自身类型在使用时会解析）
+    "types": ["node", "react", "react-dom"],
+    "lib": ["ES2017", "DOM"]
+  },
+  // 仅包含源码与 Taro 配置
+  "include": ["src", "config/**/*.ts"],
+  // 排除构建输出与临时目录以及 JS 配置文件
+  "exclude": ["node_modules", "dist", ".temp", "babel.config.js"]
+}
