@@ -1,1 +1,0 @@
-// Wall 的 Model

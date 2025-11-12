@@ -32,7 +32,7 @@ lerna-debug.log*
 .cache
 .eslintcache
 .stylelintcache
-
+.bmad-core
 *.md
 
 # 微信小程序

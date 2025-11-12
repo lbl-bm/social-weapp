@@ -1,7 +1,4 @@
-/**
- * 设计令牌 Design Tokens
- * Taro 会自动将 px 转换为 rpx（1:2）
- */
+// 设计令牌 - 精简版
 
 // 颜色系统
 // 背景色
@@ -16,26 +13,40 @@ $color-text-muted: #999999;
 $color-text-placeholder: #cccccc;
 
 // 主题色
-$color-primary: #000000;
-$color-primary-light: #333333;
-$color-primary-lighter: #666666;
+$color-primary: #FF6B6B;
+$color-primary-light: #FFE5E5;
+$color-primary-dark: #E55C5C;
 
 // 按钮颜色
-$color-button-primary: #000000;
+$color-button-primary: #FF6B6B;
 $color-button-secondary: #f0f0f0;
+$color-button-disabled: #f7f8fa;
 
 // 边框颜色
 $color-border: #e8e8e8;
 $color-border-light: #f0f0f0;
+$color-border-muted: #f7f8fa;
 
 // 功能色
-$color-success: #52c41a;
+$color-success: #17bf63;
 $color-warning: #faad14;
-$color-error: #ff4d4f;
-$color-info: #1890ff;
+$color-error: #f91880;
+$color-info: #1da1f2;
+
+// 社交特定颜色
+$color-like: #f91880;
+$color-retweet: #17bf63;
+$color-comment: #1da1f2;
+$color-share: #657786;
+
+// 通知类型标识色
+$color-notification-follow: #1da1f2;
+$color-notification-like: #f91880;
+$color-notification-comment: #7f5af0;
+$color-notification-bookmark: #f7b955;
+$color-notification-share: #17bf63;
 
 // 字体系统
-// 字体大小
 $font-size-xs: 20px;
 $font-size-sm: 22px;
 $font-size-base: 24px;
@@ -58,8 +69,7 @@ $line-height-tight: 1.2;
 $line-height-normal: 1.5;
 $line-height-relaxed: 1.8;
 
-
-// 间距系统（8pt 网格）
+// 间距系统
 $space-2: 4px;
 $space-4: 8px;
 $space-6: 12px;
@@ -74,6 +84,14 @@ $space-32: 64px;
 $space-40: 80px;
 $space-48: 96px;
 $space-64: 128px;
+
+// 社交应用特定间距
+$space-post-inner: $space-8;
+$space-post-meta: $space-6;
+$space-action-buttons: $space-6;
+$space-notification-item: $space-8;
+$space-notification-avatar: $space-6;
+$space-notification-content: $space-4;
 
 // 圆角系统
 $radius-none: 0;
@@ -93,9 +111,11 @@ $shadow-md: 0 4px 16px rgba(0, 0, 0, 0.04);
 $shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
 $shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.12);
 
-// 卡片阴影
-$shadow-card: $shadow-md;
-$shadow-card-hover: $shadow-lg;
+// 社交应用特定阴影
+$shadow-card: $shadow-sm;
+$shadow-card-hover: $shadow-md;
+$shadow-header: $shadow-xs;
+$shadow-elevated: $shadow-md;
 
 // 尺寸系统
 // 头像尺寸
@@ -122,10 +142,26 @@ $input-height-sm: 56px;
 $input-height-md: 72px;
 $input-height-lg: 88px;
 
+// 社交应用特定尺寸
+$post-max-width: 720px;
+$image-ratio: 1;
+$tab-height: 88px;
+$navbar-height: 100px;
+$notification-avatar-size: $avatar-sm;
+$notification-item-height: 140px;
+$preview-image-size: 100px;
+$badge-size: 40px;
+$badge-min-width: 40px;
+
 // 过渡动画
 $transition-fast: 0.15s ease;
 $transition-base: 0.3s ease;
 $transition-slow: 0.5s ease;
+
+// 社交应用特定过渡
+$transition-press: 0.08s ease;
+$transition-slide: 0.2s ease;
+$transition-fade: 0.15s ease;
 
 // Z-index 层级
 $z-index-dropdown: 1000;
@@ -135,3 +171,10 @@ $z-index-modal-backdrop: 1040;
 $z-index-modal: 1050;
 $z-index-popover: 1060;
 $z-index-tooltip: 1070;
+
+// 社交应用特定Z-index
+$z-index-header: 100;
+$z-index-tabs: 200;
+$z-index-notification-badge: 300;
+$z-index-floating: 900;
+$z-index-action-sheet: 1045;
