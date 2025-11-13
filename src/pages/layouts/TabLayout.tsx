@@ -1,24 +1,22 @@
 // 底部标签导航布局组件
-import React, { ReactNode } from 'react'
+import React, { ReactNode, useEffect } from 'react'
 import { View, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
+import BottomTabBar from '../../components/BottomTabBar'
 
 interface TabLayoutProps {
   children: ReactNode
-  activeTab?: 'home' | 'wall'
+  activeTab?: 'discover' | 'activities' | 'notifications' | 'profile' | 'home' | 'wall'
 }
 
 /**
  * 底部标签导航布局
  * 当前隐藏了tab栏，但保留结构以便后续启用
  */
-export default function TabLayout({ children, activeTab = 'home' }: TabLayoutProps) {
-  // 处理tab切换
-  const handleTabChange = (e: any) => {
-    const { index } = e.detail
-    const tabs = ['/pages/home/index', '/pages/wall/index']
-    Taro.switchTab({ url: tabs[index] })
-  }
+export default function TabLayout({ children, activeTab = 'discover' }: TabLayoutProps) {
+  useEffect(() => {
+    Taro.hideTabBar({})
+  }, [])
 
   return React.createElement(
     View,
@@ -29,33 +27,6 @@ export default function TabLayout({ children, activeTab = 'home' }: TabLayoutPro
       { className: 'tab-layout-content' },
       children
     ),
-    // 底部标签栏（当前隐藏，使用自定义view代替不存在的TabBar）
-    React.createElement(
-      View,
-      { 
-        className: 'tab-bar-container',
-        style: { display: 'none' } // 隐藏tab栏
-      },
-      React.createElement(
-        View,
-        { className: 'tab-bar' },
-        React.createElement(
-          View,
-          { 
-            className: `tab-bar-item ${activeTab === 'home' ? 'active' : ''}`,
-            onClick: () => handleTabChange({ detail: { index: 0 } })
-          },
-          React.createElement(Text, null, '首页')
-        ),
-        React.createElement(
-          View,
-          { 
-            className: `tab-bar-item ${activeTab === 'wall' ? 'active' : ''}`,
-            onClick: () => handleTabChange({ detail: { index: 1 } })
-          },
-          React.createElement(Text, null, '心愿墙')
-        )
-      )
-    )
+    React.createElement(BottomTabBar, { active: ['discover','activities','notifications','profile'].includes(activeTab as any) ? activeTab as any : 'discover' })
   )
 }

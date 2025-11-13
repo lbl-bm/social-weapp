@@ -17,6 +17,8 @@ export interface UserInfo {
   gender?: 'male' | 'female' | 'other'
   age?: number
   bio?: string
+  intro?: string
+  city?: string
   interests?: string[]
 }
 

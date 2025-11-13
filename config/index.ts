@@ -32,6 +32,9 @@ export default defineConfig({
           globalObject: 'wx'
         }
       })
+      // 确保路径别名正确解析
+      chain.resolve.alias
+        .set('@', require('path').resolve(__dirname, '..', 'src'))
     },
     postcss: {
       pxtransform: {

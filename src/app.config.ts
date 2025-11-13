@@ -1,8 +1,13 @@
 // 应用路由与窗口配置
 export default defineAppConfig({
   pages: [
-    'pages/home/index',
+    'pages/login/index',
+    'pages/discover/index',
+    'pages/activities/index',
+    'pages/notifications/index',
+    'pages/profile/index',
     'pages/wall/index',
+    'pages/profile-edit/index',
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -16,18 +21,10 @@ export default defineAppConfig({
     backgroundColor: '#ffffff',
     borderStyle: 'black',
     list: [
-      { 
-        pagePath: 'pages/home/index', 
-        text: '发现',
-        // iconPath: 'assets/tab-home.png',
-        // selectedIconPath: 'assets/tab-home-active.png'
-      },
-      { 
-        pagePath: 'pages/wall/index', 
-        text: '心愿墙',
-        // iconPath: 'assets/tab-wall.png',
-        // selectedIconPath: 'assets/tab-wall-active.png'
-      }
+      { pagePath: 'pages/discover/index', text: '首页' },
+      { pagePath: 'pages/activities/index', text: '发现' },
+      { pagePath: 'pages/notifications/index', text: '互动' },
+      { pagePath: 'pages/profile/index', text: '我的' }
     ]
   }
 })

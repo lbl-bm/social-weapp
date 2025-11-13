@@ -19,6 +19,12 @@
     // 仅类型检查，不输出编译产物，避免覆盖 JS 输入文件
     "noEmit": true,
 
+    // 路径别名配置
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
     // 类型库（不包含 @tarojs/taro，依赖包自身类型在使用时会解析）
     "types": ["node", "react", "react-dom"],
     "lib": ["ES2017", "DOM"]

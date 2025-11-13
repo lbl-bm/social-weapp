@@ -1,6 +1,6 @@
 // Wall 页面（MVVM 装配）
 import React from 'react'
-import WallView from '../../modules/wall/view/WallView'
+import WallView from '../../modules/wall/layers/WallView'
 import { withLayout } from '../layouts'
 
 function WallPage() {

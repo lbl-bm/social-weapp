@@ -17,7 +17,7 @@ export default function ActivitiesView({ title }: Props) {
 
       {/* 内容占位区 */}
       <View className="content-placeholder">
-        <Text>此处展示运营活动位与 #标签 聚合，后续按 PRD 接入</Text>
+        <Text>此处展示运营活动位与标签聚合</Text>
       </View>
     </View>
   )

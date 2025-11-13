@@ -10,5 +10,5 @@ function DiscoverPage() {
 
 export default withLayout(DiscoverPage, {
   type: 'tab',
-  // TabLayout 当前仅支持 'home' | 'wall'，此处不传 activeTab，保持布局一致
+  activeTab: 'discover'
 })

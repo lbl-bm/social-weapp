@@ -1,4 +1,5 @@
 // 全局API服务配置
+import Taro from '@tarojs/taro'
 
 // API基础URL
 export const API_BASE_URL = process.env.NODE_ENV === 'production' 
@@ -7,6 +8,26 @@ export const API_BASE_URL = process.env.NODE_ENV === 'production'
 
 // 请求超时时间（毫秒）
 export const REQUEST_TIMEOUT = 10000
+
+// 获取请求头（包含token）
+function getHeaders(customHeaders?: Record<string, string>): Record<string, string> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...customHeaders,
+  }
+
+  // 从本地存储获取token并添加到请求头
+  try {
+    const token = Taro.getStorageSync('token')
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`
+    }
+  } catch (error) {
+    console.warn('获取token失败:', error)
+  }
+
+  return headers
+}
 
 // 基础请求方法
 export async function request<T = any>(
@@ -19,10 +40,7 @@ export async function request<T = any>(
   try {
     const response = await fetch(`${API_BASE_URL}${url}`, {
       ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
+      headers: getHeaders(options.headers as Record<string, string>),
       signal: controller.signal,
     })
 

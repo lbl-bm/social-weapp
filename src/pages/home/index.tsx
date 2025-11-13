@@ -1,7 +1,7 @@
 // Home 页面（MVVM：页面作为 ViewModel 与 View 的装配者）
 import React from 'react'
-import HomeView from '../../modules/home/view/HomeView'
-import useHomeViewModel from '../../modules/home/viewmodel/useHomeViewModel'
+import HomeView from '../../modules/home/layers/HomeView'
+import useHomeViewModel from '../../modules/home/hooks/useHomeViewModel'
 import { withLayout } from '../layouts'
 
 function HomePage() {

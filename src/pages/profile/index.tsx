@@ -9,5 +9,6 @@ function ProfilePage() {
 }
 
 export default withLayout(ProfilePage, {
-  type: 'tab'
+  type: 'tab',
+  activeTab: 'profile'
 })

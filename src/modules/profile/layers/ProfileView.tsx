@@ -17,7 +17,7 @@ export default function ProfileView({ title }: Props) {
 
       {/* 内容占位区 */}
       <View className="content-placeholder">
-        <Text>此处展示用户资料与偏好设置入口，后续按 PRD 接入</Text>
+        <Text>此处展示用户资料与偏好设置入口</Text>
       </View>
     </View>
   )

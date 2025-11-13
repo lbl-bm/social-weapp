@@ -10,7 +10,7 @@ interface LayoutWrapperProps {
   title?: string
   showBack?: boolean
   onBack?: () => void
-  activeTab?: 'home' | 'wall'
+  activeTab?: 'discover' | 'activities' | 'notifications' | 'profile' | 'home' | 'wall'
 }
 
 /**
@@ -24,7 +24,7 @@ export default function layoutWrapper({
   title = '',
   showBack = false,
   onBack,
-  activeTab = 'home'
+  activeTab = 'discover'
 }: LayoutWrapperProps) {
   // 根据类型选择不同的布局组件
   switch (type) {

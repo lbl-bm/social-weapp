@@ -17,7 +17,7 @@ export default function DiscoverView({ title }: Props) {
 
       {/* 内容占位区 */}
       <View className="content-placeholder">
-        <Text>此处展示混合信息流，后续按 PRD 接入数据与交互</Text>
+        <Text>此处展示混合信息流</Text>
       </View>
     </View>
   )

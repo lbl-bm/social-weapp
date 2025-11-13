@@ -1,0 +1,66 @@
+@import '../../styles/design-tokens.scss';
+
+.tab-layout-content {
+  padding-bottom: $tab-height;
+}
+
+.bottom-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: $tab-height;
+  background: $color-bg;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: $shadow-header;
+  z-index: $z-index-tabs;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid $color-border-light;
+}
+
+.bottom-tab-bar .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: $color-text-muted;
+  transition: $transition-base;
+  padding: $space-6 0;
+  position: relative;
+}
+
+.bottom-tab-bar .item.active {
+  color: $color-primary;
+  transform: translateY(-2px) scale(1.02);
+}
+
+.bottom-tab-bar .item::after {
+  content: '';
+  position: absolute;
+  bottom: $space-4;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 48px;
+  height: 6px;
+  border-radius: $radius-xs;
+  background: transparent;
+  transition: $transition-fast;
+}
+
+.bottom-tab-bar .item.active::after {
+  background: $color-primary;
+  transform: translateX(-50%) scaleX(1);
+}
+
+.bottom-tab-bar .label {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+}
+
+.bottom-tab-bar .item-hover .label {
+  transform: scale(0.98);
+}
+
