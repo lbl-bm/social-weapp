@@ -12,6 +12,7 @@ export default function useProfileEditViewModel() {
   const [nickname, setNickname] = useState(state.userInfo?.nickname || '')
   const [city, setCity] = useState(state.userInfo?.city || '')
   const [intro, setIntro] = useState(state.userInfo?.bio || state.userInfo?.intro || '')
+  const [age, setAge] = useState<string>(state.userInfo?.age ? String(state.userInfo.age) : '')
   const [loading, setLoading] = useState(false)
 
   const introLength = useMemo(() => intro.trim().length, [intro])
@@ -61,6 +62,11 @@ export default function useProfileEditViewModel() {
     setIntro(value)
   }, [])
 
+  const handleAgeChange = useCallback((value: string) => {
+    const onlyDigits = value.replace(/\D/g, '')
+    setAge(onlyDigits)
+  }, [])
+
   const handleSubmit = useCallback(async () => {
     if (loading) {
       return
@@ -71,6 +77,7 @@ export default function useProfileEditViewModel() {
       nickname,
       city,
       intro,
+      age: age ? parseInt(age, 10) : undefined,
     }
     const errors = validateProfileForm(formData)
 
@@ -91,6 +98,7 @@ export default function useProfileEditViewModel() {
         city: result.city,
         bio: result.intro,
         intro: result.intro,
+        age: result.age as any,
       })
       Taro.showToast({ title: '保存成功', icon: 'success' })
       setTimeout(() => {
@@ -108,6 +116,7 @@ export default function useProfileEditViewModel() {
     avatar,
     nickname,
     city,
+    age,
     intro,
     introLength,
     loading,
@@ -115,6 +124,7 @@ export default function useProfileEditViewModel() {
     handleNicknameChange,
     handleCityChange,
     handleSelectCity,
+    handleAgeChange,
     handleIntroChange,
     handleSubmit,
   }

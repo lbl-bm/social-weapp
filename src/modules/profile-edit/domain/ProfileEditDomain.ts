@@ -3,6 +3,7 @@ export interface ProfileFormData {
   nickname: string
   city: string
   intro: string
+  age?: number
 }
 
 export interface ProfileFormErrors {
@@ -10,6 +11,7 @@ export interface ProfileFormErrors {
   nickname?: string
   city?: string
   intro?: string
+  age?: string
 }
 
 export function validateProfileForm(data: ProfileFormData): ProfileFormErrors {

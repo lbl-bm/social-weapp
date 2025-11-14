@@ -6,15 +6,17 @@ interface ProfileEditViewProps {
   avatar: string
   nickname: string
   city: string
+  age: string
   intro: string
   introLength: number
   loading: boolean
-  onChooseAvatar: () => void
-  onNicknameChange: (value: string) => void
-  onCityChange: (value: string) => void
-  onSelectCity: () => void
-  onIntroChange: (value: string) => void
-  onSubmit: () => void
+  handleChooseAvatar: () => void
+  handleNicknameChange: (value: string) => void
+  handleCityChange: (value: string) => void
+  handleSelectCity: () => void
+  handleAgeChange: (value: string) => void
+  handleIntroChange: (value: string) => void
+  handleSubmit: () => void
 }
 
 export default function ProfileEditView(props: ProfileEditViewProps) {
@@ -22,15 +24,17 @@ export default function ProfileEditView(props: ProfileEditViewProps) {
     avatar,
     nickname,
     city,
+    age,
     intro,
     introLength,
     loading,
-    onChooseAvatar,
-    onNicknameChange,
-    onCityChange,
-    onSelectCity,
-    onIntroChange,
-    onSubmit,
+    handleChooseAvatar,
+    handleNicknameChange,
+    handleCityChange,
+    handleSelectCity,
+    handleAgeChange,
+    handleIntroChange,
+    handleSubmit,
   } = props
 
   return (
@@ -41,7 +45,7 @@ export default function ProfileEditView(props: ProfileEditViewProps) {
           src={avatar || 'https://picsum.photos/200/200?random=10'}
           mode="aspectFill"
         />
-        <Button className="profile-edit__avatar-button" onClick={onChooseAvatar} onTap={onChooseAvatar}>
+        <Button className="profile-edit__avatar-button" onClick={handleChooseAvatar} onTap={handleChooseAvatar}>
           更换头像
         </Button>
       </View>
@@ -53,8 +57,9 @@ export default function ProfileEditView(props: ProfileEditViewProps) {
             className="form-item__input"
             value={nickname}
             placeholder="请输入昵称"
+            placeholderStyle="color:#cccccc"
             maxlength={20}
-            onInput={(e) => onNicknameChange(e.detail.value)}
+            onInput={(e) => handleNicknameChange(e.detail.value)}
           />
         </View>
 
@@ -65,12 +70,26 @@ export default function ProfileEditView(props: ProfileEditViewProps) {
               className="form-item__input"
               value={city}
               placeholder="输入所在城市"
-              onInput={(e) => onCityChange(e.detail.value)}
+              placeholderStyle="color:#cccccc"
+              onInput={(e) => handleCityChange(e.detail.value)}
             />
-            <Button className="form-item__minor" onClick={onSelectCity} onTap={onSelectCity}>
+            <Button className="form-item__minor" onClick={handleSelectCity} onTap={handleSelectCity}>
               选择
             </Button>
           </View>
+        </View>
+
+        <View className="form-item">
+          <Text className="form-item__label">年龄</Text>
+          <Input
+            className="form-item__input"
+            value={age}
+            type="number"
+            maxlength={3}
+            placeholder="请输入年龄（可选）"
+            placeholderStyle="color:#cccccc"
+            onInput={(e) => handleAgeChange(e.detail.value)}
+          />
         </View>
 
         <View className="form-item">
@@ -80,7 +99,8 @@ export default function ProfileEditView(props: ProfileEditViewProps) {
             value={intro}
             maxlength={120}
             placeholder="简单介绍一下自己"
-            onInput={(e) => onIntroChange(e.detail.value)}
+            placeholderStyle="color:#cccccc"
+            onInput={(e) => handleIntroChange(e.detail.value)}
           />
           <Text className="form-item__tip">{introLength}/120</Text>
         </View>
@@ -88,8 +108,8 @@ export default function ProfileEditView(props: ProfileEditViewProps) {
 
       <Button
         className="profile-edit__submit"
-        onClick={onSubmit}
-        onTap={onSubmit}
+        onClick={handleSubmit}
+        onTap={handleSubmit}
         loading={loading}
         disabled={loading}
       >

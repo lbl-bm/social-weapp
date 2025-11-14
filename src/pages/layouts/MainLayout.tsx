@@ -21,7 +21,6 @@ export default function MainLayout({
   showBack = false,
   onBack
 }: MainLayoutProps) {
-  // 处理返回操作
   const handleBack = () => {
     if (onBack) {
       onBack()
@@ -30,36 +29,22 @@ export default function MainLayout({
     }
   }
 
-  return React.createElement(
-    BaseLayout,
-    null,
-    title && React.createElement(
-      View,
-      { className: 'main-layout-header' },
-      showBack && React.createElement(
-        View,
-        { className: 'back-button', onClick: handleBack },
-        React.createElement(
-          Text,
-          { style: { fontSize: '24px' } },
-          '←'
-        )
-      ),
-      React.createElement(
-        Text,
-        { className: 'header-title' },
-        title
-      ),
-      showBack && React.createElement(
-        View,
-        { style: { width: '40px' } },
-        null
-      )
-    ),
-    React.createElement(
-      View,
-      { className: 'main-layout-content' },
-      children
-    )
+  return (
+    <BaseLayout>
+      {title && (
+        <View className="main-layout-header">
+          {showBack && (
+            <View className="back-button" onClick={handleBack}>
+              <Text style={{ fontSize: '24px' }}>←</Text>
+            </View>
+          )}
+          <Text className="header-title">{title}</Text>
+          {showBack && <View style={{ width: '40px' }} />}
+        </View>
+      )}
+      <View className="main-layout-content">
+        {children}
+      </View>
+    </BaseLayout>
   )
 }

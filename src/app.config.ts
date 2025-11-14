@@ -6,8 +6,8 @@ export default defineAppConfig({
     'pages/activities/index',
     'pages/notifications/index',
     'pages/profile/index',
-    'pages/wall/index',
     'pages/profile-edit/index',
+    'pages/tag-select/index',
   ],
   window: {
     backgroundTextStyle: 'light',

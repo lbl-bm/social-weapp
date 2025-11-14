@@ -1,0 +1,132 @@
+@import '@/styles/design-tokens.scss';
+
+.tag-select-container {
+  padding: $space-16 $space-12;
+  padding-bottom: calc($space-16 + $button-height-md + $space-12 * 2 + env(safe-area-inset-bottom));
+  background: $color-bg;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: $space-16;
+}
+
+.header-title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  margin-bottom: $space-4;
+}
+
+.header-subtitle {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.loading {
+  padding: $space-32;
+  text-align: center;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-16;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-6;
+}
+
+.chip {
+  padding: $space-6 $space-12;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text;
+  border: 1px solid $color-border;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  transition: $transition-base;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: $color-primary;
+  color: $color-bg;
+  border-color: $color-primary;
+}
+
+.tag-grid {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.tag-chip {
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  padding: $space-12;
+  background: $color-bg;
+  transition: $transition-base;
+}
+
+.tag-chip.active {
+  border-color: $color-primary;
+  background: $color-bg-muted;
+}
+
+.tag-chip-name {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  margin-bottom: $space-8;
+}
+
+.weight-row {
+  margin-top: $space-8;
+  padding-top: $space-8;
+  border-top: 1px solid $color-border-light;
+}
+
+.weight-label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $space-6;
+  display: block;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $space-12 $space-12;
+  padding-bottom: calc($space-12 + env(safe-area-inset-bottom));
+  background: $color-bg;
+  border-top: 1px solid $color-border-light;
+  box-shadow: $shadow-header;
+  z-index: $z-index-sticky;
+}
+
+.save-btn {
+  width: 100%;
+  background-color: $color-primary;
+  color: $color-bg;
+  height: $button-height-md;
+  line-height: $button-height-md;
+  border-radius: $radius-sm;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  border: none;
+  transition: $transition-base;
+}
+
+.save-btn:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}

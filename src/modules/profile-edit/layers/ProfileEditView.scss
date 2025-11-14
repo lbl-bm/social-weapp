@@ -18,7 +18,8 @@
   padding: $space-20;
   background: $color-bg;
   border-radius: $radius-lg;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-none;
+  border: 1PX solid $color-border-light;
 }
 
 .profile-edit__avatar-image {
@@ -30,11 +31,12 @@
 
 .profile-edit__avatar-button {
   width: 200px;
-  height: $button-height-sm;
-  line-height: $button-height-sm;
-  background: $color-button-secondary;
+  height: $button-height-md;
+  line-height: $button-height-md;
+  background: $color-bg;
   color: $color-text;
-  border-radius: $radius-md;
+  border-radius: $radius-lg;
+  border: 1PX solid $color-border;
 }
 
 .profile-edit__form {
@@ -44,7 +46,8 @@
   background: $color-bg;
   padding: $space-20;
   border-radius: $radius-lg;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-none;
+  border: 1PX solid $color-border-light;
 }
 
 .form-item {
@@ -54,27 +57,39 @@
 }
 
 .form-item__label {
-  font-size: $font-size-base;
+  font-size: $font-size-md;
   color: $color-text-secondary;
 }
 
 .form-item__input {
   width: 100%;
-  padding: $space-12;
-  background: $color-bg-secondary;
+  padding: $space-16;
+  background: $color-bg;
   border-radius: $radius-md;
-  font-size: $font-size-base;
+  font-size: $font-size-lg;
   box-sizing: border-box;
+  height: $button-height-md;
+  line-height: $button-height-md;
+  border: 1PX solid $color-border;
+}
+
+.form-item__input:focus {
+  border-color: $color-text;
 }
 
 .form-item__textarea {
   width: 100%;
-  min-height: 200px;
-  padding: $space-12;
-  background: $color-bg-secondary;
+  min-height: 240px;
+  padding: $space-16;
+  background: $color-bg;
   border-radius: $radius-md;
-  font-size: $font-size-base;
+  font-size: $font-size-lg;
   box-sizing: border-box;
+  border: 1PX solid $color-border;
+}
+
+.form-item__textarea:focus {
+  border-color: $color-text;
 }
 
 .form-item__tip {
@@ -91,11 +106,12 @@
 
 .form-item__minor {
   width: 140px;
-  height: $button-height-sm;
-  line-height: $button-height-sm;
-  background: $color-button-secondary;
+  height: $button-height-md;
+  line-height: $button-height-md;
+  background: $color-bg;
   color: $color-text;
-  border-radius: $radius-md;
+  border-radius: $radius-lg;
+  border: 1PX solid $color-border;
 }
 
 .profile-edit__submit {

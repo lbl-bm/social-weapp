@@ -20,6 +20,7 @@ export interface UserInfo {
   intro?: string
   city?: string
   interests?: string[]
+  tags?: { id: string; weight: number }[]
 }
 
 interface UserState {

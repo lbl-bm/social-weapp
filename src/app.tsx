@@ -21,8 +21,8 @@ function AuthChecker({ children }: { children: React.ReactElement }) {
         return
       }
 
-      // 如果未登录且不在登录页，跳转到登录页
-      if (!state.isLoggedIn) {
+      // 发现页允许未登录访问
+      if (!state.isLoggedIn && !currentRoute.includes('discover')) {
         Taro.redirectTo({
           url: '/pages/login/index'
         })

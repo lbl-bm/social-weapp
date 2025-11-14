@@ -1,0 +1,229 @@
+@import '@/styles/design-tokens.scss';
+
+.discover-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: $color-bg;
+  position: relative;
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  gap: $space-24;
+  align-items: flex-end;
+  justify-content: center;
+  padding: $space-8 0 $space-10;
+  border-bottom: 1px solid $color-border;
+  position: relative;
+}
+
+.tab {
+  color: $color-text-muted;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  transition: $transition-base;
+  position: relative;
+  padding-bottom: $space-10;
+}
+
+.tab.active {
+  color: $color-text;
+  font-weight: $font-weight-semibold;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 6px;
+  background: $color-primary;
+  border-radius: $radius-xs;
+  transition: $transition-base;
+}
+
+.feed {
+  flex: 1;
+  padding: $space-12;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - #{$tab-height});
+  overflow: visible;
+}
+
+.loading,
+.empty,
+.loading-more,
+.no-more {
+  padding: $space-32;
+  text-align: center;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.post {
+  border-bottom: 1px solid $color-border;
+  padding-bottom: $space-16;
+  margin-bottom: $space-8;
+  width: 100%;
+  background: $color-bg;
+  min-height: 100px;
+  display: block;
+}
+
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: $space-12;
+  padding: $space-4 $space-2;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+  flex-shrink: 0;
+  display: block;
+}
+
+.avatar.alt {
+  background: linear-gradient(135deg, #3f87a6, #ebf8e1, #f69d3c);
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta .title {
+  font-size: $font-size-lg;
+  line-height: $line-height-normal;
+  color: $color-text;
+}
+
+.meta .title .name {
+  font-weight: $font-weight-semibold;
+}
+
+.meta .title .group {
+  font-weight: $font-weight-normal;
+  color: $color-text-secondary;
+}
+
+.meta .sub {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  margin-top: $space-2;
+}
+
+.more {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.more .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: $color-text-muted;
+}
+
+.photo.large {
+  width: 100%;
+  height: 520px;
+  border-radius: $radius-sm;
+  background: linear-gradient(135deg, #f09819, #ff512f);
+  margin-top: $space-8;
+  flex-shrink: 0;
+}
+
+.desc {
+  padding: $space-10 $space-2;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+  line-height: $line-height-normal;
+}
+
+.body-text {
+  padding: $space-6 $space-2;
+  font-size: $font-size-lg;
+  line-height: $line-height-normal;
+  color: $color-text;
+  margin-top: $space-8;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  padding: $space-8 $space-2;
+  color: $color-text-secondary;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  font-size: $font-size-base;
+}
+
+.icon-heart,
+.icon-comment {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.icon-heart::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7-4.5-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.5-7 9-7 9Z' fill='none' stroke='%23111111' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.icon-comment::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16v11H9l-5 3Z' fill='none' stroke='%23111111' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-6;
+  margin-top: $space-8;
+  padding: 0 $space-2;
+}
+
+.tag {
+  padding: $space-4 $space-8;
+  background: $color-bg-secondary;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-text;
+}
+

@@ -34,32 +34,30 @@ export async function request<T = any>(
   url: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT)
+  return new Promise((resolve, reject) => {
+    const timeoutId = setTimeout(() => {
+      reject(new Error('请求超时'))
+    }, REQUEST_TIMEOUT)
 
-  try {
-    const response = await fetch(`${API_BASE_URL}${url}`, {
-      ...options,
-      headers: getHeaders(options.headers as Record<string, string>),
-      signal: controller.signal,
+    Taro.request({
+      url: `${API_BASE_URL}${url}`,
+      method: (options.method as any) || 'GET',
+      data: options.body ? JSON.parse(options.body as string) : undefined,
+      header: getHeaders(options.headers as Record<string, string>),
+      success: (res) => {
+        clearTimeout(timeoutId)
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve(res.data as T)
+        } else {
+          reject(new Error(`HTTP error! status: ${res.statusCode}`))
+        }
+      },
+      fail: (err) => {
+        clearTimeout(timeoutId)
+        reject(new Error(err.errMsg || '请求失败'))
+      },
     })
-
-    clearTimeout(timeoutId)
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
-    }
-
-    return await response.json()
-  } catch (error: any) {
-    clearTimeout(timeoutId)
-    
-    if (error.name === 'AbortError') {
-      throw new Error('请求超时')
-    }
-    
-    throw error
-  }
+  })
 }
 
 // GET请求封装

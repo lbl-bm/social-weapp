@@ -1,8 +1,9 @@
 // 底部标签导航布局组件
 import React, { ReactNode, useEffect } from 'react'
-import { View, Text } from '@tarojs/components'
+import { View } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import BottomTabBar from '../../components/BottomTabBar'
+import '../../components/BottomTabBar/index.scss'
 
 interface TabLayoutProps {
   children: ReactNode
@@ -18,15 +19,16 @@ export default function TabLayout({ children, activeTab = 'discover' }: TabLayou
     Taro.hideTabBar({})
   }, [])
 
-  return React.createElement(
-    View,
-    { className: 'tab-layout' },
-    // 主内容区域
-    React.createElement(
-      View,
-      { className: 'tab-layout-content' },
-      children
-    ),
-    React.createElement(BottomTabBar, { active: ['discover','activities','notifications','profile'].includes(activeTab as any) ? activeTab as any : 'discover' })
+  const active = (['discover', 'activities', 'notifications', 'profile'] as const).includes(activeTab as any)
+    ? (activeTab as any)
+    : 'discover'
+
+  return (
+    <View className="tab-layout">
+      <View className="tab-layout-content">
+        {children}
+      </View>
+      <BottomTabBar active={active} />
+    </View>
   )
 }

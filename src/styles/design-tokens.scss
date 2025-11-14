@@ -3,29 +3,29 @@
 // 颜色系统
 // 背景色
 $color-bg: #ffffff;
-$color-bg-muted: #f7f8fa;
-$color-bg-secondary: #f2f3f5;
+$color-bg-muted: #f2f2f7;
+$color-bg-secondary: #f2f2f7;
 
 // 文字颜色
-$color-text: #000000;
-$color-text-secondary: #666666;
-$color-text-muted: #999999;
+$color-text: #111111;
+$color-text-secondary: #8a8a8e;
+$color-text-muted: #8e8e93;
 $color-text-placeholder: #cccccc;
 
 // 主题色
-$color-primary: #FF6B6B;
-$color-primary-light: #FFE5E5;
-$color-primary-dark: #E55C5C;
+$color-primary: #000000;
+$color-primary-light: #333333;
+$color-primary-dark: #000000;
 
 // 按钮颜色
-$color-button-primary: #FF6B6B;
-$color-button-secondary: #f0f0f0;
-$color-button-disabled: #f7f8fa;
+$color-button-primary: #000000;
+$color-button-secondary: #f2f2f7;
+$color-button-disabled: #f2f2f7;
 
 // 边框颜色
-$color-border: #e8e8e8;
-$color-border-light: #f0f0f0;
-$color-border-muted: #f7f8fa;
+$color-border: #e5e5ea;
+$color-border-light: #eeeeee;
+$color-border-muted: #f2f2f7;
 
 // 功能色
 $color-success: #17bf63;
@@ -112,7 +112,7 @@ $shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
 $shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.12);
 
 // 社交应用特定阴影
-$shadow-card: $shadow-sm;
+$shadow-card: $shadow-none;
 $shadow-card-hover: $shadow-md;
 $shadow-header: $shadow-xs;
 $shadow-elevated: $shadow-md;
