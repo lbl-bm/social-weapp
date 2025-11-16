@@ -4,10 +4,9 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   background: $color-bg;
   position: relative;
-  overflow: hidden;
 }
 
 .tabs {
@@ -17,7 +16,11 @@
   justify-content: center;
   padding: $space-8 0 $space-10;
   border-bottom: 1px solid $color-border;
-  position: relative;
+  position: sticky;
+  top: 0;
+  background: $color-bg;
+  z-index: 10;
+  flex-shrink: 0;
 }
 
 .tab {
@@ -52,16 +55,41 @@
   padding: $space-12;
   box-sizing: border-box;
   width: 100%;
-  min-height: calc(100vh - #{$tab-height});
-  overflow: visible;
+  padding-bottom: calc($space-12 + $tab-height);
 }
 
 .loading,
-.empty,
 .loading-more,
 .no-more {
   padding: $space-32;
   text-align: center;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-64 $space-32;
+  min-height: 400px;
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin-bottom: $space-16;
+  opacity: 0.6;
+}
+
+.empty-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  margin-bottom: $space-8;
+}
+
+.empty-desc {
   font-size: $font-size-base;
   color: $color-text-secondary;
 }
@@ -90,6 +118,7 @@
   background: linear-gradient(135deg, #ff9966, #ff5e62);
   flex-shrink: 0;
   display: block;
+  overflow: hidden;
 }
 
 .avatar.alt {
@@ -136,13 +165,39 @@
   background: $color-text-muted;
 }
 
+.photo-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: $space-8;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background: $color-bg-secondary;
+}
+
 .photo.large {
   width: 100%;
   height: 520px;
-  border-radius: $radius-sm;
-  background: linear-gradient(135deg, #f09819, #ff512f);
-  margin-top: $space-8;
+  display: block;
   flex-shrink: 0;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f09819, #ff512f);
+  border-radius: $radius-sm;
+}
+
+.photo-loading,
+.photo-error {
+  font-size: $font-size-base;
+  color: rgba(255, 255, 255, 0.8);
+  padding: $space-8 $space-16;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: $radius-sm;
 }
 
 .desc {

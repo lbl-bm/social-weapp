@@ -1,14 +1,28 @@
-// Activities 页面：页面装配 ViewModel 与 View，并使用统一布局包装
-import React from 'react'
+// Activities 页面：直接使用 TabLayout 包裹，避免模板编译异常
+import React, { useEffect } from 'react'
 import { ActivitiesView, useActivitiesViewModel } from '../../modules/activities'
-import { withLayout } from '../layouts'
+import TabLayout from '../layouts/TabLayout'
+import Taro, { usePullDownRefresh } from '@tarojs/taro'
 
-function ActivitiesPage() {
+export default function ActivitiesPage() {
   const vm = useActivitiesViewModel()
-  return <ActivitiesView {...vm} />
-}
 
-export default withLayout(ActivitiesPage, {
-  type: 'tab',
-  activeTab: 'activities'
-})
+  // 页面级下拉刷新
+  usePullDownRefresh(() => {
+    Taro.pageScrollTo({ scrollTop: 0, duration: 200 })
+    vm.handleRefresh()
+  })
+
+  // 刷新结束后停止下拉刷新动画
+  useEffect(() => {
+    if (!vm.refreshing) {
+      Taro.stopPullDownRefresh()
+    }
+  }, [vm.refreshing])
+
+  return (
+    <TabLayout activeTab="activities">
+      <ActivitiesView {...vm} />
+    </TabLayout>
+  )
+}

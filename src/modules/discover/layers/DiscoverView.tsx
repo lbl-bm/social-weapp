@@ -1,5 +1,5 @@
-import React from 'react'
-import { View, Text } from '@tarojs/components'
+import React, { useState, useCallback } from 'react'
+import { View, Text, Image } from '@tarojs/components'
 import type { FeedItem } from '../domain/DiscoverDomain'
 import { formatTime } from '../domain/DiscoverDomain'
 import './DiscoverView.scss'
@@ -19,15 +19,48 @@ type Props = {
 export default function DiscoverView({
   items,
   loading,
-  refreshing,
   loadingMore,
   hasMore,
   activeTab,
-  handleRefresh,
-  handleLoadMore,
   handleTabChange,
 }: Props) {
-  // 直接使用服务返回的 items 渲染
+  // 管理图片加载状态
+  const [imageStates, setImageStates] = useState<Record<string, { loading: boolean; error: boolean }>>({})
+
+  const handleImageLoad = useCallback((itemId: string) => {
+    setImageStates(prev => ({
+      ...prev,
+      [itemId]: { loading: false, error: false }
+    }))
+  }, [])
+
+  const handleImageError = useCallback((itemId: string) => {
+    setImageStates(prev => ({
+      ...prev,
+      [itemId]: { loading: false, error: true }
+    }))
+  }, [])
+
+  // 初始化图片加载状态
+  React.useEffect(() => {
+    const newStates: Record<string, { loading: boolean; error: boolean }> = {}
+    items.forEach(item => {
+      if (item.type === 'post' && item.images && item.images.length > 0) {
+        newStates[item.id] = { loading: true, error: false }
+      }
+    })
+    if (Object.keys(newStates).length > 0) {
+      setImageStates(prev => {
+        const merged = { ...prev }
+        Object.keys(newStates).forEach(key => {
+          if (!merged[key]) {
+            merged[key] = newStates[key]
+          }
+        })
+        return merged
+      })
+    }
+  }, [items])
 
   return (
     <View className="discover-container">
@@ -56,20 +89,36 @@ export default function DiscoverView({
         {loading && items.length === 0 ? (
           <View className="loading">加载中...</View>
         ) : items.length === 0 ? (
-          <View className="empty">暂无内容</View>
+          <View className="empty-state">
+            <View className="empty-icon">📭</View>
+            <View className="empty-title">暂无内容</View>
+            <View className="empty-desc">下拉刷新试试吧</View>
+          </View>
         ) : (
           <View>
             {items.map((item, index) => {
               const hasImage = item.type === 'post' && item.images && item.images.length > 0 && item.images[0]
+              const imageUrl = hasImage ? item.images![0] : ''
               const groupName = item.type === 'post'
                 ? (item.tags && item.tags.length > 0 ? item.tags[0].name : '')
                 : (item.type === 'topic' ? item.topic.name : '')
               const ts = 'ts' in item ? item.ts : undefined
+              const imageState = imageStates[item.id] || { loading: true, error: false }
+              const avatarUrl = item.type === 'user_card' ? item.user.avatar : item.author.avatar
 
               return (
                 <View key={item.id} className="post">
                   <View className="post-head">
-                    <View className={`avatar ${index % 2 === 1 ? 'alt' : ''}`}></View>
+                    {avatarUrl ? (
+                      <Image
+                        className={`avatar ${index % 2 === 1 ? 'alt' : ''}`}
+                        src={avatarUrl}
+                        mode="aspectFill"
+                        lazyLoad
+                      />
+                    ) : (
+                      <View className={`avatar ${index % 2 === 1 ? 'alt' : ''}`}></View>
+                    )}
                     <View className="meta">
                       <View className="title">
                         <Text className="name">{item.type === 'user_card' ? item.user.nickname : item.author.nickname}</Text>
@@ -84,7 +133,29 @@ export default function DiscoverView({
                     </View>
                   </View>
 
-                  {item.type === 'post' && hasImage && <View className="photo large"></View>}
+                  {item.type === 'post' && hasImage && (
+                    <View className="photo-wrapper">
+                      {imageState.loading && (
+                        <View className="photo-placeholder">
+                          <View className="photo-loading">加载中...</View>
+                        </View>
+                      )}
+                      {imageState.error ? (
+                        <View className="photo-placeholder">
+                          <View className="photo-error">图片加载失败</View>
+                        </View>
+                      ) : (
+                        <Image
+                          className="photo large"
+                          src={imageUrl}
+                          mode="aspectFill"
+                          lazyLoad
+                          onLoad={() => handleImageLoad(item.id)}
+                          onError={() => handleImageError(item.id)}
+                        />
+                      )}
+                    </View>
+                  )}
                   {item.type === 'post' && !hasImage && <View className="body-text">{item.text}</View>}
                   {item.type === 'post' && hasImage && item.text && <View className="desc">{item.text}</View>}
                   {item.type === 'topic' && <View className="body-text">{item.content}</View>}

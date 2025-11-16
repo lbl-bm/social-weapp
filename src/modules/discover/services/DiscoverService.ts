@@ -13,17 +13,17 @@ function generateMockFeedItems(): FeedItem[] {
       id: `post-${i}`,
       author: {
         id: `user-${i}`,
-        nickname: i % 3 === 1 ? 'Helena' : i % 3 === 2 ? 'Daniel' : `User${i}`,
+        nickname: i % 3 === 1 ? '小美' : i % 3 === 2 ? '小明' : `用户${i}`,
         avatar: '',
       },
       text:
         i % 3 === 1
-          ? 'Post description'
+          ? '今天天气真好，适合出去走走'
           : i % 3 === 2
-          ? "Body text for a post. Since it's a social app, sometimes it's a hot take, and sometimes it's a question."
-          : `这是第 ${i} 条动态内容`,
+          ? '分享一些生活中的小确幸。有时候是热门的观点，有时候是想要讨论的问题。'
+          : `这是第 ${i} 条动态内容，记录一下今天的心情`,
       images: i % 5 === 0 ? ['https://via.placeholder.com/400'] : undefined,
-      tags: [{ id: `tag-${i}`, name: i % 2 === 0 ? 'Group Name' : '分组名称' }],
+      tags: [{ id: `tag-${i}`, name: i % 2 === 0 ? '生活分享' : '日常记录' }],
       counters: {
         likes: 5 + i,
         comments: 2 + (i % 7),
@@ -43,17 +43,17 @@ function generateMockFeedItems(): FeedItem[] {
       type: 'topic',
       id: `topic-${idx + 1}`,
       topic: { id: t.id, name: t.name, description: t.desc },
-      author: { id: `user-topic${idx + 1}`, nickname: `TopicAuthor${idx + 1}`, avatar: '' },
+      author: { id: `user-topic${idx + 1}`, nickname: `话题作者${idx + 1}`, avatar: '' },
       content: `${t.name} 经验分享 ${idx + 1}`,
       ts: now - (16 + idx) * 3 * 60000,
     })
   })
 
   const userDefs = [
-    { id: 'card1', nickname: 'NewUser', city: '北京', intro: '喜欢旅行和摄影', tags: ['旅行', '摄影'] },
-    { id: 'card2', nickname: 'Coder', city: '上海', intro: '热爱编程与分享', tags: ['编程', '分享'] },
-    { id: 'card3', nickname: 'Runner', city: '杭州', intro: '马拉松爱好者', tags: ['运动'] },
-    { id: 'card4', nickname: 'Foodie', city: '成都', intro: '川菜迷', tags: ['美食', '探店'] },
+    { id: 'card1', nickname: '新用户', city: '北京', intro: '喜欢旅行和摄影', tags: ['旅行', '摄影'] },
+    { id: 'card2', nickname: '程序员', city: '上海', intro: '热爱编程与分享', tags: ['编程', '分享'] },
+    { id: 'card3', nickname: '运动员', city: '杭州', intro: '热爱运动，喜欢跑步', tags: ['运动'] },
+    { id: 'card4', nickname: '美食家', city: '成都', intro: '川菜迷', tags: ['美食', '探店'] },
   ]
   userDefs.forEach((u, idx) => {
     items.push({
