@@ -55,7 +55,7 @@ export default function useLoginViewModel() {
           // 延迟跳转，让用户看到成功提示
           setTimeout(() => {
             // 跳转到首页
-            Taro.switchTab({
+            Taro.reLaunch({
               url: '/pages/discover/index'
             })
           }, 1500)

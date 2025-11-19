@@ -1,8 +1,10 @@
-// Discover 页面：直接使用 TabLayout 包裹，避免模板编译异常
+// Discover 页面
 import React, { useEffect } from 'react'
+import { View } from '@tarojs/components'
 import { DiscoverView, useDiscoverViewModel } from '../../modules/discover'
-import TabLayout from '../layouts/TabLayout'
+import BaseLayout from '../layouts/BaseLayout'
 import Taro, { usePullDownRefresh, useReachBottom } from '@tarojs/taro'
+import TopFixedBar from '@/components/TopFixedBar'
 
 export default function DiscoverPage() {
   const vm = useDiscoverViewModel()
@@ -25,8 +27,24 @@ export default function DiscoverPage() {
     }
   }, [vm.refreshing])
   return (
-    <TabLayout activeTab="discover">
-      <DiscoverView {...vm} />
-    </TabLayout>
+    <BaseLayout>
+      <TopFixedBar
+        active="wall"
+        onClick={(name) => {
+          if (name === 'wall') return
+          if (name === 'profile') {
+            Taro.redirectTo({ url: '/pages/profile/index' })
+            return
+          }
+          if (name === 'map') {
+            Taro.redirectTo({ url: '/pages/wall-map/index' })
+            return
+          }
+        }}
+      />
+      <View className="page-content">
+        <DiscoverView {...vm} />
+      </View>
+    </BaseLayout>
   )
 }

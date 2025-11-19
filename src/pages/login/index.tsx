@@ -12,7 +12,7 @@ function LoginPage() {
   // 如果已登录，自动跳转到首页
   useEffect(() => {
     if (state.isLoggedIn) {
-      Taro.switchTab({
+      Taro.reLaunch({
         url: '/pages/discover/index'
       })
     }

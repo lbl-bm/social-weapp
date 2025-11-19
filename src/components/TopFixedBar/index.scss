@@ -1,0 +1,50 @@
+@import '@/styles/design-tokens.scss';
+
+.top-fixed-bar {
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: $space-24;
+  height: $navbar-height;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
+  box-shadow: $shadow-header;
+}
+
+.top-fixed-bar__item {
+  color: $color-text-muted;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  transition: $transition-base;
+  position: relative;
+  padding-bottom: $space-10;
+}
+
+.top-fixed-bar__item.active {
+  color: $color-text;
+  font-weight: $font-weight-semibold;
+}
+
+.top-fixed-bar__item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 6px;
+  background: $color-primary;
+  border-radius: $radius-xs;
+  transition: $transition-base;
+}
+
+.top-fixed-bar__label {
+  display: inline-block;
+}
+
+.top-fixed-bar__item--hover .top-fixed-bar__label {
+  transform: scale(0.98);
+}

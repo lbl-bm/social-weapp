@@ -8,7 +8,4 @@ function NotificationsPage() {
   return <NotificationsView {...vm} />
 }
 
-export default withLayout(NotificationsPage, {
-  type: 'tab',
-  activeTab: 'notifications'
-})
+export default withLayout(NotificationsPage)

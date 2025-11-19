@@ -1,7 +1,7 @@
-// Activities 页面：直接使用 TabLayout 包裹，避免模板编译异常
+// Activities 页面
 import React, { useEffect } from 'react'
 import { ActivitiesView, useActivitiesViewModel } from '../../modules/activities'
-import TabLayout from '../layouts/TabLayout'
+import BaseLayout from '../layouts/BaseLayout'
 import Taro, { usePullDownRefresh } from '@tarojs/taro'
 
 export default function ActivitiesPage() {
@@ -21,8 +21,8 @@ export default function ActivitiesPage() {
   }, [vm.refreshing])
 
   return (
-    <TabLayout activeTab="activities">
+    <BaseLayout>
       <ActivitiesView {...vm} />
-    </TabLayout>
+    </BaseLayout>
   )
 }

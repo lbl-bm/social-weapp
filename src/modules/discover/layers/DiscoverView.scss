@@ -17,7 +17,7 @@
   padding: $space-8 0 $space-10;
   border-bottom: 1px solid $color-border;
   position: sticky;
-  top: 0;
+  top: $navbar-height;
   background: $color-bg;
   z-index: 10;
   flex-shrink: 0;

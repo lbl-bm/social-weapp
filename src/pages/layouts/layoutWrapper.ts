@@ -1,16 +1,14 @@
 // 布局包装器，提供通用的页面包装功能
 import React, { ReactNode } from 'react'
 import BaseLayout from './BaseLayout'
-import TabLayout from './TabLayout'
 import MainLayout from './MainLayout'
 
 interface LayoutWrapperProps {
   children: ReactNode
-  type?: 'base' | 'tab' | 'main'
+  type?: 'base' | 'main'
   title?: string
   showBack?: boolean
   onBack?: () => void
-  activeTab?: 'discover' | 'activities' | 'notifications' | 'profile' | 'home' | 'wall'
 }
 
 /**
@@ -23,16 +21,10 @@ export default function layoutWrapper({
   type = 'base',
   title = '',
   showBack = false,
-  onBack,
-  activeTab = 'discover'
+  onBack
 }: LayoutWrapperProps) {
   // 根据类型选择不同的布局组件
   switch (type) {
-    case 'tab':
-      return React.createElement(
-        TabLayout,
-        { activeTab: activeTab, children: children }
-      )
     case 'main':
       return React.createElement(
         MainLayout,
