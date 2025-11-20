@@ -11,7 +11,7 @@ export default defineAppConfig({
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#ffffff',
-    navigationBarTitleText: '兴趣交友',
+    navigationBarTitleText: 'HeartWall',
     navigationBarTextStyle: 'black',
   }
 })

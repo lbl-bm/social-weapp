@@ -9,18 +9,69 @@
   position: relative;
 }
 
-.tabs {
-  display: flex;
-  gap: $space-24;
-  align-items: flex-end;
-  justify-content: center;
-  padding: $space-8 0 $space-10;
+.search-section {
+  padding: $space-12 $space-16;
+  background: $color-bg;
   border-bottom: 1px solid $color-border;
   position: sticky;
-  top: $navbar-height;
+  top: 50px;
+  z-index: 12;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+  padding: $space-8 $space-12;
+  background: $color-bg-secondary;
+  border-radius: $radius-round;
+  height: 64px;
+  box-sizing: border-box;
+}
+
+.date-capsule {
+  display: flex;
+  align-items: center;
+  padding: 0 $space-12;
+  height: 56px;
+  border-radius: $radius-round;
   background: $color-bg;
-  z-index: 10;
-  flex-shrink: 0;
+  border: 1PX solid $color-border;
+}
+
+.date-text {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.search-input {
+  flex: 1;
+  font-size: $font-size-base;
+}
+
+.clear-btn {
+  padding: 0 $space-8;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.chips {
+  display: flex;
+  gap: $space-8;
+  margin-top: $space-8;
+}
+
+.chip {
+  padding: $space-4 $space-8;
+  background: $color-bg-secondary;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.chip.active {
+  background: $color-primary;
+  color: #ffffff;
 }
 
 .tab {

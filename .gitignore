@@ -42,3 +42,6 @@ project.private.config.json
 Thumbs.db
 .swc
 
+# Style Guide
+src/styles/Style-guide
+

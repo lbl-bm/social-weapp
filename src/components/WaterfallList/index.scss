@@ -1,0 +1,113 @@
+@import '@/styles/design-tokens.scss';
+
+.wf-list {
+  width: 100%;
+  padding: $space-12;
+  box-sizing: border-box;
+}
+
+.wf-columns {
+  display: flex;
+  align-items: flex-start;
+  margin-left: -$space-12;
+}
+
+.wf-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: $space-12;
+}
+
+.wf-card {
+  position: relative;
+  background: $color-bg;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  padding: $space-12;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin-bottom: $space-12;
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-poster {
+  width: 100%;
+  height: 280px;
+  border-radius: $radius-sm;
+  display: block;
+}
+
+.wf-poster.placeholder {
+  width: 100%;
+  height: 280px;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  display: block;
+}
+
+.wf-title {
+  display: block;
+  margin-top: $space-8;
+  font-size: $font-size-lg;
+  color: $color-text;
+}
+
+.wf-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  display: block;
+}
+
+.wf-content {
+  margin-top: $space-8;
+}
+
+.wf-name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.wf-intro {
+  margin-top: $space-4;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.wf-todos {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.wf-todo-item {
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+}
+
+.wf-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: $radius-round;
+  background: $color-border;
+}
+
+.wf-todo-text {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.wf-loading,
+.wf-no-more,
+.wf-empty {
+  padding: $space-32;
+  text-align: center;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}

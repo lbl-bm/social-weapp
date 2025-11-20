@@ -1,8 +1,9 @@
 import React from 'react'
-import { View, Text } from '@tarojs/components'
+import { View } from '@tarojs/components'
 import { withLayout } from '../layouts'
 import TopFixedBar from '@/components/TopFixedBar'
 import Taro from '@tarojs/taro'
+import WallMapView from '@/modules/wall-map/layers/WallMapView'
 
 function WallMapPage() {
   return (
@@ -21,8 +22,8 @@ function WallMapPage() {
           }
         }}
       />
-      <View className="page-content" style={{ padding: '24px' }}>
-        <Text>地图模块占位</Text>
+      <View className="page-content" style={{ padding: '0' }}>
+        <WallMapView />
       </View>
     </>
   )
