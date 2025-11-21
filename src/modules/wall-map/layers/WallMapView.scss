@@ -39,6 +39,7 @@
   display: flex;
   align-items: center;
   gap: $space-6;
+  transition: transform $transition-slide, opacity $transition-fade;
 }
 
 .bubble-user {
@@ -90,6 +91,36 @@
 .topic-sub {
   font-size: $font-size-xs;
   color: $color-text-muted;
+}
+
+/* 聚合芯片样式：显示统计数字，占位渲染 */
+.cluster-chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  min-width: $badge-min-width;
+  height: $badge-size;
+  padding: 0 $space-10;
+  border-radius: $radius-round;
+  background: linear-gradient(135deg, rgba(0,0,0,0.06), rgba(0,0,0,0.03));
+  border: 1PX solid $color-border;
+  box-shadow: $shadow-card;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform $transition-slide, opacity $transition-fade;
+}
+
+.cluster-count {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+/* 低端机降级：关闭过渡效果，避免卡顿 */
+.reduce {
+  transition: none !important;
 }
 
 .hint {

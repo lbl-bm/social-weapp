@@ -20,6 +20,14 @@ export type MapBubble =
       activeCount: number
       posterCount: number
     }
+  | {
+      id: string
+      type: 'cluster'
+      x: number
+      y: number
+      count: number
+      bbox: { minX: number; minY: number; maxX: number; maxY: number }
+    }
 
 // 模拟延时
 function delay(ms: number) {
@@ -27,12 +35,33 @@ function delay(ms: number) {
 }
 
 // 根据视口与缩放生成模糊坐标与随机微偏移的气泡数据
+import { get, API_BASE_URL } from '@/services/api'
+
 export async function fetchMapBubbles(params: {
   width: number
   height: number
   zoom: number
+  center?: { lat: number; lng: number }
 }): Promise<MapBubble[]> {
-  const { width, height, zoom } = params
+  const { width, height, zoom, center } = params
+  // 优先尝试真实接口，失败则回退到mock
+  try {
+    const query: Record<string, any> = {
+      zoom,
+      width,
+      height,
+    }
+    if (center) {
+      query.lat = center.lat
+      query.lng = center.lng
+    }
+    const resp = await get<{ items: MapBubble[] }>('/v1/map/bubbles', query)
+    if (resp && Array.isArray(resp.items) && resp.items.length) {
+      return resp.items
+    }
+  } catch (e) {
+    // 忽略错误，回退到mock
+  }
   await delay(200)
 
   // 地图逻辑尺寸（简单倍数映射）
@@ -76,4 +105,34 @@ export async function fetchMapBubbles(params: {
   }
 
   return items
+}
+
+export type MapDetail = {
+  id: string
+  title: string
+  subtitle: string
+  posterCount: number
+  participantCount: number
+  cover?: string
+}
+
+export async function fetchMapDetail(id: string): Promise<MapDetail> {
+  await delay(200)
+  const isUser = id.startsWith('u-')
+  if (isUser) {
+    return {
+      id,
+      title: '用户心墙',
+      subtitle: '附近 · 轻互动',
+      posterCount: Math.floor(Math.random() * 50) + 5,
+      participantCount: Math.floor(Math.random() * 200) + 20,
+    }
+  }
+  return {
+    id,
+    title: '话题心墙',
+    subtitle: '活跃度提升中',
+    posterCount: Math.floor(Math.random() * 300) + 50,
+    participantCount: Math.floor(Math.random() * 800) + 100,
+  }
 }

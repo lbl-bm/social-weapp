@@ -2,10 +2,25 @@ import React from 'react'
 import { View, MovableArea, MovableView, Text } from '@tarojs/components'
 import useWallMapViewModel from '../hooks/useWallMapViewModel'
 import './WallMapView.scss'
+import DrawerCard from '@/components/DrawerCard'
 
 // 视图组件：二维格网地图与气泡渲染
 export default function WallMapView() {
-  const { viewport, contentSize, zoom, bubbles, handleScale } = useWallMapViewModel()
+  const {
+    viewport,
+    contentSize,
+    zoom,
+    renderItems,
+    handleScale,
+    handleClusterTap,
+    reduceMotion,
+    drawerOpen,
+    drawerState,
+    drawerData,
+    setDrawerState,
+    openDrawer,
+    closeDrawer,
+  } = useWallMapViewModel()
 
   return (
     <View className="wall-map-container">
@@ -13,38 +28,74 @@ export default function WallMapView() {
       <MovableArea className="map-area" style={{ width: `${viewport.width}px`, height: `${viewport.height - 100}px` }}>
         <MovableView
           className="map-content"
-          direction="all"
-          inertia
-          scale
+          direction={drawerOpen ? 'none' : 'all'}
+          inertia={!drawerOpen}
+          scale={!drawerOpen}
           scaleMin={0.6}
           scaleMax={2}
           scaleValue={zoom}
           onScale={(e) => handleScale((e.detail as any).scale)}
           style={{ width: `${contentSize.width}px`, height: `${contentSize.height}px` }}
+          disabled={drawerOpen}
+          onClick={() => {
+            if (drawerOpen) closeDrawer()
+          }}
         >
           {/* 格网背景层 */}
           <View className="grid-layer" />
 
-          {/* 气泡层：头像与话题两类 */}
-          {bubbles.map((b) => {
+          {/* 气泡层：头像与话题两类，支持聚合芯片 */}
+          {renderItems.map((b) => {
             const style = { left: `${b.x}px`, top: `${b.y}px` }
-            if (b.type === 'user') {
+            if ((b as any).type === 'cluster') {
               return (
-                <View className="bubble bubble-user" key={b.id} style={style}>
+                <View
+                  className={`cluster-chip ${reduceMotion ? 'reduce' : ''}`}
+                  key={(b as any).id}
+                  style={style}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handleClusterTap()
+                  }}
+                >
+                  <Text className="cluster-count">{(b as any).count}</Text>
+                </View>
+              )
+            }
+            const item: any = b
+            if (item.type === 'user') {
+              return (
+                <View
+                  className={`bubble bubble-user ${reduceMotion ? 'reduce' : ''}`}
+                  key={item.id}
+                  style={style}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    openDrawer(item)
+                  }}
+                >
                   <View className="bubble-avatar" />
                   <View className="bubble-texts">
-                    <Text className="bubble-name">{b.nickname}</Text>
-                    <Text className="bubble-sub">{b.mood} · {b.distanceText}</Text>
+                    <Text className="bubble-name">{item.nickname}</Text>
+                    <Text className="bubble-sub">{item.mood} · {item.distanceText}</Text>
                   </View>
                 </View>
               )
             }
             return (
-              <View className="bubble bubble-topic" key={b.id} style={style}>
+              <View
+                className={`bubble bubble-topic ${reduceMotion ? 'reduce' : ''}`}
+                key={item.id}
+                style={style}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  openDrawer(item)
+                }}
+              >
                 <View className="topic-dot" />
                 <View className="bubble-texts">
-                  <Text className="topic-name">{b.topicName}</Text>
-                  <Text className="topic-sub">活跃度 {b.activeCount} · 海报 {b.posterCount}</Text>
+                  <Text className="topic-name">{item.topicName}</Text>
+                  <Text className="topic-sub">活跃度 {item.activeCount} · 海报 {item.posterCount}</Text>
                 </View>
               </View>
             )
@@ -56,6 +107,14 @@ export default function WallMapView() {
           </View>
         </MovableView>
       </MovableArea>
+      <DrawerCard
+        open={drawerOpen}
+        state={drawerState}
+        data={drawerData as any}
+        reduceMotion={reduceMotion}
+        onStateChange={setDrawerState}
+        onClose={closeDrawer}
+      />
     </View>
   )
 }

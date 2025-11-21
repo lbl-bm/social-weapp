@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { fetchMapBubbles, type MapBubble } from '../services/WallMapService'
+import { fetchMapBubbles, fetchMapDetail, type MapBubble } from '../services/WallMapService'
 
 // 视图模型：负责缩放、平移与数据加载
 export default function useWallMapViewModel() {
@@ -10,12 +10,24 @@ export default function useWallMapViewModel() {
   const [zoom, setZoom] = useState(1)
   // 可平移内容尺寸（用于定位）
   const [contentSize, setContentSize] = useState({ width: 1200, height: 1200 })
-  // 气泡数据
+  // 原始气泡数据（用户与话题）
   const [bubbles, setBubbles] = useState<MapBubble[]>([])
   // 加载状态
   const [loading, setLoading] = useState(false)
+  // 动效降级标记（低端机关闭复杂动效）
+  const [reduceMotion, setReduceMotion] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
+  const [drawerData, setDrawerData] = useState<{
+    id: string
+    title: string
+    subtitle: string
+    posterCount: number
+    participantCount: number
+    cover?: string
+  } | undefined>(undefined)
 
-  // 初始化视口尺寸
+  // 初始化视口尺寸与地理中心
   useEffect(() => {
     try {
       const info = Taro.getSystemInfoSync()
@@ -23,20 +35,39 @@ export default function useWallMapViewModel() {
       const h = info.windowHeight
       setViewport({ width: w, height: h })
       setContentSize({ width: w * 3, height: h * 3 })
+      // 根据设备性能信息降级动效（微信环境可能提供 benchmarkLevel）
+      const level = (info as any).benchmarkLevel as number | undefined
+      if (typeof level === 'number') {
+        setReduceMotion(level <= 15)
+      } else {
+        // 无法获取性能等级时，保守不降级
+        setReduceMotion(false)
+      }
     } catch {
       // 忽略错误
     }
   }, [])
 
+  const [center, setCenter] = useState<{ lat: number; lng: number } | undefined>(undefined)
+  useEffect(() => {
+    Taro.getLocation({ type: 'gcj02' })
+      .then((res: any) => {
+        setCenter({ lat: res.latitude, lng: res.longitude })
+      })
+      .catch(() => {
+        setCenter(undefined)
+      })
+  }, [])
+
   const reload = useCallback(async () => {
     setLoading(true)
     try {
-      const data = await fetchMapBubbles({ width: viewport.width, height: viewport.height, zoom })
+      const data = await fetchMapBubbles({ width: viewport.width, height: viewport.height, zoom, center })
       setBubbles(data)
     } finally {
       setLoading(false)
     }
-  }, [viewport.width, viewport.height, zoom])
+  }, [viewport.width, viewport.height, zoom, center])
 
   useEffect(() => {
     reload()
@@ -47,13 +78,118 @@ export default function useWallMapViewModel() {
     setZoom(clamped)
   }, [])
 
+  // 聚合项目类型（渲染用）
+  type ClusterItem = {
+    id: string
+    type: 'cluster'
+    x: number
+    y: number
+    count: number
+    bbox: { minX: number; minY: number; maxX: number; maxY: number }
+  }
+
+  // 基于缩放的聚合参数
+  const CLUSTER_BREAKPOINT = 1.15 // 小于该缩放进入聚合模式
+  const CLUSTER_MIN_COUNT = 3 // 单格最少元素形成聚合
+
+  // 聚合算法：基于网格分箱，对同一网格内的元素进行合并
+  const renderItems = useMemo<(MapBubble | ClusterItem)[]>(() => {
+    const result: (MapBubble | ClusterItem)[] = []
+    if (!bubbles || bubbles.length === 0) return result
+
+    // 当缩放较小时启用聚合
+    const enableCluster = zoom < CLUSTER_BREAKPOINT
+
+    if (!enableCluster) {
+      // 缩放足够大时直接渲染原始元素（包含后端返回的cluster将被忽略）
+      return bubbles.filter((b) => (b as any).type !== 'cluster') as MapBubble[]
+    }
+
+    // 网格大小随缩放变化：缩小时增大格子以提升聚合程度
+    const baseCell = 140 // 基准格尺寸（像素）
+    const cellSize = baseCell / Math.max(zoom, 0.6)
+
+    // 分箱并统计
+    const bins = new Map<string, { items: MapBubble[]; minX: number; minY: number; maxX: number; maxY: number }>()
+
+    for (const b of bubbles) {
+      const cx = Math.floor(b.x / cellSize)
+      const cy = Math.floor(b.y / cellSize)
+      const key = `${cx},${cy}`
+      const bin = bins.get(key)
+      if (!bin) {
+        bins.set(key, {
+          items: [b],
+          minX: b.x,
+          minY: b.y,
+          maxX: b.x,
+          maxY: b.y,
+        })
+      } else {
+        bin.items.push(b)
+        bin.minX = Math.min(bin.minX, b.x)
+        bin.minY = Math.min(bin.minY, b.y)
+        bin.maxX = Math.max(bin.maxX, b.x)
+        bin.maxY = Math.max(bin.maxY, b.y)
+      }
+    }
+
+    // 生成渲染项：达到阈值的格子输出聚合芯片，否则输出原始元素
+    let clusterSeq = 0
+    bins.forEach((bin) => {
+      if (bin.items.length >= CLUSTER_MIN_COUNT) {
+        const avgX = bin.items.reduce((s, it) => s + it.x, 0) / bin.items.length
+        const avgY = bin.items.reduce((s, it) => s + it.y, 0) / bin.items.length
+        const cluster: ClusterItem = {
+          id: `c-${Math.round(zoom * 100)}-${clusterSeq++}`,
+          type: 'cluster',
+          x: avgX,
+          y: avgY,
+          count: bin.items.length,
+          bbox: { minX: bin.minX, minY: bin.minY, maxX: bin.maxX, maxY: bin.maxY },
+        }
+        result.push(cluster)
+      } else {
+        // 保留原始元素（过滤后端 cluster）
+        result.push(...bin.items.filter((x) => (x as any).type !== 'cluster'))
+      }
+    })
+
+    return result
+  }, [bubbles, zoom])
+
+  // 点击聚合芯片时提升缩放（仅缩放，不打开详情）
+  const handleClusterTap = useCallback(() => {
+    const next = Math.min(2.0, zoom * 1.25)
+    setZoom(next)
+  }, [zoom])
+
+  const openDrawer = useCallback(async (item: MapBubble) => {
+    setDrawerOpen(true)
+    setDrawerState('half')
+    const detail = await fetchMapDetail(item.id)
+    setDrawerData(detail)
+  }, [])
+
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false)
+  }, [])
+
   return {
     viewport,
     contentSize,
     zoom,
-    bubbles,
+    renderItems,
     loading,
     handleScale,
+    handleClusterTap,
+    reduceMotion,
+    drawerOpen,
+    drawerState,
+    drawerData,
+    setDrawerState,
+    openDrawer,
+    closeDrawer,
     reload,
   }
 }

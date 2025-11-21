@@ -1,0 +1,129 @@
+@import '@/styles/design-tokens.scss';
+
+.drawer-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity $transition-base;
+  z-index: $z-index-modal-backdrop;
+}
+
+.drawer-card {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  transform: translateY(100%);
+  background: $color-bg;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  box-shadow: $shadow-elevated;
+  transition: transform $transition-slow, height $transition-slow;
+  will-change: transform, height;
+  z-index: $z-index-modal;
+}
+
+.drawer-card.open {
+  transform: translateY(0);
+}
+
+.drawer-card.state-half.open {
+  height: 60vh;
+}
+
+.drawer-card.state-full.open {
+  height: 92vh;
+}
+
+.drawer-card.reduce {
+  transition: opacity $transition-fade;
+}
+
+.drawer-handle {
+  width: 80px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: $color-border;
+  margin: $space-12 auto;
+}
+
+.drawer-content {
+  padding: $space-12 $space-16;
+}
+
+.drawer-cover {
+  width: 100%;
+  height: 200px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-secondary;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f09819, #ff512f);
+}
+
+.drawer-meta {
+  margin-top: $space-12;
+}
+
+.drawer-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.drawer-sub {
+  margin-top: $space-4;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.drawer-stats {
+  display: flex;
+  gap: $space-16;
+  margin-top: $space-16;
+}
+
+.stat {
+  flex: 1;
+  background: $color-bg-secondary;
+  border-radius: $radius-sm;
+  padding: $space-10;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.stat-label {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.drawer-actions {
+  display: flex;
+  gap: $space-12;
+  margin-top: $space-16;
+}
+
+.action-btn {
+  flex: 1;
+  padding: $space-10;
+  text-align: center;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: #fff;
+}
