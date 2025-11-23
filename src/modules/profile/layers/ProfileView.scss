@@ -1,0 +1,287 @@
+@import '@/styles/design-tokens.scss';
+
+.profile-container {
+  padding: $space-12;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-12;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.ph-left {
+  display: flex;
+  align-items: center;
+  gap: $space-12;
+}
+
+.ph-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+}
+
+.ph-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.ph-name {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.ph-sub {
+  margin-top: $space-4;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.ph-intro {
+  margin-top: $space-4;
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.ph-actions {
+  display: flex;
+  gap: $space-8;
+}
+
+.ph-btn {
+  padding: $space-6 $space-12;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: #fff;
+}
+
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-8;
+  margin-top: $space-12;
+}
+
+.tag {
+  padding: $space-4 $space-8;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text;
+}
+
+.profile-loading {
+  margin-top: $space-12;
+  text-align: center;
+  color: $color-text-secondary;
+}
+
+.profile-danmaku {
+  margin-top: $space-12;
+  overflow: hidden;
+  height: 40px;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.dm-track {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-12;
+  white-space: nowrap;
+  animation: dm-scroll 18s linear infinite;
+}
+
+.dm-item {
+  padding: 0 $space-8;
+  color: $color-text;
+}
+
+@keyframes dm-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.todolist-list {
+  margin-top: $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+}
+
+.todo-card {
+  padding: $space-10;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.todo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.todo-title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.todo-location {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.todo-content {
+  margin-top: $space-6;
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.profile-calendar {
+  display: flex;
+  align-items: center;
+  gap: $space-12;
+  margin-top: $space-12;
+}
+
+.calendar-capsule {
+  padding: $space-6 $space-12;
+  border: 1PX solid $color-border;
+  border-radius: $radius-round;
+  background: $color-bg;
+}
+
+.publish-btn {
+  padding: $space-6 $space-12;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: #fff;
+}
+
+.profile-wall {
+  margin-top: $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.wall-card {
+  padding: $space-10;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.wc-text {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.wc-route {
+  margin-top: $space-4;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.wall-empty {
+  padding: $space-12;
+  text-align: center;
+  color: $color-text-secondary;
+}
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: $z-index-modal-backdrop;
+}
+
+.modal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  transform: translateY(100%);
+  background: $color-bg;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  z-index: $z-index-modal;
+  transition: transform $transition-base, height $transition-base;
+}
+
+.modal.open {
+  transform: translateY(0);
+  height: 60vh;
+}
+
+.modal-body {
+  padding: $space-12;
+}
+
+.modal-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.modal-text {
+  margin-top: $space-8;
+  min-height: 160px;
+  border: 1PX solid $color-border;
+  border-radius: $radius-sm;
+  padding: $space-8;
+}
+
+.modal-route {
+  margin-top: $space-8;
+  border: 1PX solid $color-border;
+  border-radius: $radius-sm;
+  padding: $space-8;
+}
+
+/* 覆盖：将标签置于header底部并调高弹幕高度 */
+.profile-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: $space-8;
+}
+
+.profile-danmaku {
+  height: 120px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: $space-12;
+  margin-top: $space-12;
+}
+
+.modal-btn {
+  flex: 1;
+  text-align: center;
+  padding: $space-10;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  color: $color-text;
+}
+
+.modal-btn.submit {
+  background: $color-primary;
+  color: #fff;
+}
+.ph-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-6;
+}

@@ -1,0 +1,82 @@
+@import '@/styles/design-tokens.scss';
+
+.calendar-wall {
+  margin-top: $space-12;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.cw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-10 $space-12;
+}
+
+.cw-title {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.cw-actions {
+  display: flex;
+  gap: $space-8;
+}
+
+.cw-publish,
+.cw-toggle {
+  padding: $space-6 $space-12;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  color: $color-text;
+}
+
+.cw-publish {
+  background: $color-primary;
+  color: #fff;
+}
+
+.cw-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: $space-8;
+  padding: $space-10 $space-12 $space-12;
+}
+
+.calendar-wall.expanded .cw-grid {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cw-cell {
+  border: 1PX solid $color-border;
+  border-radius: $radius-sm;
+  padding: $space-6;
+  min-height: 72px;
+  background: $color-bg;
+}
+
+.cw-cell.today {
+  outline: 2PX solid $color-primary;
+}
+
+.cw-date {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.cw-item {
+  display: block;
+  margin-top: $space-4;
+  font-size: $font-size-xs;
+  color: $color-text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-more {
+  margin-top: $space-4;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

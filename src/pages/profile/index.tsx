@@ -23,6 +23,8 @@ function ProfilePage() {
             return
           }
         }}
+        onClickLeft={() => vm.handleMessage()}
+        onClickRight={() => vm.handleSettings()}
       />
       <View className="page-content">
         <ProfileView {...vm} />

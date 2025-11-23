@@ -12,7 +12,7 @@
   background: $color-bg;
   border-bottom: 1px solid $color-border;
   box-shadow: $shadow-header;
-}
+  }
 
 .top-fixed-bar__item {
   color: $color-text-muted;
@@ -47,4 +47,21 @@
 
 .top-fixed-bar__item--hover .top-fixed-bar__label {
   transform: scale(0.98);
+}
+.top-fixed-bar__action {
+  position: absolute;
+  bottom: $space-6;
+}
+
+.top-fixed-bar__action.left {
+  left: $space-12;
+}
+
+.top-fixed-bar__action.right {
+  right: $space-12;
+}
+
+.action-icon {
+  width: 28px;
+  height: 28px;
 }
