@@ -95,7 +95,7 @@ export default function WallMapView() {
                 <View className="topic-dot" />
                 <View className="bubble-texts">
                   <Text className="topic-name">{item.topicName}</Text>
-                  <Text className="topic-sub">活跃度 {item.activeCount} · 海报 {item.posterCount}</Text>
+                  <Text className="topic-sub">活跃度 {item.activeCount} · 墙纸  {item.posterCount}</Text>
                 </View>
               </View>
             )

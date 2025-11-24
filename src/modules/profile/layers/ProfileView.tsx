@@ -2,6 +2,9 @@
 import React from 'react'
 import { View, Text, Image, Textarea, Input } from '@tarojs/components'
 import CalendarWall from '@/components/CalendarWall'
+import WaterfallList, { type WaterfallItem } from '@/components/WaterfallList'
+import '@/components/WaterfallList/index.scss'
+import '@/components/WaterfallList/index.scss'
 import './ProfileView.scss'
 
 type Props = {
@@ -15,6 +18,9 @@ type Props = {
   interests: string[]
   date: string
   todos: { id: string; text: string; route?: string; date: string }[]
+  posters: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }[]
+  posterGroups: { date: string; items: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }[] }[]
+  posterPreview: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string } | null
   modalOpen: boolean
   formText: string
   formRoute: string
@@ -25,12 +31,15 @@ type Props = {
   closePublish: () => void
   submitPublish: () => void
   loadTodos: (d: string) => Promise<{ id: string; text: string; route?: string; date: string }[]>
+  openPoster: (p: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }) => void
+  closePoster: () => void
   handleSettings: () => void
   handleMessage: () => void
 }
 
-export default function ProfileView({ title, loading, avatar, nickname, city, intro, tags, interests, date, todos, modalOpen, formText, formRoute, setFormText, setFormRoute, handleDateChange, openPublish, closePublish, submitPublish, loadTodos, handleSettings, handleMessage }: Props) {
+export default function ProfileView({ title, loading, avatar, nickname, city, intro, tags, interests, date, todos, posters, posterGroups, posterPreview, modalOpen, formText, formRoute, setFormText, setFormRoute, handleDateChange, openPublish, closePublish, submitPublish, loadTodos, openPoster, closePoster, handleSettings, handleMessage }: Props) {
   const dm = ['今天天气不错，记录一下心情', '跑步5公里，坚持就是胜利', '看展览，收集灵感', '读书30分钟，保持专注', '摄影练习，光影观察']
+  const dmOffsets = React.useMemo(() => dm.map((_, i) => (i % 3) * 40 + ((i * 37) % 80)), [dm])
   return (
     <View className="profile-container">
       <View className="profile-header">
@@ -56,30 +65,53 @@ export default function ProfileView({ title, loading, avatar, nickname, city, in
       <CalendarWall currentDate={date} loadItems={loadTodos} onPickDate={(d) => handleDateChange(d)} onPublishToday={openPublish} />
 
       <View className="profile-danmaku">
-        <View className="dm-track">
-          {dm.concat(dm).map((t, i) => (
-            <View key={i} className="dm-item"><Text>{t}</Text></View>
-          ))}
-        </View>
+        <View className="dm-title"><Text>留言板</Text></View>
+        {[0, 1, 2].map((line) => (
+          <View key={line} className="dm-line">
+            <View className="dm-track" style={{ animationDuration: `${14 + line * 4}s` }}>
+              {dm.concat(dm).map((t, i) => {
+                const idx = i % dm.length
+                const ml = dmOffsets[idx]
+                return (
+                  <View key={`${line}-${i}`} className="dm-item" style={{ marginLeft: `${ml}px` }}>
+                    <Text>{t}</Text>
+                  </View>
+                )
+              })}
+            </View>
+          </View>
+        ))}
       </View>
 
-      <View className="todolist-list">
-        {todos.map((it) => {
-          const text = it.text || ''
-          const title = text.length > 12 ? text.slice(0, 12) : text
-          const content = text.length > 12 ? text.slice(12) : ''
+      <View className="poster-section">
+        {posterGroups.map((g) => {
+          const items: WaterfallItem[] = []
+          g.items.forEach((p) => {
+            items.push({ id: p.id, type: 'poster', image: p.cover || '', title: p.title || p.mood || '墙纸 ' })
+          })
+          if (g.date === date && todos.length > 0) {
+            items.push({ id: `todo-${g.date}`, type: 'todolist', title: 'to-do-list', items: todos.map((it) => it.text || '') })
+          }
           return (
-            <View key={it.id} className="todo-card">
-              <View className="todo-header">
-                <Text className="todo-title">{title}</Text>
-                {!!it.route && <Text className="todo-location">{it.route}</Text>}
-              </View>
-              {!!content && <Text className="todo-content">{content}</Text>}
+            <View key={g.date} className="poster-group">
+              <Text className="poster-date">{g.date}</Text>
+              <WaterfallList items={items} columns={2} />
             </View>
           )
         })}
-        {!todos.length && <View className="wall-empty"><Text>暂无事项</Text></View>}
+        {!posterGroups.length && <View className="wall-empty"><Text>暂无墙纸 </Text></View>}
       </View>
+
+      {posterPreview && (
+        <View className="poster-modal-mask" onClick={closePoster} />
+      )}
+      <View className={`poster-modal ${posterPreview ? 'open' : ''}`}>
+        <View className="poster-modal-body">
+          {posterPreview && <View className="poster-modal-cover"></View>}
+        </View>
+      </View>
+
+      <View className="todolist-list"></View>
 
       {modalOpen && (
         <View className="modal-mask" onClick={closePublish} />

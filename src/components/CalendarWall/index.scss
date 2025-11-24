@@ -10,7 +10,8 @@
 .cw-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  position: relative;
   padding: $space-10 $space-12;
 }
 
@@ -22,6 +23,30 @@
 .cw-actions {
   display: flex;
   gap: $space-8;
+  position: absolute;
+  right: $space-12;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cw-actions-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-12 $space-12;
+
+.cw-actions-center {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-4;
+  }
+}
+
+.cw-range-btn {
+  padding: $space-6 $space-12;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  color: $color-text;
 }
 
 .cw-publish,
@@ -33,31 +58,62 @@
 }
 
 .cw-publish {
+  margin-top: $space-8;
   background: $color-primary;
   color: #fff;
+}
+
+.cw-scroll {
+  padding: $space-10 $space-14 $space-12;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.cw-content {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cw-row {
+  display: inline-flex;
+  gap: $space-8;
 }
 
 .cw-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: $space-8;
-  padding: $space-10 $space-12 $space-12;
+  gap: $space-4;
+  width: 100%;
 }
 
 .calendar-wall.expanded .cw-grid {
   grid-template-columns: repeat(7, 1fr);
+  padding: $space-10 $space-12 $space-12;
 }
 
 .cw-cell {
   border: 1PX solid $color-border;
   border-radius: $radius-sm;
-  padding: $space-6;
-  min-height: 72px;
+  padding: $space-4;
+  min-height: 48px;
   background: $color-bg;
 }
 
-.cw-cell.today {
-  outline: 2PX solid $color-primary;
+.cw-week-cell {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cw-week-cell:last-child {
+  margin-right: $space-2;
+}
+
+.cw-cell.today .cw-date {
+  color: $color-text;
+  font-weight: $font-weight-semibold;
 }
 
 .cw-date {
@@ -65,18 +121,6 @@
   color: $color-text-secondary;
 }
 
-.cw-item {
-  display: block;
-  margin-top: $space-4;
-  font-size: $font-size-xs;
-  color: $color-text;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+.cw-item { display: none; }
 
-.cw-more {
-  margin-top: $space-4;
-  font-size: $font-size-xs;
-  color: $color-text-muted;
-}
+.cw-more { display: none; }

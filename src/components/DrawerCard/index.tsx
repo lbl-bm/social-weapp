@@ -80,7 +80,7 @@ export default function DrawerCard({ open, state, data, reduceMotion = false, on
           <View className="drawer-stats">
             <View className="stat">
               <Text className="stat-val">{data?.posterCount ?? 0}</Text>
-              <Text className="stat-label">海报数</Text>
+              <Text className="stat-label">墙纸数</Text>
             </View>
             <View className="stat">
               <Text className="stat-val">{data?.participantCount ?? 0}</Text>

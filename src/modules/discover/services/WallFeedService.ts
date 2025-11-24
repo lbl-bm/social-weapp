@@ -4,7 +4,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function mockItems(page: number, seed: number): WaterfallItem[] {
   const arr: WaterfallItem[] = []
-  const posterTitles = ['电影夜海报', '旅行心情海报', '阅读打卡海报', '跑步记录海报']
+  const posterTitles = ['电影夜', '旅行心情', '阅读打卡', '跑步记录']
   const intros = ['兴趣：音乐/电影/运动', '城市：上海，热爱摄影', '喜欢独立摇滚与科幻片', '周末露营爱好者']
   const todoPools = [
     ['去看电影', '写读书笔记', '跑步5公里'],
@@ -25,7 +25,7 @@ function mockItems(page: number, seed: number): WaterfallItem[] {
       arr.push({ id, type: 'profile_summary', avatar: '', nickname, intro })
     } else {
       const items = todoPools[(i + seed) % todoPools.length]
-      arr.push({ id, type: 'todolist', title: '今日事项', items })
+      arr.push({ id, type: 'todolist', title: 'to-do-list', items })
     }
   }
   return arr

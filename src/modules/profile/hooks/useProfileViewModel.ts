@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchProfileMe, updateProfileMe, type ProfileMe } from '../services/ProfileService'
 import { fetchTodolist, createTodolist, type TodoItem } from '../services/TodolistService'
+import { fetchPostersRange, type PosterItem } from '../services/PosterService'
 import { useUserStore } from '@/store/userStore'
 
 export default function useProfileViewModel() {
@@ -17,6 +18,9 @@ export default function useProfileViewModel() {
     return `${d.getFullYear()}-${m}-${day}`
   })
   const [todos, setTodos] = useState<TodoItem[]>([])
+  const [posters, setPosters] = useState<PosterItem[]>([])
+  const [posterGroups, setPosterGroups] = useState<{ date: string; items: PosterItem[] }[]>([])
+  const [posterPreview, setPosterPreview] = useState<PosterItem | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
   const [formText, setFormText] = useState('')
   const [formRoute, setFormRoute] = useState('')
@@ -58,8 +62,32 @@ export default function useProfileViewModel() {
     }
   }, [date])
 
+  useEffect(() => {
+    let mounted = true
+    setLoading(true)
+    fetchPostersRange(date, 14)
+      .then((items) => {
+        if (!mounted) return
+        setPosters(items)
+        const map = new Map<string, PosterItem[]>()
+        items.forEach((it) => {
+          const arr = map.get(it.date) || []
+          arr.push(it)
+          map.set(it.date, arr)
+        })
+        const groups = Array.from(map.entries())
+          .sort((a, b) => (a[0] < b[0] ? 1 : -1))
+          .map(([d, arr]) => ({ date: d, items: arr }))
+        setPosterGroups(groups)
+      })
+      .finally(() => setLoading(false))
+    return () => {
+      mounted = false
+    }
+  }, [date])
+
   const handleSettings = useCallback(() => {
-    Taro.navigateTo({ url: '/pages/profile-edit/index' })
+    Taro.navigateTo({ url: '/pages/settings/index' })
   }, [])
 
   const handleMessage = useCallback(() => {
@@ -101,6 +129,10 @@ export default function useProfileViewModel() {
       const created = await createTodolist({ text: formText.trim(), route: formRoute.trim() || undefined, date })
       setTodos((prev) => [created, ...prev])
       Taro.showToast({ title: '已发布', icon: 'success' })
+      try {
+        const items = await fetchPostersRange(date, 14)
+        setPosters(items)
+      } catch {}
       closePublish()
     } finally {
       setLoading(false)
@@ -110,6 +142,14 @@ export default function useProfileViewModel() {
   const loadTodos = useCallback(async (d: string) => {
     const items = await fetchTodolist(d)
     return items
+  }, [])
+
+  const openPoster = useCallback((p: PosterItem) => {
+    setPosterPreview(p)
+  }, [])
+
+  const closePoster = useCallback(() => {
+    setPosterPreview(null)
   }, [])
 
   const tags = profile?.tags || state.userInfo?.tags || []
@@ -126,6 +166,9 @@ export default function useProfileViewModel() {
     interests,
     date,
     todos,
+    posters,
+    posterGroups,
+    posterPreview,
     modalOpen,
     formText,
     formRoute,
@@ -136,6 +179,8 @@ export default function useProfileViewModel() {
     closePublish,
     submitPublish,
     loadTodos,
+    openPoster,
+    closePoster,
     handleSettings,
     handleMessage,
     handleQuickUpdate,

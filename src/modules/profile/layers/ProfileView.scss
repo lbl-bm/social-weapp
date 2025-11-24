@@ -85,10 +85,20 @@
 .profile-danmaku {
   margin-top: $space-12;
   overflow: hidden;
-  height: 40px;
+  height: 120px;
   border: 1PX solid $color-border;
   border-radius: $radius-md;
   background: $color-bg;
+  position: relative;
+  padding-top: $space-10;
+}
+
+.dm-line {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0.65;
 }
 
 .dm-track {
@@ -97,6 +107,8 @@
   gap: $space-12;
   white-space: nowrap;
   animation: dm-scroll 18s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .dm-item {
@@ -105,8 +117,18 @@
 }
 
 @keyframes dm-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.dm-title {
+  position: absolute;
+  left: $space-12;
+  top: $space-6;
+  font-size: $font-size-base;
+  color: $color-text;
+  opacity: 0.85;
+  z-index: $z-index-header;
 }
 
 .todolist-list {
@@ -114,6 +136,89 @@
   display: flex;
   flex-direction: column;
   gap: $space-10;
+}
+
+.poster-section {
+  margin-top: $space-12;
+}
+
+.poster-group {
+  margin-top: $space-8;
+}
+
+.poster-date {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.poster-cards {
+  margin-top: $space-8;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-8;
+}
+
+.poster-card {
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+  overflow: hidden;
+}
+
+.poster-cover {
+  height: 140px;
+  background: $color-bg-secondary;
+}
+
+.poster-info {
+  padding: $space-8 $space-10;
+}
+
+.poster-title {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.poster-meta {
+  margin-top: $space-4;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.poster-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: $z-index-modal-backdrop;
+}
+
+.poster-modal {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  transform: translateY(100%);
+  background: $color-bg;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  z-index: $z-index-modal;
+  transition: transform $transition-base, height $transition-base;
+}
+
+.poster-modal.open {
+  transform: translateY(0);
+  height: 80vh;
+}
+
+.poster-modal-body {
+  padding: $space-12;
+}
+
+.poster-modal-cover {
+  height: 60vh;
+  border-radius: $radius-md;
+  background: $color-bg-secondary;
 }
 
 .todo-card {
@@ -258,6 +363,7 @@
 
 .profile-danmaku {
   height: 120px;
+  background-color: rgba(242,242,247, 0.4);
 }
 
 .modal-actions {

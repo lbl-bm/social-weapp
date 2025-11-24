@@ -7,6 +7,7 @@ export default defineAppConfig({
     'pages/activities/index',
     'pages/notifications/index',
     'pages/profile/index',
+    'pages/settings/index',
   ],
   window: {
     backgroundTextStyle: 'light',
