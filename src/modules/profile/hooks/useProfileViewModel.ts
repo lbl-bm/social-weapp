@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchProfileMe, updateProfileMe, type ProfileMe } from '../services/ProfileService'
-import { fetchTodolist, createTodolist, type TodoItem } from '../services/TodolistService'
+import { fetchTodolist, createTodolist, createCofit, type TodoItem } from '../services/TodolistService'
 import { fetchPostersRange, type PosterItem } from '../services/PosterService'
 import { useUserStore } from '@/store/userStore'
 
@@ -24,6 +24,9 @@ export default function useProfileViewModel() {
   const [modalOpen, setModalOpen] = useState(false)
   const [formText, setFormText] = useState('')
   const [formRoute, setFormRoute] = useState('')
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
+  const [drawerItem, setDrawerItem] = useState<any>(null)
 
   useEffect(() => {
     let mounted = true
@@ -144,6 +147,17 @@ export default function useProfileViewModel() {
     return items
   }, [])
 
+  const handleCofit = useCallback(async (id: string) => {
+    try {
+      setTodos((prev) => prev.map((it) => (it.id === id ? { ...it, cofit: (it.cofit || 0) + 1 } : it)))
+      const resp = await createCofit({ id })
+      setTodos((prev) => prev.map((it) => (it.id === resp.id ? { ...it, cofit: resp.count } : it)))
+      Taro.showToast({ title: '已合拍', icon: 'success' })
+    } catch {
+      Taro.showToast({ title: '网络较慢，已重试', icon: 'none' })
+    }
+  }, [])
+
   const openPoster = useCallback((p: PosterItem) => {
     setPosterPreview(p)
   }, [])
@@ -152,10 +166,27 @@ export default function useProfileViewModel() {
     setPosterPreview(null)
   }, [])
 
+  const openDrawerPoster = useCallback((p: PosterItem, authorAvatar?: string, authorName?: string) => {
+    setDrawerItem({ type: 'poster', image: p.cover || '', title: p.title || p.mood || '墙纸', authorAvatar, authorName })
+    setDrawerState('half')
+    setDrawerOpen(true)
+  }, [])
+
+  const openDrawerTodolist = useCallback((items: TodoItem[], authorAvatar?: string, authorName?: string) => {
+    setDrawerItem({ type: 'todolist', title: '此刻', items, authorAvatar, authorName })
+    setDrawerState('half')
+    setDrawerOpen(true)
+  }, [])
+
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false)
+    setDrawerItem(null)
+  }, [])
+
   const tags = profile?.tags || state.userInfo?.tags || []
   const interests = profile?.interests || state.userInfo?.interests || []
 
-  return {
+    return {
     title,
     loading,
     avatar: profile?.avatar || state.userInfo?.avatar || '',
@@ -179,10 +210,18 @@ export default function useProfileViewModel() {
     closePublish,
     submitPublish,
     loadTodos,
+    handleCofit,
     openPoster,
     closePoster,
     handleSettings,
     handleMessage,
     handleQuickUpdate,
+    drawerOpen,
+    drawerState,
+    drawerItem,
+    setDrawerState,
+    openDrawerPoster,
+    openDrawerTodolist,
+    closeDrawer,
   }
 }

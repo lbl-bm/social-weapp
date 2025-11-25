@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { View, Text } from '@tarojs/components'
+import PublishEntryDrawer from '@/components/PublishEntryDrawer'
 import dayjs from '@/utils/dayjs'
 import './index.scss'
 
@@ -42,8 +43,8 @@ export default function CalendarWall({ currentDate, loadItems, onPickDate, onPub
   const [expanded, setExpanded] = useState(false)
   const [startDate, setStartDate] = useState<string>(() => dayjs(currentDate).add(-6, 'day').format('YYYY-MM-DD'))
   const days = useMemo(() => {
-    return expanded ? rangeMonth(currentDate) : rangeFromStart(7, startDate)
-  }, [expanded, currentDate, startDate])
+    return expanded ? rangeMonth(startDate) : rangeFromStart(7, startDate)
+  }, [expanded, startDate])
 
   const monthLabel = useMemo(() => {
     const base = expanded ? startDate : startOfMonthStr(currentDate)
@@ -84,14 +85,29 @@ export default function CalendarWall({ currentDate, loadItems, onPickDate, onPub
     }
   }, [expanded, startDate])
 
-  
+  // 发布入口抽屉状态
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
+  const closeDrawer = useCallback(() => setDrawerOpen(false), [])
+  const openDrawer = useCallback(() => {
+    try { onPublishToday?.() } catch {}
+    setDrawerOpen(true)
+  }, [onPublishToday])
+  const handleSubmitPoster = useCallback((payload: any) => {
+    // 发布贴墙纸：此处仅关闭抽屉，实际发布由上层接入
+    setDrawerOpen(false)
+  }, [])
+  const handleSubmitMood = useCallback((payload: any) => {
+    // 发布心情动态：此处仅关闭抽屉，实际发布由上层接入
+    setDrawerOpen(false)
+  }, [])
 
   return (
     <View className={`calendar-wall ${expanded ? 'expanded' : 'compact'}`}>
       <View className="cw-header">
         <Text className="cw-title">{expanded ? monthLabel : '最近一周'}</Text>
         <View className="cw-actions">
-          <View className="cw-publish" onClick={onPublishToday}><Text>发布今日</Text></View>
+          <View className="cw-publish" onClick={openDrawer}><Text>发布今日</Text></View>
         </View>
       </View>
       <View className={expanded ? 'cw-content' : 'cw-scroll'}>
@@ -124,6 +140,15 @@ export default function CalendarWall({ currentDate, loadItems, onPickDate, onPub
           <View className="cw-toggle" onClick={toggle}><Text>{expanded ? '▲' : '▼'}</Text></View>
         </View>
       </View>
+      <PublishEntryDrawer
+        open={drawerOpen}
+        state={drawerState}
+        onStateChange={setDrawerState}
+        onClose={closeDrawer}
+        defaultDate={currentDate}
+        onSubmitPoster={handleSubmitPoster}
+        onSubmitMood={handleSubmitMood}
+      />
     </View>
   )
 }

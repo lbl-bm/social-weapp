@@ -7,9 +7,9 @@ import ProfileSummaryCard from './ProfileSummaryCard'
 import TodoListCard from './TodoListCard'
 
 export type WaterfallItem =
-  | { id: string; type: 'poster'; image?: string; title?: string; today?: boolean }
+  | { id: string; type: 'poster'; image?: string; title?: string; today?: boolean; authorAvatar?: string; authorName?: string; onClick?: () => void }
   | { id: string; type: 'profile_summary'; avatar?: string; nickname?: string; intro?: string; today?: boolean }
-  | { id: string; type: 'todolist'; title?: string; items?: string[]; today?: boolean }
+  | { id: string; type: 'todolist'; title?: string; items?: { id: string; text: string; cofit?: number; route?: string }[]; today?: boolean; onCofit?: (id: string) => void; authorAvatar?: string; authorName?: string; onClick?: () => void }
 
 type Props = {
   items: WaterfallItem[]
@@ -70,8 +70,9 @@ export default function WaterfallList({ items, columns = 2, loadingMore, hasMore
     }
     if (it.type === 'todolist') {
       const titleH = it.title ? 28 : 0
-      const itemH = (it.items || []).length * 28
-      return titleH + itemH + 24
+      const itemH = (it.items || []).reduce((sum, x) => sum + 28 + (x.route ? 18 : 0), 0)
+      const authorH = 56
+      return titleH + itemH + authorH
     }
     return basePadding
   }
@@ -96,20 +97,22 @@ export default function WaterfallList({ items, columns = 2, loadingMore, hasMore
         {distributed.map((col, colIdx) => (
           <View key={colIdx} className="wf-column">
             {col.map((it) => (
-              <View key={it.id} className={`wf-card wf-${it.type}`}>
+              <View key={it.id} className={`wf-card wf-${it.type}`} onClick={() => (it as any).onClick?.()}>
                 {it.type === 'poster' && (
                   <PosterCard
                     image={(it as any).image}
                     title={(it as any).title}
                     height={Math.round(columnWidth * (((it as any).image && imageRatios[(it as any).image as string]) || 0.75))}
                     loading={!((it as any).image && imageRatios[(it as any).image as string])}
+                    authorAvatar={(it as any).authorAvatar}
+                    authorName={(it as any).authorName}
                   />
                 )}
                 {it.type === 'profile_summary' && (
                   <ProfileSummaryCard avatar={(it as any).avatar} nickname={(it as any).nickname} intro={(it as any).intro} />
                 )}
                 {it.type === 'todolist' && (
-                  <TodoListCard title={(it as any).title} items={(it as any).items} />
+                  <TodoListCard title={(it as any).title} items={(it as any).items} onCofit={(it as any).onCofit} authorAvatar={(it as any).authorAvatar} authorName={(it as any).authorName} />
                 )}
               </View>
             ))}

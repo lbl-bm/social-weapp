@@ -6,11 +6,11 @@ function mockItems(page: number, seed: number): WaterfallItem[] {
   const arr: WaterfallItem[] = []
   const posterTitles = ['电影夜', '旅行心情', '阅读打卡', '跑步记录']
   const intros = ['兴趣：音乐/电影/运动', '城市：上海，热爱摄影', '喜欢独立摇滚与科幻片', '周末露营爱好者']
-  const todoPools = [
-    ['去看电影', '写读书笔记', '跑步5公里'],
-    ['买票准备展览', '剪片10分钟', '联系同伴'],
-    ['背单词20个', '整理照片', '做晚饭'],
-    ['任务A', '任务B', '任务C'],
+  const moodPools = [
+    ['今天的风很温柔', '一杯热茶刚刚好', '傍晚的云像棉花糖'],
+    ['在街角遇到一只小猫', '想去海边吹风', '把喜欢写进备忘录'],
+    ['雨后的空气很清透', '想见见老朋友', '夜色安静得刚刚好'],
+    ['简单的快乐也很动人', '努力但不焦虑', '对自己温柔一点'],
   ]
 
   for (let i = 0; i < 12; i++) {
@@ -18,14 +18,17 @@ function mockItems(page: number, seed: number): WaterfallItem[] {
     const typeRand = (i + page + seed) % 3
     if (typeRand === 0) {
       const title = posterTitles[(i + seed) % posterTitles.length]
-      arr.push({ id, type: 'poster', image: '', title })
+      const nickname = `匿名用户#${page}${i}`
+      arr.push({ id, type: 'poster', image: '', title, authorName: nickname, authorAvatar: '' })
     } else if (typeRand === 1) {
       const nickname = `匿名用户#${page}${i}`
       const intro = intros[(i + page) % intros.length]
       arr.push({ id, type: 'profile_summary', avatar: '', nickname, intro })
     } else {
-      const items = todoPools[(i + seed) % todoPools.length]
-      arr.push({ id, type: 'todolist', title: 'to-do-list', items })
+      const texts = moodPools[(i + seed) % moodPools.length]
+      const items = texts.map((t, idx) => ({ id: `${id}-todo-${idx}`, text: t, cofit: (idx + page + seed) % 3 }))
+      const nickname = `匿名用户#${page}${i}`
+      arr.push({ id, type: 'todolist', title: '此刻', items, authorName: nickname, authorAvatar: '' })
     }
   }
   return arr
@@ -68,7 +71,7 @@ export async function fetchWallFeed(
         )
       if (it.type === 'todolist')
         return (
-          (it.title || '').toLowerCase().includes(lower) || (it.items || []).some((s) => s.toLowerCase().includes(lower))
+          (it.title || '').toLowerCase().includes(lower) || (it.items || []).some((s) => (s.text || '').toLowerCase().includes(lower))
         )
       return false
     })

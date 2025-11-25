@@ -2,6 +2,7 @@ import React from 'react'
 import { View, Text, Input, Picker } from '@tarojs/components'
 import type { WaterfallItem } from '@/components/WaterfallList'
 import WaterfallList from '@/components/WaterfallList'
+import WaterfallDrawer from '@/components/WaterfallDrawer'
 import './DiscoverView.scss'
 
 type Props = {
@@ -23,6 +24,11 @@ type Props = {
   handleSelectScope: (s: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'all') => void
   handleShiftDate: (delta: number) => void
   handlePickDate: (ds: string) => void
+  drawerOpen: boolean
+  drawerState: 'half' | 'full'
+  drawerItem?: any
+  setDrawerState: (s: 'half' | 'full') => void
+  closeDrawer: () => void
 }
 
 export default function DiscoverView({
@@ -39,6 +45,11 @@ export default function DiscoverView({
   handleSelectScope,
   handleShiftDate,
   handlePickDate,
+  drawerOpen,
+  drawerState,
+  drawerItem,
+  setDrawerState,
+  closeDrawer,
 }: Props) {
   return (
     <View className="discover-container">
@@ -91,6 +102,7 @@ export default function DiscoverView({
         ) : (
           <View>
             <WaterfallList items={wallItems} loadingMore={loadingMore} hasMore={hasMore} />
+            <WaterfallDrawer open={drawerOpen} state={drawerState} item={drawerItem} onStateChange={setDrawerState} onClose={closeDrawer} />
           </View>
         )}
       </View>

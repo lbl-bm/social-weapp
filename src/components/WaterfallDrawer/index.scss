@@ -1,0 +1,148 @@
+@import '@/styles/design-tokens.scss';
+
+.wd-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity $transition-base;
+  z-index: $z-index-modal-backdrop;
+}
+
+.wd-card {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  transform: translateY(100%);
+  background: $color-bg;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  box-shadow: $shadow-elevated;
+  transition: transform $transition-slow, height $transition-slow;
+  will-change: transform, height;
+  z-index: $z-index-modal;
+}
+
+.wd-card.open {
+  transform: translateY(0);
+}
+
+.wd-card.state-half.open {
+  height: 60vh;
+}
+
+.wd-card.state-full.open {
+  height: 92vh;
+}
+
+.wd-card.reduce {
+  transition: opacity $transition-fade;
+}
+
+.wd-handle {
+  width: 80px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: $color-border;
+  margin: $space-12 auto;
+}
+
+.wd-content {
+  padding: $space-12 $space-16;
+}
+
+.wd-cover {
+  width: 100%;
+  height: 240px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-secondary;
+}
+
+.wd-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wd-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  background: $color-bg-secondary;
+}
+
+.wd-title {
+  margin-top: $space-12;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.wd-todos {
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+  margin-top: $space-12;
+}
+
+.wd-todo-item {
+  display: flex;
+  align-items: center;
+}
+
+.wd-todo-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.wd-todo-text {
+  font-size: $font-size-lg;
+  color: $color-text;
+}
+
+.wd-route {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.wd-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-16;
+}
+
+.wd-author-left {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.wd-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+}
+
+.wd-author-name {
+  font-size: $font-size-base;
+  color: $color-text;
+  font-weight: $font-weight-medium;
+}
+
+.wd-author-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.wd-cofit-count {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}

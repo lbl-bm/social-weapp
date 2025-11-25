@@ -63,13 +63,39 @@ export default function useDiscoverViewModel() {
     }
   }, [cursor])
 
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
+  const [drawerItem, setDrawerItem] = useState<any>(null)
+
+  const openDrawerPoster = useCallback((it: any) => {
+    setDrawerItem({ type: 'poster', image: (it as any).image, title: (it as any).title, authorAvatar: (it as any).authorAvatar, authorName: (it as any).authorName })
+    setDrawerState('half')
+    setDrawerOpen(true)
+  }, [])
+
+  const openDrawerTodolist = useCallback((it: any) => {
+    setDrawerItem({ type: 'todolist', title: (it as any).title, items: (it as any).items, authorAvatar: (it as any).authorAvatar, authorName: (it as any).authorName })
+    setDrawerState('half')
+    setDrawerOpen(true)
+  }, [])
+
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false)
+    setDrawerItem(null)
+  }, [])
+
   useEffect(() => {
     const initLoad = async () => {
       try {
         setLoading(true)
         setError(null)
         const response = await fetchWallFeed(undefined, { q, scope, date })
-        setWallItems(response.items || [])
+        const mapped = (response.items || []).map((it: any) => {
+          if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
+          if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+          return it
+        })
+        setWallItems(mapped)
         setWallCursor(response.next_cursor)
         setWallHasMore(!!response.next_cursor)
       } catch (err: any) {
@@ -88,7 +114,12 @@ export default function useDiscoverViewModel() {
       setRefreshing(true)
       setWallCursor(undefined)
       const response = await fetchWallFeed(undefined, { q, scope, date })
-      setWallItems(response.items || [])
+      const mapped = (response.items || []).map((it: any) => {
+        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
+        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        return it
+      })
+      setWallItems(mapped)
       setWallCursor(response.next_cursor)
       setWallHasMore(!!response.next_cursor)
       Taro.pageScrollTo({ scrollTop: 0, duration: 200 })
@@ -154,7 +185,12 @@ export default function useDiscoverViewModel() {
       setDate(ds)
       setWallCursor(undefined)
       const response = await fetchWallFeed(undefined, { q, scope, date: ds })
-      setWallItems(response.items || [])
+      const mapped = (response.items || []).map((it: any) => {
+        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
+        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        return it
+      })
+      setWallItems(mapped)
       setWallCursor(response.next_cursor)
       setWallHasMore(!!response.next_cursor)
       Taro.pageScrollTo({ scrollTop: 0, duration: 200 })
@@ -194,5 +230,10 @@ export default function useDiscoverViewModel() {
     handleSelectScope,
     handleShiftDate,
     handlePickDate,
+    drawerOpen,
+    drawerState,
+    drawerItem,
+    setDrawerState,
+    closeDrawer,
   }
 }

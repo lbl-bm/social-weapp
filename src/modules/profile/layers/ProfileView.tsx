@@ -3,6 +3,7 @@ import React from 'react'
 import { View, Text, Image, Textarea, Input } from '@tarojs/components'
 import CalendarWall from '@/components/CalendarWall'
 import WaterfallList, { type WaterfallItem } from '@/components/WaterfallList'
+import WaterfallDrawer from '@/components/WaterfallDrawer'
 import '@/components/WaterfallList/index.scss'
 import '@/components/WaterfallList/index.scss'
 import './ProfileView.scss'
@@ -17,7 +18,7 @@ type Props = {
   tags: { id: string; weight: number }[]
   interests: string[]
   date: string
-  todos: { id: string; text: string; route?: string; date: string }[]
+  todos: { id: string; text: string; route?: string; date: string; cofit?: number }[]
   posters: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }[]
   posterGroups: { date: string; items: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }[] }[]
   posterPreview: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string } | null
@@ -30,14 +31,22 @@ type Props = {
   openPublish: () => void
   closePublish: () => void
   submitPublish: () => void
-  loadTodos: (d: string) => Promise<{ id: string; text: string; route?: string; date: string }[]>
+  loadTodos: (d: string) => Promise<{ id: string; text: string; route?: string; date: string; cofit?: number }[]>
   openPoster: (p: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }) => void
   closePoster: () => void
   handleSettings: () => void
   handleMessage: () => void
+  handleCofit: (id: string) => void
+  drawerOpen: boolean
+  drawerState: 'half' | 'full'
+  drawerItem?: any
+  setDrawerState: (s: 'half' | 'full') => void
+  openDrawerPoster: (p: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }, avatar?: string, nickname?: string) => void
+  openDrawerTodolist: (items: { id: string; text: string; route?: string; date: string; cofit?: number }[], avatar?: string, nickname?: string) => void
+  closeDrawer: () => void
 }
 
-export default function ProfileView({ title, loading, avatar, nickname, city, intro, tags, interests, date, todos, posters, posterGroups, posterPreview, modalOpen, formText, formRoute, setFormText, setFormRoute, handleDateChange, openPublish, closePublish, submitPublish, loadTodos, openPoster, closePoster, handleSettings, handleMessage }: Props) {
+export default function ProfileView({ title, loading, avatar, nickname, city, intro, tags, interests, date, todos, posters, posterGroups, posterPreview, modalOpen, formText, formRoute, setFormText, setFormRoute, handleDateChange, openPublish, closePublish, submitPublish, loadTodos, openPoster, closePoster, handleSettings, handleMessage, handleCofit, drawerOpen, drawerState, drawerItem, setDrawerState, openDrawerPoster, openDrawerTodolist, closeDrawer }: Props) {
   const dm = ['今天天气不错，记录一下心情', '跑步5公里，坚持就是胜利', '看展览，收集灵感', '读书30分钟，保持专注', '摄影练习，光影观察']
   const dmOffsets = React.useMemo(() => dm.map((_, i) => (i % 3) * 40 + ((i * 37) % 80)), [dm])
   return (
@@ -87,10 +96,10 @@ export default function ProfileView({ title, loading, avatar, nickname, city, in
         {posterGroups.map((g) => {
           const items: WaterfallItem[] = []
           g.items.forEach((p) => {
-            items.push({ id: p.id, type: 'poster', image: p.cover || '', title: p.title || p.mood || '墙纸 ' })
+            items.push({ id: p.id, type: 'poster', image: p.cover || '', title: p.title || p.mood || '墙纸 ', authorAvatar: avatar, authorName: nickname, onClick: () => openDrawerPoster(p, avatar, nickname) })
           })
           if (g.date === date && todos.length > 0) {
-            items.push({ id: `todo-${g.date}`, type: 'todolist', title: 'to-do-list', items: todos.map((it) => it.text || '') })
+            items.push({ id: `todo-${g.date}`, type: 'todolist', title: 'to-do-list', items: todos, onCofit: handleCofit, authorAvatar: avatar, authorName: nickname, onClick: () => openDrawerTodolist(todos, avatar, nickname) })
           }
           return (
             <View key={g.date} className="poster-group">
@@ -102,31 +111,13 @@ export default function ProfileView({ title, loading, avatar, nickname, city, in
         {!posterGroups.length && <View className="wall-empty"><Text>暂无墙纸 </Text></View>}
       </View>
 
-      {posterPreview && (
-        <View className="poster-modal-mask" onClick={closePoster} />
-      )}
-      <View className={`poster-modal ${posterPreview ? 'open' : ''}`}>
-        <View className="poster-modal-body">
-          {posterPreview && <View className="poster-modal-cover"></View>}
-        </View>
-      </View>
+      <WaterfallDrawer open={drawerOpen} state={drawerState} item={drawerItem} onStateChange={setDrawerState} onClose={closeDrawer} />
 
       <View className="todolist-list"></View>
 
       {modalOpen && (
         <View className="modal-mask" onClick={closePublish} />
       )}
-      <View className={`modal ${modalOpen ? 'open' : ''}`}>
-        <View className="modal-body">
-          <Text className="modal-title">发布入口</Text>
-          <Textarea className="modal-text" value={formText} onInput={(e) => setFormText((e.detail as any).value)} placeholder="记录今天的心情或待办" />
-          <Input className="modal-route" value={formRoute} onInput={(e) => setFormRoute((e.detail as any).value)} placeholder="路线占位（可选）" />
-          <View className="modal-actions">
-            <View className="modal-btn cancel" onClick={closePublish}><Text>取消</Text></View>
-            <View className="modal-btn submit" onClick={submitPublish}><Text>提交</Text></View>
-          </View>
-        </View>
-      </View>
     </View>
   )
 }
