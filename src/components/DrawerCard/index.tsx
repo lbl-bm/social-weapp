@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import './index.scss'
 
@@ -11,6 +11,11 @@ type DrawerData = {
   posterCount: number
   participantCount: number
   cover?: string
+  avatar?: string
+  nickname?: string
+  timeText?: string
+  locationText?: string
+  description?: string
 }
 
 type Props = {
@@ -24,14 +29,28 @@ type Props = {
 
 export default function DrawerCard({ open, state, data, reduceMotion = false, onStateChange, onClose }: Props) {
   const startYRef = useRef<number | null>(null)
+  const [renderCard, setRenderCard] = useState(false)
+  const [animOpen, setAnimOpen] = useState(false)
 
   const nextStateUp = (s: DrawerState): DrawerState => (s === 'half' ? 'full' : 'full')
   const nextStateDown = (s: DrawerState): DrawerState => (s === 'full' ? 'half' : 'half')
 
   const maskOpacity = useMemo(() => {
-    if (!open) return 0
+    if (!animOpen) return 0
     return state === 'full' ? 0.4 : 0.3
-  }, [open, state])
+  }, [animOpen, state])
+
+  useEffect(() => {
+    if (open) {
+      setRenderCard(true)
+      const id = requestAnimationFrame(() => setAnimOpen(true))
+      return () => cancelAnimationFrame(id)
+    } else {
+      setAnimOpen(false)
+      const timeout = setTimeout(() => setRenderCard(false), reduceMotion ? 200 : 400)
+      return () => clearTimeout(timeout)
+    }
+  }, [open, reduceMotion])
 
   const onTouchStart = (e: any) => {
     startYRef.current = e.touches?.[0]?.clientY ?? null
@@ -56,11 +75,11 @@ export default function DrawerCard({ open, state, data, reduceMotion = false, on
 
   return (
     <>
-      {open && (
+      {renderCard && (
         <View className="drawer-mask" style={{ opacity: maskOpacity }} onClick={onClose} onTouchStart={onClose} />
       )}
       <View
-        className={`drawer-card ${open ? 'open' : ''} state-${state} ${reduceMotion ? 'reduce' : ''}`}
+        className={`drawer-card ${animOpen ? 'open' : ''} state-${state} ${reduceMotion ? 'reduce' : ''}`}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -77,6 +96,35 @@ export default function DrawerCard({ open, state, data, reduceMotion = false, on
             <Text className="drawer-title">{data?.title || '地图详情'}</Text>
             <Text className="drawer-sub">{data?.subtitle || ''}</Text>
           </View>
+          <View className="drawer-profile">
+            {data?.avatar ? (
+              <View className="profile-avatar" style={{ backgroundImage: `url(${data.avatar})` }} />
+            ) : (
+              <View className="profile-avatar" />
+            )}
+            {data?.nickname && <Text className="profile-name">{data.nickname}</Text>}
+          </View>
+          {(data?.timeText || data?.locationText) && (
+            <View className="drawer-info">
+              {data?.timeText && (
+                <View className="info-item">
+                  <Text className="info-label">时间</Text>
+                  <Text className="info-value">{data.timeText}</Text>
+                </View>
+              )}
+              {data?.locationText && (
+                <View className="info-item">
+                  <Text className="info-label">地点</Text>
+                  <Text className="info-value">{data.locationText}</Text>
+                </View>
+              )}
+            </View>
+          )}
+          {data?.description && (
+            <View className="drawer-desc">
+              <Text className="desc-text">{data.description}</Text>
+            </View>
+          )}
           <View className="drawer-stats">
             <View className="stat">
               <Text className="stat-val">{data?.posterCount ?? 0}</Text>

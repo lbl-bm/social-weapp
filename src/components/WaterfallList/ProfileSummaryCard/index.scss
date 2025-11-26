@@ -1,0 +1,9 @@
+@import '@/styles/design-tokens.scss';
+
+// 仅用于个人简介卡片的样式
+.wf-avatar { width: 96px; height: 96px; border-radius: $radius-round; background: $color-bg-secondary; display: block; }
+.wf-avatar.placeholder { background: $color-bg-secondary; }
+.wf-content { margin-top: $space-8; display: flex; flex-direction: column; }
+.wf-name { font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $color-text; }
+.wf-intro { margin-top: $space-4; font-size: $font-size-base; color: $color-text-secondary; }
+

@@ -7,7 +7,7 @@ import ProfileSummaryCard from './ProfileSummaryCard'
 import TodoListCard from './TodoListCard'
 
 export type WaterfallItem =
-  | { id: string; type: 'poster'; image?: string; title?: string; today?: boolean; authorAvatar?: string; authorName?: string; onClick?: () => void }
+  | { id: string; type: 'poster'; image?: string; title?: string; today?: boolean; authorAvatar?: string; authorName?: string; cofit?: number; onCofit?: (id: string) => void; onClick?: () => void }
   | { id: string; type: 'profile_summary'; avatar?: string; nickname?: string; intro?: string; today?: boolean }
   | { id: string; type: 'todolist'; title?: string; items?: { id: string; text: string; cofit?: number; route?: string }[]; today?: boolean; onCofit?: (id: string) => void; authorAvatar?: string; authorName?: string; onClick?: () => void }
 
@@ -100,12 +100,15 @@ export default function WaterfallList({ items, columns = 2, loadingMore, hasMore
               <View key={it.id} className={`wf-card wf-${it.type}`} onClick={() => (it as any).onClick?.()}>
                 {it.type === 'poster' && (
                   <PosterCard
+                    id={(it as any).id}
                     image={(it as any).image}
                     title={(it as any).title}
                     height={Math.round(columnWidth * (((it as any).image && imageRatios[(it as any).image as string]) || 0.75))}
                     loading={!((it as any).image && imageRatios[(it as any).image as string])}
                     authorAvatar={(it as any).authorAvatar}
                     authorName={(it as any).authorName}
+                    cofit={(it as any).cofit}
+                    onCofit={(it as any).onCofit}
                   />
                 )}
                 {it.type === 'profile_summary' && (

@@ -1,0 +1,27 @@
+@import '@/styles/design-tokens.scss';
+
+// 仅用于待办列表卡片的样式
+.wf-todo-title {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.wf-todos { display: flex; flex-direction: column; gap: $space-6; }
+.wf-todo-item { display: flex; align-items: center; gap: $space-6; }
+.wf-todo-main { flex: 1; display: flex; flex-direction: column; gap: $space-4; }
+.wf-todo-text { font-size: $font-size-base; color: $color-text; }
+.wf-route { font-size: $font-size-xs; color: $color-text-secondary; }
+
+.wf-cofit-btn {
+  margin-left: 4px;
+  padding: $space-2 $space-4;
+  border: 1PX solid $color-border;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text;
+
+  .wf-cofit-text { font-size: $font-size-xs; }
+}
+
+.wf-cofit-count { font-size: $font-size-sm; color: $color-text-secondary; }

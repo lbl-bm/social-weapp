@@ -25,6 +25,11 @@ export default function useWallMapViewModel() {
     posterCount: number
     participantCount: number
     cover?: string
+    avatar?: string
+    nickname?: string
+    timeText?: string
+    locationText?: string
+    description?: string
   } | undefined>(undefined)
 
   // 初始化视口尺寸与地理中心

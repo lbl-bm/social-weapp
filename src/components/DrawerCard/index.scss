@@ -14,18 +14,22 @@
   right: 0;
   bottom: 0;
   height: 0;
-  transform: translateY(100%);
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
   background: $color-bg;
   border-top-left-radius: $radius-lg;
   border-top-right-radius: $radius-lg;
   box-shadow: $shadow-elevated;
-  transition: transform $transition-slow, height $transition-slow;
-  will-change: transform, height;
+  transition: transform $transition-slow, height $transition-slow, opacity $transition-base;
+  will-change: transform, height, opacity;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
   z-index: $z-index-modal;
 }
 
 .drawer-card.open {
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
 .drawer-card.state-half.open {
@@ -37,7 +41,7 @@
 }
 
 .drawer-card.reduce {
-  transition: opacity $transition-fade;
+  transition: transform $transition-base, height $transition-base, opacity $transition-base;
 }
 
 .drawer-handle {
@@ -54,7 +58,7 @@
 
 .drawer-cover {
   width: 100%;
-  height: 200px;
+  height: 240px;
   border-radius: $radius-md;
   overflow: hidden;
   background: $color-bg-secondary;
@@ -86,6 +90,61 @@
   margin-top: $space-4;
   font-size: $font-size-base;
   color: $color-text-secondary;
+}
+
+.drawer-profile {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+  margin-top: $space-12;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: $font-size-base;
+  color: $color-text;
+  font-weight: $font-weight-medium;
+}
+
+.drawer-info {
+  display: flex;
+  gap: $space-12;
+  margin-top: $space-10;
+}
+
+.info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-6;
+}
+
+.info-label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.info-value {
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.drawer-desc {
+  margin-top: $space-10;
+}
+
+.desc-text {
+  font-size: $font-size-base;
+  color: $color-text;
+  line-height: $line-height-normal;
 }
 
 .drawer-stats {

@@ -1,0 +1,12 @@
+.custom-input {
+  width: 100%;
+  font-size: 16px;
+  background-color: transparent;
+  border: none;
+  padding: 10px 0;
+
+  &.title {
+    font-size: 20px;
+    font-weight: bold;
+  }
+}

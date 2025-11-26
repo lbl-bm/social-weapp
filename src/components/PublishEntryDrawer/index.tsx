@@ -1,6 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { View, Text, Image, Input, Textarea, Picker } from '@tarojs/components'
+import { View, Text, Image, Input, Textarea, Picker, Switch } from '@tarojs/components'
+import PosterEdit from './PosterEdit'
+import MoodEdit from './MoodEdit'
 import './index.scss'
 
 type DrawerState = 'half' | 'full'
@@ -14,6 +16,7 @@ type PosterPayload = {
   text?: string
   image?: string
   location?: Location
+  scope?: 'activity' | 'topic' | 'profile'
 }
 
 type MoodPayload = {
@@ -22,7 +25,9 @@ type MoodPayload = {
   text?: string
   durationHours?: number
   location?: Location
+  scope?: 'activity' | 'topic' | 'profile'
 }
+
 
 type Props = {
   open: boolean
@@ -52,13 +57,25 @@ export default function PublishEntryDrawer({
   const nextStateUp = (s: DrawerState): DrawerState => (s === 'half' ? 'full' : 'full')
   const nextStateDown = (s: DrawerState): DrawerState => (s === 'full' ? 'half' : 'half')
 
-  // 遮罩透明度：全屏时更深，半屏时略浅
+  const [renderCard, setRenderCard] = useState(false)
+  const [animOpen, setAnimOpen] = useState(false)
   const maskOpacity = useMemo(() => {
-    if (!open) return 0
+    if (!animOpen) return 0
     return state === 'full' ? 0.4 : 0.3
-  }, [open, state])
+  }, [animOpen, state])
 
-  // 步骤管理：入口选择 / 贴墙纸表单 / 心情动态表单
+  useEffect(() => {
+    if (open) {
+      setRenderCard(true)
+      const id = requestAnimationFrame(() => setAnimOpen(true))
+      return () => cancelAnimationFrame(id)
+    } else {
+      setAnimOpen(false)
+      const timeout = setTimeout(() => setRenderCard(false), reduceMotion ? 200 : 400)
+      return () => clearTimeout(timeout)
+    }
+  }, [open, reduceMotion])
+
   const [step, setStep] = useState<'entry' | 'poster' | 'mood'>('entry')
 
   // 贴墙纸表单状态
@@ -66,13 +83,19 @@ export default function PublishEntryDrawer({
   const [posterText, setPosterText] = useState('')
   const [posterImage, setPosterImage] = useState<string>('')
   const [posterLocation, setPosterLocation] = useState<Location>(null)
+  const [posterUseLocation, setPosterUseLocation] = useState(false)
+  const [posterScope, setPosterScope] = useState<'activity' | 'topic' | 'profile'>('activity')
 
   // 心情动态表单状态
   const [moodText, setMoodText] = useState('')
+  const [moodTitle, setMoodTitle] = useState('')
   const [moodLocation, setMoodLocation] = useState<Location>(null)
   const durationRange = useMemo(() => ['24小时', '3天', '7天', '14天'], [])
   const durationHoursMap = useMemo(() => [24, 72, 168, 336], [])
   const [durationIdx, setDurationIdx] = useState(0)
+  const [moodUseLocation, setMoodUseLocation] = useState(false)
+  const [moodScope, setMoodScope] = useState<'activity' | 'topic' | 'profile'>('activity')
+
 
   // 触摸开始：记录起点
   const onTouchStart = (e: any) => {
@@ -139,7 +162,8 @@ export default function PublishEntryDrawer({
       title: posterTitle.trim() || undefined,
       text: posterText.trim() || undefined,
       image: posterImage || undefined,
-      location: posterLocation || undefined,
+      location: posterUseLocation ? posterLocation || undefined : undefined,
+      scope: posterScope,
     }
     onSubmitPoster?.(payload)
     onClose()
@@ -150,101 +174,85 @@ export default function PublishEntryDrawer({
     const payload: MoodPayload = {
       type: 'mood',
       date: defaultDate,
-      text: moodText.trim() || undefined,
+      text: [moodTitle.trim(), moodText.trim()].filter((x) => x).join('\n') || undefined,
       durationHours: durationHoursMap[durationIdx],
-      location: moodLocation || undefined,
+      location: moodUseLocation ? moodLocation || undefined : undefined,
+      scope: moodScope,
     }
     onSubmitMood?.(payload)
     onClose()
   }
 
+
   return (
     <>
-      {open && (
+      {renderCard && (
         <View className="ped-mask" style={{ opacity: maskOpacity }} onClick={onClose} onTouchStart={onClose} />
       )}
       <View
-        className={`ped-card ${open ? 'open' : ''} state-${state} ${reduceMotion ? 'reduce' : ''}`}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
+        className={`ped-card ${animOpen ? 'open' : ''} state-${state} ${reduceMotion ? 'reduce' : ''}`}
       >
-        <View className="ped-handle" />
+        <View className="ped-handle" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} />
         <View className="ped-content">
           {step === 'entry' && (
             <>
               <Text className="ped-title">选择发布类型</Text>
               <View className="ped-actions">
-                <View className="ped-btn" onClick={() => setStep('poster')}><Text>贴墙纸</Text></View>
-                <View className="ped-btn" onClick={() => setStep('mood')}><Text>心情动态</Text></View>
+                <View className="ped-btn" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={() => setStep('poster')}><Text>贴墙纸</Text></View>
+                <View className="ped-btn" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={() => setStep('mood')}><Text>心情动态</Text></View>
+                
               </View>
             </>
           )}
 
           {step === 'poster' && (
-            <>
-              <Text className="ped-title">贴墙纸</Text>
-              <View className="ped-section">
-                <Text className="ped-label">标题</Text>
-                <Input className="ped-input" value={posterTitle} placeholder="输入标题" onInput={(e) => setPosterTitle(e.detail.value)} />
-              </View>
-              <View className="ped-section">
-                <Text className="ped-label">文字内容</Text>
-                <Textarea className="ped-textarea" value={posterText} placeholder="输入文字内容" onInput={(e) => setPosterText((e.detail as any).value)} />
-              </View>
-              <View className="ped-section">
-                <Text className="ped-label">图片</Text>
-                <View className="ped-image-row">
-                  {posterImage ? (
-                    <Image className="ped-image" src={posterImage} mode="aspectFill" />
-                  ) : (
-                    <View className="ped-image placeholder" />
-                  )}
-                  <View className="ped-mini-btn" onClick={handleChooseImage}><Text>选择图片</Text></View>
-                </View>
-              </View>
-              <View className="ped-section">
-                <Text className="ped-label">关联位置（可选）</Text>
-                <View className="ped-row">
-                  <View className="ped-mini-btn" onClick={() => handleAssociateLocation('poster')}><Text>获取定位</Text></View>
-                  <Text className="ped-loc-text">{posterLocation ? `${posterLocation.latitude.toFixed(5)}, ${posterLocation.longitude.toFixed(5)}` : '未选择'}</Text>
-                </View>
-              </View>
-              <View className="ped-actions">
-                <View className="ped-btn secondary" onClick={() => setStep('entry')}><Text>返回</Text></View>
-                <View className="ped-btn primary" onClick={submitPoster}><Text>发布</Text></View>
-              </View>
-            </>
+            <PosterEdit
+              title={posterTitle}
+              text={posterText}
+              image={posterImage}
+              useLocation={posterUseLocation}
+              location={posterLocation || undefined}
+              scope={posterScope}
+              onTitleChange={setPosterTitle}
+              onTextChange={(v) => setPosterText(v)}
+              onChooseImage={handleChooseImage}
+              onToggleLocation={(on) => {
+                setPosterUseLocation(on)
+                if (on) handleAssociateLocation('poster')
+                else setPosterLocation(null)
+              }}
+              onSelectScope={(s) => setPosterScope(s)}
+              onBack={() => setStep('entry')}
+              onSubmit={submitPoster}
+            />
           )}
 
           {step === 'mood' && (
-            <>
-              <Text className="ped-title">心情动态</Text>
-              <View className="ped-section">
-                <Text className="ped-label">文字内容</Text>
-                <Textarea className="ped-textarea" value={moodText} placeholder="输入文字内容" onInput={(e) => setMoodText((e.detail as any).value)} />
-              </View>
-              <View className="ped-section">
-                <Text className="ped-label">关联位置（可选）</Text>
-                <View className="ped-row">
-                  <View className="ped-mini-btn" onClick={() => handleAssociateLocation('mood')}><Text>获取定位</Text></View>
-                  <Text className="ped-loc-text">{moodLocation ? `${moodLocation.latitude.toFixed(5)}, ${moodLocation.longitude.toFixed(5)}` : '未选择'}</Text>
-                </View>
-              </View>
-              <View className="ped-section">
-                <Text className="ped-label">有效时长</Text>
-                <Picker mode="selector" range={durationRange} value={durationIdx} onChange={(e) => setDurationIdx(Number((e.detail as any).value))}>
-                  <View className="ped-picker"><Text>{durationRange[durationIdx]}</Text></View>
-                </Picker>
-              </View>
-              <View className="ped-actions">
-                <View className="ped-btn secondary" onClick={() => setStep('entry')}><Text>返回</Text></View>
-                <View className="ped-btn primary" onClick={submitMood}><Text>发布</Text></View>
-              </View>
-            </>
+            <MoodEdit
+              title={moodTitle}
+              text={moodText}
+              useLocation={moodUseLocation}
+              location={moodLocation || undefined}
+              durationRange={durationRange}
+              durationIdx={durationIdx}
+              scope={moodScope}
+              onTitleChange={setMoodTitle}
+              onTextChange={(v) => setMoodText(v)}
+              onToggleLocation={(on) => {
+                setMoodUseLocation(on)
+                if (on) handleAssociateLocation('mood')
+                else setMoodLocation(null)
+              }}
+              onChangeDuration={(idx) => setDurationIdx(idx)}
+              onSelectScope={(s) => setMoodScope(s)}
+              onBack={() => setStep('entry')}
+              onSubmit={submitMood}
+            />
           )}
+
+          
         </View>
       </View>
     </>
   )
 }
-

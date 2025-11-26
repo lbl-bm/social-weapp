@@ -79,6 +79,12 @@ export default function useDiscoverViewModel() {
     setDrawerOpen(true)
   }, [])
 
+  const openDrawerProfile = useCallback((it: any) => {
+    setDrawerItem({ type: 'profile', avatar: (it as any).avatar, nickname: (it as any).nickname, intro: (it as any).intro })
+    setDrawerState('half')
+    setDrawerOpen(true)
+  }, [])
+
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false)
     setDrawerItem(null)
@@ -93,6 +99,7 @@ export default function useDiscoverViewModel() {
         const mapped = (response.items || []).map((it: any) => {
           if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
           if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+          if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
           return it
         })
         setWallItems(mapped)
@@ -117,6 +124,7 @@ export default function useDiscoverViewModel() {
       const mapped = (response.items || []).map((it: any) => {
         if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
         if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
         return it
       })
       setWallItems(mapped)
@@ -188,6 +196,7 @@ export default function useDiscoverViewModel() {
       const mapped = (response.items || []).map((it: any) => {
         if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
         if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
         return it
       })
       setWallItems(mapped)

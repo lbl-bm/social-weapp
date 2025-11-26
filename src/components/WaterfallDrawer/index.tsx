@@ -9,6 +9,7 @@ type Todo = { id: string; text: string; route?: string; cofit?: number }
 type DrawerItem =
   | { type: 'poster'; image?: string; title?: string; authorAvatar?: string; authorName?: string }
   | { type: 'todolist'; title?: string; items?: Todo[]; authorAvatar?: string; authorName?: string }
+  | { type: 'profile'; avatar?: string; nickname?: string; intro?: string }
 
 type Props = {
   open: boolean
@@ -114,6 +115,20 @@ export default function WaterfallDrawer({ open, state, item, reduceMotion = fals
                 <View className="wd-author-actions">
                   <Text className="wd-cofit-count">{totalCofit}</Text>
                 </View>
+              </View>
+            </>
+          )}
+
+          {item?.type === 'profile' && (
+            <>
+              <View className="wd-profile">
+                {item.avatar ? (
+                  <View className="wd-profile-avatar" style={{ backgroundImage: `url(${item.avatar})` }} />
+                ) : (
+                  <View className="wd-profile-avatar" />
+                )}
+                {item.nickname && <Text className="wd-profile-name">{item.nickname}</Text>}
+                {item.intro && <Text className="wd-profile-intro">{item.intro}</Text>}
               </View>
             </>
           )}

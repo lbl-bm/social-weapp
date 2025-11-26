@@ -1,5 +1,6 @@
 import React from 'react'
 import { View, Text } from '@tarojs/components'
+import './index.scss'
 
 type Todo = { id: string; text: string; cofit?: number; route?: string }
 
@@ -15,7 +16,7 @@ export default function TodoListCard({ title, items = [], onCofit, authorAvatar,
   const totalCofit = items.reduce((sum, it) => sum + (it.cofit || 0), 0)
   return (
     <>
-      {title && <Text className="wf-title">{title}</Text>}
+      {title && <Text className="wf-todo-title">{title}</Text>}
       <View className="wf-todos">
         {items.map((it) => (
           <View key={it.id} className="wf-todo-item">
@@ -33,7 +34,7 @@ export default function TodoListCard({ title, items = [], onCofit, authorAvatar,
         </View>
         <View className="wf-author-actions">
           <View className="wf-cofit-btn" onClick={() => onCofit?.(items[0]?.id || '')}>
-            <Text>合拍</Text>
+            <Text className="wf-cofit-text">合拍</Text>
           </View>
           <Text className="wf-cofit-count">{totalCofit}</Text>
         </View>
@@ -41,3 +42,4 @@ export default function TodoListCard({ title, items = [], onCofit, authorAvatar,
     </>
   )
 }
+

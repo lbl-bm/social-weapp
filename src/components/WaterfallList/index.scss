@@ -32,19 +32,6 @@
   flex-direction: column;
 }
 
-.wf-poster {
-  width: 100%;
-  border-radius: $radius-sm;
-  display: block;
-}
-
-.wf-poster.placeholder {
-  width: 100%;
-  border-radius: $radius-sm;
-  background: $color-bg-secondary;
-  display: block;
-}
-
 .wf-skeleton {
   position: relative;
   background: linear-gradient(90deg, rgba(0,0,0,0.04) 25%, rgba(0,0,0,0.08) 37%, rgba(0,0,0,0.04) 63%);
@@ -57,134 +44,6 @@
   100% { background-position: -100% 0; }
 }
 
-.wf-title {
-  display: block;
-  font-size: $font-size-xs;
-  color: $color-text-secondary;
-}
-
-.wf-avatar {
-  width: 96px;
-  height: 96px;
-  border-radius: $radius-round;
-  background: $color-bg-secondary;
-  display: block;
-}
-
-.wf-content {
-  margin-top: $space-8;
-  display: flex;
-  flex-direction: column;
-}
-
-.wf-name {
-  font-size: $font-size-lg;
-  font-weight: $font-weight-semibold;
-  color: $color-text;
-}
-
-.wf-intro {
-  margin-top: $space-4;
-  font-size: $font-size-base;
-  color: $color-text-secondary;
-}
-
-.wf-todos {
-  display: flex;
-  flex-direction: column;
-  gap: $space-6;
-}
-
-.wf-todo-item {
-  display: flex;
-  align-items: center;
-  gap: $space-6;
-}
-
-.wf-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: $radius-round;
-  background: $color-border;
-}
-
-.wf-todo-text {
-  font-size: $font-size-base;
-  color: $color-text;
-}
-
-.wf-todo-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: $space-4;
-}
-
-.wf-route {
-  font-size: $font-size-xs;
-  color: $color-text-secondary;
-}
-
-.wf-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-6;
-}
-
-.wf-cofit-btn {
-  margin-left: 4px;
-  padding: 0 $space-8;
-  height: 32px;
-  line-height: 32px;
-  border: 1PX solid $color-border;
-  border-radius: $radius-round;
-  background: $color-bg-secondary;
-  color: $color-text;
-
-  .wf-cofit-text {
-    font-size: 2px;
-  }
-}
-
-.wf-cofit-count {
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-}
-
-.wf-author {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-top: $space-12;
-}
-
-.wf-author-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: $radius-round;
-  background: $color-bg-secondary;
-  background-size: cover;
-  background-position: center;
-}
-
-.wf-author-left {
-  display: inline-flex;
-  align-items: center;
-}
-
-.wf-author-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-8;
-}
-
-.wf-author-name {
-  margin-left: $space-2;
-  font-size: $font-size-base;
-  color: $color-text;
-  font-weight: $font-weight-medium;
-}
-
 .wf-loading,
 .wf-no-more,
 .wf-empty {
@@ -192,4 +51,38 @@
   text-align: center;
   font-size: $font-size-base;
   color: $color-text-secondary;
+}
+
+.wf-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-8;
+}
+
+.wf-author-left {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-6;
+}
+
+.wf-author-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+}
+
+.wf-author-name {
+  font-size: $font-size-sm;
+  color: $color-text;
+  font-weight: $font-weight-medium;
+}
+
+.wf-author-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-4;
 }

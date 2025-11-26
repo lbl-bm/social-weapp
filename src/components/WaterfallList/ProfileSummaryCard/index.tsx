@@ -1,5 +1,6 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
+import './index.scss'
 
 type Props = {
   avatar?: string
@@ -22,3 +23,4 @@ export default function ProfileSummaryCard({ avatar, nickname, intro }: Props) {
     </>
   )
 }
+

@@ -1,0 +1,16 @@
+@import '@/styles/design-tokens.scss';
+
+.ped-mood {
+  display: flex;
+  flex-direction: column;
+
+  .ped-picker--sm {
+    display: inline-block;
+    width: auto;
+    padding: 5px 10px;
+    border-radius: $radius-sm;
+    background-color: $color-bg-muted;
+    color: $color-text;
+  }
+}
+

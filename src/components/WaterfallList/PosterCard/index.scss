@@ -1,0 +1,34 @@
+@import '@/styles/design-tokens.scss';
+
+// 仅用于海报卡片的样式
+.wf-poster-img {
+  width: 100%;
+  border-radius: $radius-sm;
+  display: block;
+}
+
+.wf-poster-img.placeholder {
+  width: 100%;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  display: block;
+}
+
+.wf-poster-title {
+  display: block;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.wf-cofit-btn {
+  margin-left: 4px;
+  padding: $space-4 $space-8;
+  border: 1PX solid $color-border;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text;
+
+  .wf-cofit-text { font-size: $font-size-xs; }
+}
+
+.wf-cofit-count { font-size: $font-size-sm; color: $color-text-secondary; }

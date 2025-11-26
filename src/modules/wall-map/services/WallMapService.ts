@@ -114,6 +114,11 @@ export type MapDetail = {
   posterCount: number
   participantCount: number
   cover?: string
+  avatar?: string
+  nickname?: string
+  timeText?: string
+  locationText?: string
+  description?: string
 }
 
 export async function fetchMapDetail(id: string): Promise<MapDetail> {
@@ -126,6 +131,11 @@ export async function fetchMapDetail(id: string): Promise<MapDetail> {
       subtitle: '附近 · 轻互动',
       posterCount: Math.floor(Math.random() * 50) + 5,
       participantCount: Math.floor(Math.random() * 200) + 20,
+      avatar: '',
+      nickname: '附近用户',
+      timeText: '今天 14:30',
+      locationText: '距您约 500m',
+      description: '分享了今天的心情与附近的活动，欢迎互动',
     }
   }
   return {
@@ -134,5 +144,10 @@ export async function fetchMapDetail(id: string): Promise<MapDetail> {
     subtitle: '活跃度提升中',
     posterCount: Math.floor(Math.random() * 300) + 50,
     participantCount: Math.floor(Math.random() * 800) + 100,
+    avatar: '',
+    nickname: '话题主持',
+    timeText: '本周热门',
+    locationText: '城市热点区域',
+    description: '大家正在围绕该话题交流与发布墙纸',
   }
 }
