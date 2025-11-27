@@ -44,7 +44,10 @@ export default function TopFixedBar({ active, items = DEFAULT_ITEMS, onClick, on
 
   return (
     <View className="top-fixed-bar">
-      <View className="top-fixed-bar__action left" onClick={() => onClickLeft?.()}>
+      <View className="top-fixed-bar__action left" onClick={() => {
+        if (onClickLeft) { onClickLeft(); return }
+        try { Taro.navigateTo({ url: '/pages/notifications/index' }) } catch {}
+      }}>
         <View className="action-icon icon-message" />
       </View>
       {data.map((item) => (
@@ -58,7 +61,10 @@ export default function TopFixedBar({ active, items = DEFAULT_ITEMS, onClick, on
           <Text className="top-fixed-bar__label">{item.label}</Text>
         </View>
       ))}
-      <View className="top-fixed-bar__action right" onClick={() => onClickRight?.()}>
+      <View className="top-fixed-bar__action right" onClick={() => {
+        if (onClickRight) { onClickRight(); return }
+        try { Taro.navigateTo({ url: '/pages/settings/index' }) } catch {}
+      }}>
         <View className="action-icon icon-settings" />
       </View>
     </View>

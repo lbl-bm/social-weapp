@@ -94,7 +94,7 @@ export default function useProfileViewModel() {
   }, [])
 
   const handleMessage = useCallback(() => {
-    Taro.redirectTo({ url: '/pages/notifications/index' })
+    Taro.navigateTo({ url: '/pages/notifications/index' })
   }, [])
 
   const handleQuickUpdate = useCallback(async (partial: Partial<ProfileMe>) => {

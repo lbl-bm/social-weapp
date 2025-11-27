@@ -1,0 +1,44 @@
+import React, { useMemo } from 'react'
+import { View, Text } from '@tarojs/components'
+
+type Todo = { id: string; text: string; route?: string; cofit?: number }
+
+type Props = {
+  title?: string
+  items?: Todo[]
+  authorAvatar?: string
+  authorName?: string
+}
+
+export default function TodolistDetailCard({ title, items = [], authorAvatar, authorName }: Props) {
+  const totalCofit = useMemo(() => items.reduce((sum, it) => sum + (it.cofit || 0), 0), [items])
+  return (
+    <>
+      {title && <Text className="wd-title">{title}</Text>}
+      <View className="wd-todos">
+        {items.map((it) => (
+          <View key={it.id} className="wd-todo-item">
+            <View className="wd-todo-main">
+              <Text className="wd-todo-text">{it.text}</Text>
+              {!!it.route && <Text className="wd-route">{it.route}</Text>}
+            </View>
+          </View>
+        ))}
+      </View>
+      <View className="wd-author">
+        <View className="wd-author-left">
+          {authorAvatar ? (
+            <View className="wd-author-avatar" style={{ backgroundImage: `url(${authorAvatar})` }} />
+          ) : (
+            <View className="wd-author-avatar" />
+          )}
+          {authorName && <Text className="wd-author-name">{authorName}</Text>}
+        </View>
+        <View className="wd-author-actions">
+          <Text className="wd-cofit-count">{totalCofit}</Text>
+        </View>
+      </View>
+    </>
+  )
+}
+

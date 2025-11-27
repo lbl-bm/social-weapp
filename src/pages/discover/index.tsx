@@ -41,6 +41,8 @@ export default function DiscoverPage() {
             return
           }
         }}
+        onClickLeft={() => { Taro.navigateTo({ url: '/pages/notifications/index' }) }}
+        onClickRight={() => { Taro.navigateTo({ url: '/pages/settings/index' }) }}
       />
       <View className="page-content">
         <DiscoverView {...vm} />

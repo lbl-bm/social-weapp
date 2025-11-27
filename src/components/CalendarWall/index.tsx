@@ -25,6 +25,15 @@ function startOfMonthStr(date: string): string {
   return dayjs(date).startOf('month').format('YYYY-MM-DD')
 }
 
+function startOfWeekStr(date: string): string {
+  const d = typeof date === 'string' ? new Date(date) : new Date()
+  const wd = d.getDay() // 0=周日, 1=周一 ...
+  const offset = wd === 0 ? -6 : 1 - wd // 以周一为一周开始
+  const monday = new Date(d)
+  monday.setDate(d.getDate() + offset)
+  return dayjs(monday).format('YYYY-MM-DD')
+}
+
 function rangeMonth(date: string): string[] {
   const start = dayjs(date).startOf('month')
   const firstMonth = start.format('M')
@@ -41,7 +50,7 @@ function rangeMonth(date: string): string[] {
 
 export default function CalendarWall({ currentDate, loadItems, onPickDate, onPublishToday }: Props) {
   const [expanded, setExpanded] = useState(false)
-  const [startDate, setStartDate] = useState<string>(() => dayjs(currentDate).add(-6, 'day').format('YYYY-MM-DD'))
+  const [startDate, setStartDate] = useState<string>(() => startOfWeekStr(currentDate))
   const days = useMemo(() => {
     return expanded ? rangeMonth(startDate) : rangeFromStart(7, startDate)
   }, [expanded, startDate])
@@ -55,15 +64,18 @@ export default function CalendarWall({ currentDate, loadItems, onPickDate, onPub
     if (!expanded) {
       const end = dayjs(startDate).add(6, 'day').format('YYYY-MM-DD')
       if (currentDate < startDate || currentDate > end) {
-        setStartDate(dayjs(currentDate).add(-6, 'day').format('YYYY-MM-DD'))
+        setStartDate(startOfWeekStr(currentDate))
       }
     }
   }, [currentDate, expanded, startDate])
 
   const toggle = useCallback(() => {
-    setExpanded((v) => !v)
     if (!expanded) {
+      setExpanded(true)
       setStartDate(startOfMonthStr(currentDate))
+    } else {
+      setExpanded(false)
+      setStartDate(startOfWeekStr(currentDate))
     }
   }, [expanded, currentDate])
 

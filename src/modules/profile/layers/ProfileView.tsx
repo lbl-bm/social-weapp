@@ -60,12 +60,12 @@ export default function ProfileView({ title, loading, avatar, nickname, city, in
             {!!intro && <Text className="ph-intro">{intro}</Text>}
           </View>
         </View>
-        <View className="ph-tags">
-          {tags.map((t) => (
-            <View key={t.id} className="tag"><Text>{t.id}</Text></View>
-          ))}
-          {!tags.length && interests.map((s, i) => (
-            <View key={i} className="tag"><Text>{s}</Text></View>
+        <View className="profile-tags">
+          {(tags.length ? tags : interests.map((s) => ({ id: s, weight: 1 }))).slice(0, 8).map((t: any, i: number) => (
+            <View key={`${t.id}-${i}`} className="tag">
+              <Text>{t.id}</Text>
+              {!!t.weight && <Text className="tag-weight">×{t.weight}</Text>}
+            </View>
           ))}
         </View>
       </View>

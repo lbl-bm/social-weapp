@@ -3,6 +3,7 @@ import Taro from '@tarojs/taro'
 import { fetchDiscoverFeed } from '../services/DiscoverService'
 import type { FeedItem } from '../domain/DiscoverDomain'
 import { fetchWallFeed } from '../services/WallFeedService'
+import { fetchProfileMe } from '@/modules/profile/services/ProfileService'
 import type { WaterfallItem } from '@/components/WaterfallList/index'
 
 export default function useDiscoverViewModel() {
@@ -83,6 +84,10 @@ export default function useDiscoverViewModel() {
     setDrawerItem({ type: 'profile', avatar: (it as any).avatar, nickname: (it as any).nickname, intro: (it as any).intro })
     setDrawerState('half')
     setDrawerOpen(true)
+    // 加载更多画像信息
+    fetchProfileMe().then((p) => {
+      setDrawerItem({ type: 'profile', avatar: p.avatar || (it as any).avatar, nickname: p.nickname || (it as any).nickname, intro: p.intro || (it as any).intro, city: p.city, tags: p.tags, interests: p.interests })
+    }).catch(() => {})
   }, [])
 
   const closeDrawer = useCallback(() => {
@@ -145,7 +150,13 @@ export default function useDiscoverViewModel() {
     try {
       setWallLoadingMore(true)
       const response = await fetchWallFeed(wallCursor, { q, scope, date })
-      setWallItems(prev => [...prev, ...(response.items || [])])
+      const mapped = (response.items || []).map((it: any) => {
+        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
+        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
+        return it
+      })
+      setWallItems(prev => [...prev, ...mapped])
       setWallCursor(response.next_cursor)
       setWallHasMore(!!response.next_cursor)
     } catch (err: any) {

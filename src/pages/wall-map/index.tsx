@@ -21,6 +21,8 @@ function WallMapPage() {
             return
           }
         }}
+        onClickLeft={() => { Taro.navigateTo({ url: '/pages/notifications/index' }) }}
+        onClickRight={() => { Taro.navigateTo({ url: '/pages/settings/index' }) }}
       />
       <View className="page-content" style={{ padding: '0' }}>
         <WallMapView />

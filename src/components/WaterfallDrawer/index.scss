@@ -173,3 +173,30 @@
   font-size: $font-size-base;
   color: $color-text-secondary;
 }
+
+.wd-profile-sub {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.wd-tags {
+  margin-top: $space-8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-8;
+}
+
+.wd-tag {
+  padding: $space-4 $space-8;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.wd-tag-weight {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}

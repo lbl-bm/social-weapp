@@ -24,8 +24,17 @@ export default function MainLayout({
   const handleBack = () => {
     if (onBack) {
       onBack()
-    } else {
-      Taro.navigateBack()
+      return
+    }
+    try {
+      const pages: any[] = (Taro as any).getCurrentPages?.() || []
+      if (Array.isArray(pages) && pages.length > 1) {
+        Taro.navigateBack()
+        return
+      }
+      Taro.redirectTo({ url: '/pages/discover/index' })
+    } catch {
+      try { Taro.redirectTo({ url: '/pages/discover/index' }) } catch {}
     }
   }
 

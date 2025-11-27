@@ -1,14 +1,3 @@
-/**
- * 用户状态管理
- * 使用zustand进行轻量级状态管理
- * 
- * 如果不想引入zustand，也可以使用React Context
- */
-
-// 如果使用zustand，取消下面的注释
-// import { create } from 'zustand'
-// import { persist } from 'zustand/middleware'
-
 // 用户信息类型
 export interface UserInfo {
   id: string
@@ -36,39 +25,8 @@ interface UserState {
   updateUserInfo: (partial: Partial<UserInfo>) => void
 }
 
-// 方案1: 使用zustand（推荐，轻量且强大）
-// export const useUserStore = create<UserState>()(
-//   persist(
-//     (set) => ({
-//       userInfo: null,
-//       isLoggedIn: false,
-//       token: null,
-//       
-//       setUserInfo: (userInfo) => set({ userInfo }),
-//       setToken: (token) => set({ token }),
-//       login: (userInfo, token) => {
-//         set({ userInfo, token, isLoggedIn: true })
-//         // 同步到storage
-//         Taro.setStorageSync('token', token)
-//         Taro.setStorageSync('userInfo', userInfo)
-//       },
-//       logout: () => {
-//         set({ userInfo: null, token: null, isLoggedIn: false })
-//         Taro.removeStorageSync('token')
-//         Taro.removeStorageSync('userInfo')
-//       },
-//       updateUserInfo: (partial) =>
-//         set((state) => ({
-//           userInfo: state.userInfo ? { ...state.userInfo, ...partial } : null,
-//         })),
-//     }),
-//     {
-//       name: 'user-storage',
-//     }
-//   )
-// )
 
-// 方案2: 使用React Context（无需额外依赖）
+// React Context
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
 import Taro from '@tarojs/taro'
 
@@ -153,4 +111,3 @@ export function useUserStore() {
   }
   return context
 }
-

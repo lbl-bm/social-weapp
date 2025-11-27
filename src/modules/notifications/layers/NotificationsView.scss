@@ -1,0 +1,119 @@
+@import '@/styles/design-tokens.scss';
+
+.notifications-container {
+  padding: $space-12;
+  background: $color-bg;
+}
+
+.activity-head {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.chips {
+  margin-top: $space-12;
+  display: flex;
+  gap: $space-10;
+}
+
+.chip {
+  padding: $space-6 $space-12;
+  border: 1PX solid $color-border;
+  border-radius: $radius-round;
+  color: $color-text;
+  background: $color-bg;
+}
+
+.chip.active {
+  background: $color-text;
+  color: #fff;
+  border-color: $color-text;
+}
+
+.activity-list {
+  margin-top: $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: $space-10;
+  padding: $space-10 0;
+  border-bottom: 1PX solid $color-border;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-round;
+  background: $color-primary;
+}
+
+.dot.alt {
+  background: $color-like;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  flex-shrink: 0;
+}
+
+.avatar.alt {
+  background: linear-gradient(135deg, #3f87a6, #ebf8e1, #f69d3c);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: $space-6;
+}
+
+.strong {
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  font-size: $font-size-base;
+}
+
+.muted {
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.quote {
+  margin-top: $space-4;
+  padding-left: $space-8;
+  border-left: 2PX solid $color-border;
+  color: $color-text;
+  font-size: $font-size-base;
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  flex-shrink: 0;
+}
+
+.thumb.alt {
+  background: linear-gradient(135deg, #3f87a6, #ebf8e1, #f69d3c);
+}
+
+.ghost {
+  padding: $space-6 $space-12;
+  border-radius: $radius-sm;
+  background: $color-text;
+  color: #fff;
+}

@@ -1,0 +1,105 @@
+@import "@/styles/design-tokens.scss";
+
+.settings-container {
+  padding: $space-12 $space-16;
+  background: $color-bg;
+}
+
+.section {
+  margin-top: $space-12;
+  padding: $space-12;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.item {
+  margin-top: $space-10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-10;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  flex-shrink: 0;
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  font-size: $font-size-base;
+  color: $color-text;
+  font-weight: $font-weight-medium;
+}
+
+.label {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.btn {
+  padding: $space-6 $space-12;
+  border: 1px solid $color-border;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text;
+}
+
+.btn.danger {
+  background: $color-button-primary;
+  color: #fff;
+  border-color: $color-button-primary;
+}
+
+.toggle {
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+  background: $color-bg-secondary;
+  position: relative;
+}
+
+.toggle .knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: #fff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.toggle.on {
+  background: $color-button-primary;
+}
+
+.toggle.on .knob {
+  left: 26px;
+}
+
+.footer {
+  margin-top: $space-16;
+  display: flex;
+  justify-content: center;
+}
+
+.save-btn {
+  padding: $space-10 $space-20;
+  border-radius: $radius-round;
+  background: $color-primary;
+  color: #fff;
+}
