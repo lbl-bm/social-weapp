@@ -14,5 +14,11 @@ export default defineAppConfig({
     navigationBarBackgroundColor: '#ffffff',
     navigationBarTitleText: 'HeartWall',
     navigationBarTextStyle: 'black',
-  }
+  },
+  permission: {
+    'scope.userLocation': {
+      desc: '用于渲染附近的心墙地图气泡与动态',
+    },
+  },
+  requiredPrivateInfos: ['getLocation'],
 })

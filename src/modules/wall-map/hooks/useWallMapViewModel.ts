@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { fetchMapBubbles, fetchMapDetail, type MapBubble } from '../services/WallMapService'
+import { fetchMapBubbles, fetchMapDetail, uploadUserLocation, reportViewport, type MapBubble, type MapDetail } from '@/services/wallMap'
+import { type BubbleRenderItem, type ClusterItem } from '../types'
 
 // 视图模型：负责缩放、平移与数据加载
 export default function useWallMapViewModel() {
@@ -18,19 +19,9 @@ export default function useWallMapViewModel() {
   const [reduceMotion, setReduceMotion] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
-  const [drawerData, setDrawerData] = useState<{
-    id: string
-    title: string
-    subtitle: string
-    posterCount: number
-    participantCount: number
-    cover?: string
-    avatar?: string
-    nickname?: string
-    timeText?: string
-    locationText?: string
-    description?: string
-  } | undefined>(undefined)
+  const [drawerData, setDrawerData] = useState<MapDetail | undefined>(undefined)
+
+  const [locationGranted, setLocationGranted] = useState<boolean | null>(null)
 
   // 初始化视口尺寸与地理中心
   useEffect(() => {
@@ -54,19 +45,57 @@ export default function useWallMapViewModel() {
   }, [])
 
   const [center, setCenter] = useState<{ lat: number; lng: number } | undefined>(undefined)
-  useEffect(() => {
-    Taro.getLocation({ type: 'gcj02' })
-      .then((res: any) => {
-        setCenter({ lat: res.latitude, lng: res.longitude })
-      })
-      .catch(() => {
+
+  const resolveLocation = useCallback(async () => {
+    try {
+      const res = await Taro.getLocation({ type: 'gcj02' })
+      setCenter({ lat: res.latitude, lng: res.longitude })
+      setLocationGranted(true)
+      try { await uploadUserLocation({ lat: res.latitude, lng: res.longitude }) } catch {}
+    } catch {
+      setCenter(undefined)
+      setLocationGranted(false)
+    }
+  }, [])
+
+  const checkLocationPermission = useCallback(async () => {
+    try {
+      const setting = await Taro.getSetting()
+      const granted = !!setting.authSetting?.['scope.userLocation']
+      setLocationGranted(granted)
+      if (granted) {
+        resolveLocation()
+      } else {
         setCenter(undefined)
-      })
+      }
+    } catch {
+      setLocationGranted(false)
+      setCenter(undefined)
+    }
+  }, [resolveLocation])
+
+  useEffect(() => {
+    checkLocationPermission()
+  }, [checkLocationPermission])
+
+  const requestLocationPermission = useCallback(async () => {
+    try {
+      await Taro.authorize({ scope: 'scope.userLocation' })
+      await resolveLocation()
+    } catch {
+      setLocationGranted(false)
+      Taro.showToast({ title: '需要定位权限以使用心墙地图', icon: 'none' })
+    }
+  }, [resolveLocation])
+
+  const openSystemLocationSettings = useCallback(() => {
+    Taro.openSetting()
   }, [])
 
   const reload = useCallback(async () => {
     setLoading(true)
     try {
+      try { await reportViewport({ width: viewport.width, height: viewport.height, zoom, center }) } catch {}
       const data = await fetchMapBubbles({ width: viewport.width, height: viewport.height, zoom, center })
       setBubbles(data)
     } finally {
@@ -98,8 +127,8 @@ export default function useWallMapViewModel() {
   const CLUSTER_MIN_COUNT = 3 // 单格最少元素形成聚合
 
   // 聚合算法：基于网格分箱，对同一网格内的元素进行合并
-  const renderItems = useMemo<(MapBubble | ClusterItem)[]>(() => {
-    const result: (MapBubble | ClusterItem)[] = []
+  const renderItems = useMemo<BubbleRenderItem[]>(() => {
+    const result: BubbleRenderItem[] = []
     if (!bubbles || bubbles.length === 0) return result
 
     // 当缩放较小时启用聚合
@@ -172,7 +201,7 @@ export default function useWallMapViewModel() {
   const openDrawer = useCallback(async (item: MapBubble) => {
     setDrawerOpen(true)
     setDrawerState('half')
-    const detail = await fetchMapDetail(item.id)
+    const detail = await fetchMapDetail(item)
     setDrawerData(detail)
   }, [])
 
@@ -196,5 +225,8 @@ export default function useWallMapViewModel() {
     openDrawer,
     closeDrawer,
     reload,
+    locationGranted,
+    requestLocationPermission,
+    openSystemLocationSettings,
   }
 }

@@ -2,7 +2,11 @@ import React from 'react'
 import { View, MovableArea, MovableView, Text } from '@tarojs/components'
 import useWallMapViewModel from '../hooks/useWallMapViewModel'
 import './WallMapView.scss'
-import DrawerCard from '@/components/DrawerCard'
+import DrawerContainer from '@/components/WaterfallDrawer/DrawerContainer'
+import UserBubbleCard from '@/components/WaterfallDrawer/UserBubbleCard'
+import TopicBubbleCard from '@/components/WaterfallDrawer/TopicBubbleCard'
+import WallMapBubbleLayer from './WallMapBubbleLayer'
+import MapBackdrop from './MapBackdrop'
 
 // 视图组件：二维格网地图与气泡渲染
 export default function WallMapView() {
@@ -20,6 +24,9 @@ export default function WallMapView() {
     setDrawerState,
     openDrawer,
     closeDrawer,
+    locationGranted,
+    requestLocationPermission,
+    openSystemLocationSettings,
   } = useWallMapViewModel()
 
   return (
@@ -41,80 +48,47 @@ export default function WallMapView() {
             if (drawerOpen) closeDrawer()
           }}
         >
-          {/* 格网背景层 */}
+          <MapBackdrop width={contentSize.width} height={contentSize.height} />
           <View className="grid-layer" />
 
-          {/* 气泡层：头像与话题两类，支持聚合芯片 */}
-          {renderItems.map((b) => {
-            const style = { left: `${b.x}px`, top: `${b.y}px` }
-            if ((b as any).type === 'cluster') {
-              return (
-                <View
-                  className={`cluster-chip ${reduceMotion ? 'reduce' : ''}`}
-                  key={(b as any).id}
-                  style={style}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleClusterTap()
-                  }}
-                >
-                  <Text className="cluster-count">{(b as any).count}</Text>
-                </View>
-              )
-            }
-            const item: any = b
-            if (item.type === 'user') {
-              return (
-                <View
-                  className={`bubble bubble-user ${reduceMotion ? 'reduce' : ''}`}
-                  key={item.id}
-                  style={style}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    openDrawer(item)
-                  }}
-                >
-                  <View className="bubble-avatar" />
-                  <View className="bubble-texts">
-                    <Text className="bubble-name">{item.nickname}</Text>
-                    <Text className="bubble-sub">{item.mood} · {item.distanceText}</Text>
-                  </View>
-                </View>
-              )
-            }
-            return (
-              <View
-                className={`bubble bubble-topic ${reduceMotion ? 'reduce' : ''}`}
-                key={item.id}
-                style={style}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  openDrawer(item)
-                }}
-              >
-                <View className="topic-dot" />
-                <View className="bubble-texts">
-                  <Text className="topic-name">{item.topicName}</Text>
-                  <Text className="topic-sub">活跃度 {item.activeCount} · 墙纸  {item.posterCount}</Text>
-                </View>
-              </View>
-            )
-          })}
+          <WallMapBubbleLayer
+            items={renderItems}
+            reduceMotion={reduceMotion}
+            onClusterTap={handleClusterTap}
+            onSelectBubble={openDrawer}
+          />
 
           {/* 低端机提示或交互说明 */}
           <View className="hint">
             <Text>拖动平移，双指缩放；坐标为模糊并含随机微偏移</Text>
           </View>
+
         </MovableView>
       </MovableArea>
-      <DrawerCard
+      {locationGranted === false && (
+        <View className="location-overlay">
+          <Text className="location-overlay-title">需要定位权限</Text>
+          <Text className="location-overlay-desc">心墙地图依赖实时定位以展示附近气泡，请授权定位后继续使用。</Text>
+          <View className="location-overlay-actions">
+            <View className="location-btn secondary" onClick={openSystemLocationSettings}><Text>前往设置</Text></View>
+            <View className="location-btn" onClick={requestLocationPermission}><Text>立即授权</Text></View>
+          </View>
+        </View>
+      )}
+      <DrawerContainer
         open={drawerOpen}
         state={drawerState}
-        data={drawerData as any}
         reduceMotion={reduceMotion}
         onStateChange={setDrawerState}
         onClose={closeDrawer}
-      />
+      >
+        {drawerData?.bubbleType === 'user' && (
+          <UserBubbleCard data={drawerData} />
+        )}
+        {drawerData?.bubbleType === 'topic' && (
+          <TopicBubbleCard data={drawerData} />
+        )}
+      </DrawerContainer>
     </View>
   )
 }

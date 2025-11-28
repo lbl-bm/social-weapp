@@ -1,5 +1,6 @@
 import React, { useMemo, useRef } from 'react'
 import { View } from '@tarojs/components'
+import './index.scss'
 
 export type DrawerState = 'half' | 'full'
 

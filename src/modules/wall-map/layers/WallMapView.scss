@@ -19,6 +19,32 @@
   height: 100%;
 }
 
+.map-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e6f2ff, #f8fbff);
+}
+
+.map-river {
+  position: absolute;
+  left: 30%;
+  top: -10%;
+  width: 240px;
+  height: 140%;
+  background: linear-gradient(180deg, #8cc5ff, #5ba7f5);
+  opacity: 0.2;
+  filter: blur(50px);
+  transform: rotate(12deg);
+}
+
+.map-block {
+  position: absolute;
+  border-radius: $radius-sm;
+  background: rgba(52, 84, 209, 0.08);
+  border: 1px solid rgba(52, 84, 209, 0.12);
+}
+
 .grid-layer {
   position: absolute;
   inset: 0;
@@ -131,4 +157,47 @@
   background: rgba(0,0,0,0.04);
   color: $color-text-secondary;
   border-radius: $radius-sm;
+}
+
+.location-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-10;
+  text-align: center;
+  padding: 0 $space-20;
+}
+
+.location-overlay-title {
+  font-size: $font-size-xl;
+  color: $color-text;
+  font-weight: $font-weight-semibold;
+}
+
+.location-overlay-desc {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.location-overlay-actions {
+  display: flex;
+  gap: $space-10;
+}
+
+.location-btn {
+  padding: $space-8 $space-16;
+  border-radius: $radius-round;
+  background: $color-primary;
+  color: #fff;
+}
+
+.location-btn.secondary {
+  background: $color-bg-secondary;
+  color: $color-text;
 }

@@ -1,0 +1,79 @@
+@import '@/styles/design-tokens.scss';
+
+.wf-operation {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.wf-operation-banner {
+  width: 100%;
+  height: 160px;
+  border-radius: $radius-md;
+  object-fit: cover;
+  background: $color-bg-secondary;
+}
+
+.wf-operation-banner.placeholder {
+  background: linear-gradient(135deg, #f0f4ff, #eaefff);
+}
+
+.wf-operation-content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.wf-operation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wf-operation-tag {
+  font-size: $font-size-xs;
+  color: $color-primary;
+  background: rgba($color-primary, 0.1);
+  border-radius: $radius-round;
+  padding: 0 $space-6;
+}
+
+.wf-operation-reward {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.wf-operation-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.wf-operation-desc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.wf-operation-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wf-operation-heat {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.wf-operation-cta {
+  padding: 0 $space-12;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-round;
+  background: $color-primary;
+  color: #fff;
+  font-size: $font-size-xs;
+}
+

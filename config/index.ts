@@ -56,6 +56,9 @@ export default defineConfig({
         includePaths: [process.cwd() + '/src']
       }
     },
+    miniCssExtractPluginOption: {
+      ignoreOrder: true,
+    },
   },
   // H5 端构建配置（可用于本地浏览器调试）
   h5: {

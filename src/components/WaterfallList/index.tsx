@@ -5,11 +5,13 @@ import './index.scss'
 import PosterCard from './PosterCard'
 import ProfileSummaryCard from './ProfileSummaryCard'
 import TodoListCard from './TodoListCard'
+import OperationCard from './OperationCard'
 
 export type WaterfallItem =
   | { id: string; type: 'poster'; image?: string; title?: string; today?: boolean; authorAvatar?: string; authorName?: string; cofit?: number; onCofit?: (id: string) => void; onClick?: () => void }
   | { id: string; type: 'profile_summary'; avatar?: string; nickname?: string; intro?: string; today?: boolean }
   | { id: string; type: 'todolist'; title?: string; items?: { id: string; text: string; cofit?: number; route?: string }[]; today?: boolean; onCofit?: (id: string) => void; authorAvatar?: string; authorName?: string; onClick?: () => void }
+  | { id: string; type: 'campaign'; title: string; description: string; banner?: string; tag?: string; ctaText?: string; heat?: number; reward?: string; onClick?: () => void }
 
 type Props = {
   items: WaterfallItem[]
@@ -74,6 +76,13 @@ export default function WaterfallList({ items, columns = 2, loadingMore, hasMore
       const authorH = 56
       return titleH + itemH + authorH
     }
+    if (it.type === 'campaign') {
+      const bannerH = columnWidth * 0.56
+      const titleH = 32
+      const descLines = Math.min(3, Math.ceil((it.description || '').length / 16))
+      const descH = descLines * 20
+      return bannerH + titleH + descH + 80
+    }
     return basePadding
   }
 
@@ -116,6 +125,17 @@ export default function WaterfallList({ items, columns = 2, loadingMore, hasMore
                 )}
                 {it.type === 'todolist' && (
                   <TodoListCard title={(it as any).title} items={(it as any).items} onCofit={(it as any).onCofit} authorAvatar={(it as any).authorAvatar} authorName={(it as any).authorName} />
+                )}
+                {it.type === 'campaign' && (
+                  <OperationCard
+                    title={(it as any).title}
+                    description={(it as any).description}
+                    banner={(it as any).banner}
+                    tag={(it as any).tag}
+                    ctaText={(it as any).ctaText}
+                    heat={(it as any).heat}
+                    reward={(it as any).reward}
+                  />
                 )}
               </View>
             ))}

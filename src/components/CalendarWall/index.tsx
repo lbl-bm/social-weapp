@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View, Text } from '@tarojs/components'
 import PublishEntryDrawer from '@/components/PublishEntryDrawer'
 import dayjs from '@/utils/dayjs'
@@ -51,9 +51,13 @@ function rangeMonth(date: string): string[] {
 export default function CalendarWall({ currentDate, loadItems, onPickDate, onPublishToday }: Props) {
   const [expanded, setExpanded] = useState(false)
   const [startDate, setStartDate] = useState<string>(() => startOfWeekStr(currentDate))
-  const days = useMemo(() => {
+  const todayStr = useMemo(() => dayjs().format('YYYY-MM-DD'), [])
+  const todayWeekStart = useMemo(() => startOfWeekStr(todayStr), [todayStr])
+  const prevCurrentDateRef = useRef(currentDate)
+  const rawDays = useMemo(() => {
     return expanded ? rangeMonth(startDate) : rangeFromStart(7, startDate)
   }, [expanded, startDate])
+  const days = useMemo(() => rawDays.filter((d) => d <= todayStr), [rawDays, todayStr])
 
   const monthLabel = useMemo(() => {
     const base = expanded ? startDate : startOfMonthStr(currentDate)
@@ -61,13 +65,10 @@ export default function CalendarWall({ currentDate, loadItems, onPickDate, onPub
   }, [expanded, startDate, currentDate])
 
   useEffect(() => {
-    if (!expanded) {
-      const end = dayjs(startDate).add(6, 'day').format('YYYY-MM-DD')
-      if (currentDate < startDate || currentDate > end) {
-        setStartDate(startOfWeekStr(currentDate))
-      }
-    }
-  }, [currentDate, expanded, startDate])
+    if (prevCurrentDateRef.current === currentDate) return
+    prevCurrentDateRef.current = currentDate
+    setStartDate(expanded ? startOfMonthStr(currentDate) : startOfWeekStr(currentDate))
+  }, [currentDate, expanded])
 
   const toggle = useCallback(() => {
     if (!expanded) {
@@ -91,11 +92,15 @@ export default function CalendarWall({ currentDate, loadItems, onPickDate, onPub
   const nextRange = useCallback(() => {
     if (expanded) {
       const nextMonthStart = dayjs(startDate).add(1, 'month').startOf('month').format('YYYY-MM-DD')
+      const currentMonthStart = dayjs(todayStr).startOf('month').format('YYYY-MM-DD')
+      if (nextMonthStart > currentMonthStart) return
       setStartDate(nextMonthStart)
     } else {
-      setStartDate((s) => dayjs(s).add(7, 'day').format('YYYY-MM-DD'))
+      const candidate = dayjs(startDate).add(7, 'day').format('YYYY-MM-DD')
+      if (candidate > todayWeekStart) return
+      setStartDate(candidate)
     }
-  }, [expanded, startDate])
+  }, [expanded, startDate, todayStr, todayWeekStart])
 
   // 发布入口抽屉状态
   const [drawerOpen, setDrawerOpen] = useState(false)

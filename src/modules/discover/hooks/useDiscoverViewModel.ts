@@ -4,6 +4,7 @@ import { fetchDiscoverFeed } from '../services/DiscoverService'
 import type { FeedItem } from '../domain/DiscoverDomain'
 import { fetchWallFeed } from '../services/WallFeedService'
 import { fetchProfileMe } from '@/modules/profile/services/ProfileService'
+import { fetchCampaignDetail } from '@/services/campaign'
 import type { WaterfallItem } from '@/components/WaterfallList/index'
 
 export default function useDiscoverViewModel() {
@@ -22,7 +23,7 @@ export default function useDiscoverViewModel() {
   const [wallLoadingMore, setWallLoadingMore] = useState(false)
 
   const [q, setQ] = useState<string>('')
-  const [scope, setScope] = useState<'topic' | 'todolist' | 'poster' | 'profile_summary' | 'all'>('all')
+  const [scope, setScope] = useState<'topic' | 'todolist' | 'poster' | 'profile_summary' | 'campaign' | 'all'>('all')
   const [date, setDate] = useState<string>(() => {
     const d = new Date()
     const y = d.getFullYear()
@@ -90,6 +91,15 @@ export default function useDiscoverViewModel() {
     }).catch(() => {})
   }, [])
 
+  const openDrawerCampaign = useCallback((it: any) => {
+    setDrawerItem({ type: 'campaign', title: it.title, description: it.description, banner: it.banner, ctaText: it.ctaText })
+    setDrawerState('half')
+    setDrawerOpen(true)
+    fetchCampaignDetail(it.id).then((detail) => {
+      setDrawerItem({ type: 'campaign', title: detail.title, description: detail.description, banner: detail.banner, body: detail.body, tips: detail.tips, timeline: detail.timeline, ctaText: detail.ctaText })
+    }).catch(() => {})
+  }, [])
+
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false)
     setDrawerItem(null)
@@ -105,6 +115,7 @@ export default function useDiscoverViewModel() {
           if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
           if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
           if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
+          if (it.type === 'campaign') return { ...it, onClick: () => openDrawerCampaign(it) }
           return it
         })
         setWallItems(mapped)
@@ -130,6 +141,7 @@ export default function useDiscoverViewModel() {
         if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
         if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
         if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
+        if (it.type === 'campaign') return { ...it, onClick: () => openDrawerCampaign(it) }
         return it
       })
       setWallItems(mapped)
@@ -154,6 +166,7 @@ export default function useDiscoverViewModel() {
         if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
         if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
         if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
+        if (it.type === 'campaign') return { ...it, onClick: () => openDrawerCampaign(it) }
         return it
       })
       setWallItems(prev => [...prev, ...mapped])
@@ -181,7 +194,7 @@ export default function useDiscoverViewModel() {
     handleRefresh()
   }, [handleRefresh])
 
-  const handleSelectScope = useCallback((s: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'all') => {
+  const handleSelectScope = useCallback((s: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'campaign' | 'all') => {
     setScope(s)
     setWallCursor(undefined)
     handleRefresh()

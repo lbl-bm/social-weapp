@@ -6,6 +6,7 @@ export type SettingsData = {
   notifyFollow: boolean
   privacyFriendsOnly: boolean
   privacyAnonymous: boolean
+  locationEnabled: boolean
 }
 
 const DEFAULT_SETTINGS: SettingsData = {
@@ -14,6 +15,7 @@ const DEFAULT_SETTINGS: SettingsData = {
   notifyFollow: true,
   privacyFriendsOnly: false,
   privacyAnonymous: false,
+  locationEnabled: false,
 }
 
 export async function fetchSettings(): Promise<SettingsData> {

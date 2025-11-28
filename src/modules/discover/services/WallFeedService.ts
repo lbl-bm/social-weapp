@@ -1,4 +1,5 @@
 import type { WaterfallItem } from '@/components/WaterfallList/index'
+import { fetchCampaignSummaries } from '@/services/campaign'
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -46,12 +47,14 @@ function dateSeed(date?: string) {
 
 export async function fetchWallFeed(
   cursor?: string,
-  opts?: { q?: string; scope?: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'all'; date?: string }
+  opts?: { q?: string; scope?: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'campaign' | 'all'; date?: string }
 ): Promise<{ items: WaterfallItem[]; next_cursor?: string }> {
   const page = cursor ? parseInt(cursor, 10) : 1
   await delay(300)
   const seed = dateSeed(opts?.date)
   let items = mockItems(page, seed)
+  const campaigns = await fetchCampaignSummaries(seed + page)
+  items = [...campaigns.map((c, idx) => ({ ...c, id: `${c.id}-${page}-${idx}` })), ...items]
 
   // 作用域筛选
   const scope = opts?.scope || 'all'

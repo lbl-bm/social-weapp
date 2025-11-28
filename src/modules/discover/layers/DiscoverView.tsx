@@ -17,11 +17,11 @@ type Props = {
   handleTabChange: (tab: 'Following' | 'For you' | 'Favorites') => void
   q: string
   date: string
-  scope: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'all'
+  scope: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'campaign' | 'all'
   handleChangeQuery: (v: string) => void
   handleSubmitQuery: () => void
   handleClearQuery: () => void
-  handleSelectScope: (s: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'all') => void
+  handleSelectScope: (s: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'campaign' | 'all') => void
   handleShiftDate: (delta: number) => void
   handlePickDate: (ds: string) => void
   drawerOpen: boolean
@@ -79,6 +79,7 @@ export default function DiscoverView({
             { key: 'todolist', label: 'todolist' },
             { key: 'poster', label: '墙纸' },
             { key: 'profile_summary', label: '画像卡片' },
+            { key: 'campaign', label: '运营活动' },
           ].map((c) => (
             <View
               key={c.key}

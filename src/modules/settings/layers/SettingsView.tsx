@@ -10,11 +10,13 @@ type Props = {
   notifyFollow: boolean
   privacyFriendsOnly: boolean
   privacyAnonymous: boolean
+  locationEnabled: boolean
   setNotifyLike: (v: boolean) => void
   setNotifyComment: (v: boolean) => void
   setNotifyFollow: (v: boolean) => void
   setPrivacyFriendsOnly: (v: boolean) => void
   setPrivacyAnonymous: (v: boolean) => void
+  handleToggleLocation: () => void
   handleSave: () => void
   handleAbout: () => void
   handleLogout: () => void
@@ -28,11 +30,13 @@ export default function SettingsView({
   notifyFollow,
   privacyFriendsOnly,
   privacyAnonymous,
+  locationEnabled,
   setNotifyLike,
   setNotifyComment,
   setNotifyFollow,
   setPrivacyFriendsOnly,
   setPrivacyAnonymous,
+  handleToggleLocation,
   handleSave,
   handleAbout,
   handleLogout,
@@ -84,6 +88,15 @@ export default function SettingsView({
           <View className={privacyAnonymous ? 'toggle on' : 'toggle'} onClick={() => setPrivacyAnonymous(!privacyAnonymous)}>
             <View className="knob" />
           </View>
+        </View>
+        <View className="item item-stack">
+          <View className="item-row">
+            <Text className="label">开启定位权限</Text>
+            <View className={locationEnabled ? 'toggle on' : 'toggle'} onClick={handleToggleLocation}>
+              <View className="knob" />
+            </View>
+          </View>
+          <Text className="item-hint">定位用于展示附近的心墙地图气泡，可在系统设置 &gt; 权限中随时变更。</Text>
         </View>
       </View>
 
