@@ -1,14 +1,5 @@
 import { fetchWallFeed } from '@/modules/discover/services/WallFeedService'
-
-export type PosterItem = {
-  id: string
-  cover?: string
-  title?: string
-  mood?: string
-  topic?: string
-  stats?: { likes: number; comments: number }
-  date: string
-}
+import type { PosterItem } from '../types'
 
 function formatDate(d: Date): string {
   const y = d.getFullYear()

@@ -3,7 +3,7 @@ import { View } from '@tarojs/components'
 import { withLayout } from '../layouts'
 import TopFixedBar from '@/components/TopFixedBar'
 import Taro from '@tarojs/taro'
-import WallMapView from '@/modules/wall-map/layers/WallMapView'
+import { WallMapView } from '@/modules/wall-map'
 
 function WallMapPage() {
   return (

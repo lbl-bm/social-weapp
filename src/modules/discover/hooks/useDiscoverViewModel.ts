@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchDiscoverFeed } from '../services/DiscoverService'
-import type { FeedItem } from '../domain/DiscoverDomain'
+import type { FeedItem } from '../types'
 import { fetchWallFeed } from '../services/WallFeedService'
 import { fetchProfileMe } from '@/modules/profile/services/ProfileService'
 import { fetchCampaignDetail } from '@/services/campaign'

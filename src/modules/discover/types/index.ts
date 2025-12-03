@@ -1,7 +1,9 @@
-// 信息流内容类型
+import type { WaterfallItem } from '@/components/WaterfallList/index'
+
+export type DiscoverFeedItem = WaterfallItem
+
 export type FeedItemType = 'user_card' | 'topic' | 'post'
 
-// 用户卡片
 export interface UserCard {
   type: 'user_card'
   id: string
@@ -15,7 +17,6 @@ export interface UserCard {
   }
 }
 
-// 话题内容
 export interface TopicContent {
   type: 'topic'
   id: string
@@ -34,7 +35,6 @@ export interface TopicContent {
   ts: number
 }
 
-// 用户动态
 export interface UserPost {
   type: 'post'
   id: string
@@ -54,17 +54,14 @@ export interface UserPost {
   ts: number
 }
 
-// 信息流项
 export type FeedItem = UserCard | TopicContent | UserPost
 
-// 分页响应
 export interface DiscoverResponse {
   items: FeedItem[]
   cursor?: string
   hasMore: boolean
 }
 
-// 格式化时间
 export function formatTime(ts: number): string {
   const now = Date.now()
   const diff = now - ts
@@ -78,4 +75,3 @@ export function formatTime(ts: number): string {
   if (days < 7) return `${days}d ago`
   return new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
-

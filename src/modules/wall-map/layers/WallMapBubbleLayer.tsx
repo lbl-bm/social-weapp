@@ -1,7 +1,6 @@
 import React from 'react'
 import { View, Text } from '@tarojs/components'
-import type { MapBubble } from '../services/WallMapService'
-import type { BubbleRenderItem } from '../types'
+import type { MapBubble, BubbleRenderItem } from '../types'
 import { isClusterItem } from '../types'
 import { trackBubbleTap } from '../services/WallMapService'
 

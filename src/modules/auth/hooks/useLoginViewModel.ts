@@ -1,7 +1,8 @@
 // 登录页面的 ViewModel：负责登录逻辑和状态管理
 import { useState, useCallback, useRef } from 'react'
 import Taro from '@tarojs/taro'
-import { loginWithWechat, type LoginParams } from '../services/AuthService'
+import { loginWithWechat } from '../services/AuthService'
+import type { LoginParams } from '../types'
 import { useUserStore } from '@/store/userStore'
 
 export default function useLoginViewModel() {

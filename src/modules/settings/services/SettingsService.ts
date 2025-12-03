@@ -1,13 +1,5 @@
 import { get, put } from '@/services/api'
-
-export type SettingsData = {
-  notifyLike: boolean
-  notifyComment: boolean
-  notifyFollow: boolean
-  privacyFriendsOnly: boolean
-  privacyAnonymous: boolean
-  locationEnabled: boolean
-}
+import type { SettingsData } from '../types'
 
 const DEFAULT_SETTINGS: SettingsData = {
   notifyLike: true,

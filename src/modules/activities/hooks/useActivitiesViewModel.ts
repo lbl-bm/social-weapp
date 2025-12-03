@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchActivities } from '../services/ActivitiesService'
-import type { Banner, TagItem, HotSearchItem, Topic } from '../domain/ActivitiesDomain'
+import type { Banner, TagItem, HotSearchItem, Topic } from '../types'
 
 export default function useActivitiesViewModel() {
   const [hotSearches, setHotSearches] = useState<HotSearchItem[]>([])

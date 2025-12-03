@@ -1,8 +1,9 @@
 import React from 'react'
-import { View, Text, Input, Picker } from '@tarojs/components'
+import { View } from '@tarojs/components'
 import type { WaterfallItem } from '@/components/WaterfallList'
 import WaterfallList from '@/components/WaterfallList'
 import WaterfallDrawer from '@/components/WaterfallDrawer'
+import { SearchBar } from '../components/SearchBar'
 import './DiscoverView.scss'
 
 type Props = {
@@ -43,7 +44,6 @@ export default function DiscoverView({
   handleSubmitQuery,
   handleClearQuery,
   handleSelectScope,
-  handleShiftDate,
   handlePickDate,
   drawerOpen,
   drawerState,
@@ -53,44 +53,16 @@ export default function DiscoverView({
 }: Props) {
   return (
     <View className="discover-container">
-      <View className="search-section">
-        <View className="search-bar">
-          <Picker mode="date" value={date} onChange={(e) => handlePickDate((e.detail as any).value)}>
-            <View className="date-capsule">
-              <Text className="date-text">{date}</Text>
-            </View>
-          </Picker>
-          <Input
-            className="search-input"
-            value={q}
-            placeholder="搜索心墙内容"
-            placeholderStyle="color:#cccccc"
-            onInput={(e) => handleChangeQuery(e.detail.value)}
-            onConfirm={handleSubmitQuery}
-          />
-          {q ? (
-            <View className="clear-btn" onClick={handleClearQuery}><Text>清除</Text></View>
-          ) : null}
-        </View>
-        <View className="chips">
-          {[
-            { key: 'all', label: '全部' },
-            { key: 'topic', label: '话题' },
-            { key: 'todolist', label: 'todolist' },
-            { key: 'poster', label: '墙纸' },
-            { key: 'profile_summary', label: '画像卡片' },
-            { key: 'campaign', label: '运营活动' },
-          ].map((c) => (
-            <View
-              key={c.key}
-              className={scope === (c.key as any) ? 'chip active' : 'chip'}
-              onClick={() => handleSelectScope(c.key as any)}
-            >
-              <Text>{c.label}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
+      <SearchBar
+        q={q}
+        date={date}
+        scope={scope}
+        onQueryChange={handleChangeQuery}
+        onSubmit={handleSubmitQuery}
+        onClear={handleClearQuery}
+        onScopeSelect={handleSelectScope}
+        onDatePick={handlePickDate}
+      />
       <View className="feed">
         {loading && wallItems.length === 0 ? (
           <View className="loading">加载中...</View>

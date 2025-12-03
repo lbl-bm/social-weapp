@@ -1,6 +1,10 @@
 import React from 'react'
-import { View, Text, Swiper, SwiperItem } from '@tarojs/components'
-import type { Banner, TagItem, HotSearchItem, Topic } from '../domain/ActivitiesDomain'
+import { View, Text } from '@tarojs/components'
+import type { Banner, TagItem, HotSearchItem, Topic } from '../types'
+import { HotSearchList } from '../components/HotSearchList'
+import { BannerSwiper } from '../components/BannerSwiper'
+import { HotTags } from '../components/HotTags'
+import { RecommendedTopics } from '../components/RecommendedTopics'
 import './ActivitiesView.scss'
 
 type Props = {
@@ -31,19 +35,6 @@ export default function ActivitiesView({
   handleTagClick,
   handleTopicClick,
 }: Props) {
-  // 将标签分成两行
-  const firstRowTags = hotTags.filter((_, index) => index % 2 === 0)
-  const secondRowTags = hotTags.filter((_, index) => index % 2 === 1)
-
-  console.log('ActivitiesView render:', {
-    hotSearches: hotSearches.length,
-    banners: banners.length,
-    bannersData: banners,
-    hotTags: hotTags.length,
-    recommendedTopics: recommendedTopics.length,
-    loading,
-  })
-
   if (loading && banners.length === 0 && hotTags.length === 0 && recommendedTopics.length === 0) {
     return (
       <View className="activities-container">
@@ -61,126 +52,13 @@ export default function ActivitiesView({
         </View>
       </View>
 
-      {hotSearches.length > 0 && (
-        <View className="section">
-          <View className="section-header">
-            <Text className="section-title">热搜TOP</Text>
-          </View>
-          <View className="hot-search-list">
-            {hotSearches.map((item) => (
-              <View
-                key={item.id}
-                className="hot-search-item"
-                onClick={() => handleHotSearchClick(item)}
-              >
-                <View className="hot-search-rank">{item.rank}</View>
-                <Text className="hot-search-keyword">{item.keyword}</Text>
-                {item.hot && <View className="hot-search-badge">热</View>}
-              </View>
-            ))}
-          </View>
-        </View>
-      )}
+      <HotSearchList items={hotSearches} onItemClick={handleHotSearchClick} />
 
-      <View className="banner-section">
-        {banners.length > 0 ? (
-          <Swiper
-            className="banner-swiper"
-            indicatorDots
-            autoplay
-            circular
-            interval={3000}
-            duration={500}
-          >
-            {banners.map((banner) => (
-              <SwiperItem key={banner.id}>
-                <View
-                  className="banner-item"
-                  onClick={() => handleBannerClick(banner)}
-                >
-                  <View className="banner-placeholder"></View>
-                  <View className="banner-overlay">
-                    <Text className="banner-title">{banner.title}</Text>
-                  </View>
-                </View>
-              </SwiperItem>
-            ))}
-          </Swiper>
-        ) : (
-          <View className="banner-placeholder-empty">
-            <Text className="banner-empty-text">暂无活动</Text>
-          </View>
-        )}
-      </View>
+      <BannerSwiper banners={banners} onBannerClick={handleBannerClick} />
 
-      {hotTags.length > 0 && (
-        <View className="section">
-          <View className="section-header">
-            <Text className="section-title">热门标签</Text>
-          </View>
-          <View className="tags-wrapper">
-            <View className="tag-row">
-              <View className="tags-container">
-                {firstRowTags.map((tag) => (
-                  <View
-                    key={tag.id}
-                    className="tag-item"
-                    onClick={() => handleTagClick(tag)}
-                  >
-                    <Text className="tag-name">{tag.name}</Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-            <View className="tag-row">
-              <View className="tags-container">
-                {secondRowTags.map((tag) => (
-                  <View
-                    key={tag.id}
-                    className="tag-item"
-                    onClick={() => handleTagClick(tag)}
-                  >
-                    <Text className="tag-name">{tag.name}</Text>
-                  </View>
-                ))}
-              </View>
-            </View>
-          </View>
-        </View>
-      )}
+      <HotTags tags={hotTags} onTagClick={handleTagClick} />
 
-      {recommendedTopics.length > 0 && (
-        <View className="section">
-          <View className="section-header">
-            <Text className="section-title">热门话题</Text>
-          </View>
-          <View className="topics-list">
-            {recommendedTopics.map((topic) => (
-              <View
-                key={topic.id}
-                className="topic-item"
-                onClick={() => handleTopicClick(topic)}
-              >
-                <View className="topic-cover topic-cover-placeholder"></View>
-                <View className="topic-content">
-                  <Text className="topic-name">{topic.name}</Text>
-                  {topic.description && (
-                    <Text className="topic-desc">{topic.description}</Text>
-                  )}
-                  <View className="topic-stats">
-                    {topic.postCount !== undefined && (
-                      <Text className="topic-stat">{topic.postCount} 条动态</Text>
-                    )}
-                    {topic.followerCount !== undefined && (
-                      <Text className="topic-stat">{topic.followerCount} 人关注</Text>
-                    )}
-                  </View>
-                </View>
-              </View>
-            ))}
-          </View>
-        </View>
-      )}
+      <RecommendedTopics topics={recommendedTopics} onTopicClick={handleTopicClick} />
 
       {banners.length === 0 && hotTags.length === 0 && recommendedTopics.length === 0 && (
         <View className="empty-state">

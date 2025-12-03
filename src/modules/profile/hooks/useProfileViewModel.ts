@@ -1,9 +1,10 @@
 // 我的页的 ViewModel：负责页面状态与交互（当前为占位实现）
 import { useCallback, useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { fetchProfileMe, updateProfileMe, type ProfileMe } from '../services/ProfileService'
-import { fetchTodolist, createTodolist, createCofit, type TodoItem } from '../services/TodolistService'
-import { fetchPostersRange, type PosterItem } from '../services/PosterService'
+import { fetchProfileMe, updateProfileMe } from '../services/ProfileService'
+import { fetchTodolist, createTodolist, createCofit } from '../services/TodolistService'
+import { fetchPostersRange } from '../services/PosterService'
+import type { ProfileMe, TodoItem, PosterItem } from '../types'
 import { useUserStore } from '@/store/userStore'
 
 export default function useProfileViewModel() {

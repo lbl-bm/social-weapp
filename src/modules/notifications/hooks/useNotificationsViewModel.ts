@@ -1,20 +1,7 @@
 // 消息提醒页的 ViewModel：负责页面状态、筛选与数据（使用本地mock）
 import { useEffect, useMemo, useState } from 'react'
 import { fetchNotifications } from '../services/NotificationsService'
-
-// 通知项类型定义（仅用于前端展示）
-type NotifyItem = {
-  id: string
-  user: string
-  avatar?: string
-  timeText: string
-  type: 'follow' | 'like_post' | 'like_comment' | 'save_post' | 'comment_post' | 'share_post'
-  actionText: string
-  quoteText?: string
-  thumb?: string
-  alt?: boolean
-}
-
+import type { NotificationItem } from '../types'
 
 export default function useNotificationsViewModel() {
   // 顶部标题
@@ -29,7 +16,7 @@ export default function useNotificationsViewModel() {
   const [activeChip, setActiveChip] = useState<typeof chipList[number]['key']>('all')
 
   // 通知数据
-  const [allItems, setAllItems] = useState<NotifyItem[]>([])
+  const [allItems, setAllItems] = useState<NotificationItem[]>([])
   useEffect(() => {
     let mounted = true
     fetchNotifications().then((items) => { if (mounted) setAllItems(items) })

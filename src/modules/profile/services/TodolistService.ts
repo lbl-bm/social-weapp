@@ -1,12 +1,5 @@
 import { get, post } from '@/services/api'
-
-export type TodoItem = {
-  id: string
-  text: string
-  route?: string
-  date: string
-  cofit?: number
-}
+import type { TodoItem } from '../types'
 
 export async function fetchTodolist(date: string): Promise<TodoItem[]> {
   try {

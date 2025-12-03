@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { fetchMapBubbles, fetchMapDetail, uploadUserLocation, reportViewport, type MapBubble, type MapDetail } from '@/services/wallMap'
-import { type BubbleRenderItem, type ClusterItem } from '../types'
+import { fetchMapBubbles, fetchMapDetail, uploadUserLocation, reportViewport } from '../services/WallMapService'
+import type { MapBubble, MapDetail, ClusterItem, BubbleRenderItem } from '../types'
 
 // 视图模型：负责缩放、平移与数据加载
 export default function useWallMapViewModel() {
@@ -111,16 +111,6 @@ export default function useWallMapViewModel() {
     const clamped = Math.max(0.6, Math.min(2.0, next))
     setZoom(clamped)
   }, [])
-
-  // 聚合项目类型（渲染用）
-  type ClusterItem = {
-    id: string
-    type: 'cluster'
-    x: number
-    y: number
-    count: number
-    bbox: { minX: number; minY: number; maxX: number; maxY: number }
-  }
 
   // 基于缩放的聚合参数
   const CLUSTER_BREAKPOINT = 1.15 // 小于该缩放进入聚合模式

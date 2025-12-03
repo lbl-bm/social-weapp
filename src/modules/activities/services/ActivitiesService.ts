@@ -1,5 +1,5 @@
-import type { ActivitiesResponse, Banner, TagItem, Topic, HotSearchItem } from '../domain/ActivitiesDomain'
-import { get, API_BASE_URL } from '@/services/api'
+import { get } from '@/services/api'
+import type { ActivitiesResponse, Banner, TagItem, Topic, HotSearchItem } from '../types'
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 

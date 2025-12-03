@@ -1,10 +1,10 @@
 // 我的页的纯视图组件：只负责展示与触发事件，不包含业务逻辑
 import React from 'react'
-import { View, Text, Image, Textarea, Input } from '@tarojs/components'
+import { View, Text, Image } from '@tarojs/components'
 import CalendarWall from '@/components/CalendarWall'
 import WaterfallList, { type WaterfallItem } from '@/components/WaterfallList'
 import WaterfallDrawer from '@/components/WaterfallDrawer'
-import '@/components/WaterfallList/index.scss'
+import type { TodoItem, PosterItem } from '../types'
 import '@/components/WaterfallList/index.scss'
 import './ProfileView.scss'
 
@@ -18,10 +18,10 @@ type Props = {
   tags: { id: string; weight: number }[]
   interests: string[]
   date: string
-  todos: { id: string; text: string; route?: string; date: string; cofit?: number }[]
-  posters: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }[]
-  posterGroups: { date: string; items: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }[] }[]
-  posterPreview: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string } | null
+  todos: TodoItem[]
+  posters: PosterItem[]
+  posterGroups: { date: string; items: PosterItem[] }[]
+  posterPreview: PosterItem | null
   modalOpen: boolean
   formText: string
   formRoute: string
@@ -31,8 +31,8 @@ type Props = {
   openPublish: () => void
   closePublish: () => void
   submitPublish: () => void
-  loadTodos: (d: string) => Promise<{ id: string; text: string; route?: string; date: string; cofit?: number }[]>
-  openPoster: (p: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }) => void
+  loadTodos: (d: string) => Promise<TodoItem[]>
+  openPoster: (p: PosterItem) => void
   closePoster: () => void
   handleSettings: () => void
   handleMessage: () => void
@@ -41,8 +41,8 @@ type Props = {
   drawerState: 'half' | 'full'
   drawerItem?: any
   setDrawerState: (s: 'half' | 'full') => void
-  openDrawerPoster: (p: { id: string; cover?: string; title?: string; mood?: string; topic?: string; stats?: { likes: number; comments: number }; date: string }, avatar?: string, nickname?: string) => void
-  openDrawerTodolist: (items: { id: string; text: string; route?: string; date: string; cofit?: number }[], avatar?: string, nickname?: string) => void
+  openDrawerPoster: (p: PosterItem, avatar?: string, nickname?: string) => void
+  openDrawerTodolist: (items: TodoItem[], avatar?: string, nickname?: string) => void
   closeDrawer: () => void
 }
 

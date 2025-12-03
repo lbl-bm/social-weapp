@@ -1,5 +1,6 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
+import { SwitchItem } from '../components/SwitchItem'
 import './SettingsView.scss'
 
 type Props = {
@@ -55,40 +56,15 @@ export default function SettingsView({
 
       <View className="section">
         <Text className="section-title">通知</Text>
-        <View className="item">
-          <Text className="label">点赞提醒</Text>
-          <View className={notifyLike ? 'toggle on' : 'toggle'} onClick={() => setNotifyLike(!notifyLike)}>
-            <View className="knob" />
-          </View>
-        </View>
-        <View className="item">
-          <Text className="label">评论提醒</Text>
-          <View className={notifyComment ? 'toggle on' : 'toggle'} onClick={() => setNotifyComment(!notifyComment)}>
-            <View className="knob" />
-          </View>
-        </View>
-        <View className="item">
-          <Text className="label">关注提醒</Text>
-          <View className={notifyFollow ? 'toggle on' : 'toggle'} onClick={() => setNotifyFollow(!notifyFollow)}>
-            <View className="knob" />
-          </View>
-        </View>
+        <SwitchItem label="点赞提醒" checked={notifyLike} onChange={setNotifyLike} />
+        <SwitchItem label="评论提醒" checked={notifyComment} onChange={setNotifyComment} />
+        <SwitchItem label="关注提醒" checked={notifyFollow} onChange={setNotifyFollow} />
       </View>
 
       <View className="section">
         <Text className="section-title">隐私</Text>
-        <View className="item">
-          <Text className="label">仅好友可见</Text>
-          <View className={privacyFriendsOnly ? 'toggle on' : 'toggle'} onClick={() => setPrivacyFriendsOnly(!privacyFriendsOnly)}>
-            <View className="knob" />
-          </View>
-        </View>
-        <View className="item">
-          <Text className="label">匿名展示昵称</Text>
-          <View className={privacyAnonymous ? 'toggle on' : 'toggle'} onClick={() => setPrivacyAnonymous(!privacyAnonymous)}>
-            <View className="knob" />
-          </View>
-        </View>
+        <SwitchItem label="仅好友可见" checked={privacyFriendsOnly} onChange={setPrivacyFriendsOnly} />
+        <SwitchItem label="匿名展示昵称" checked={privacyAnonymous} onChange={setPrivacyAnonymous} />
         <View className="item item-stack">
           <View className="item-row">
             <Text className="label">开启定位权限</Text>

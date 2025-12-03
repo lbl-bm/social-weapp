@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { View } from '@tarojs/components'
-import { fetchBackdropBlocks, type BackdropBlock } from '../services/WallMapService'
+import { fetchBackdropBlocks } from '../services/WallMapService'
+import type { BackdropBlock } from '../types'
 
 type Props = {
   width: number

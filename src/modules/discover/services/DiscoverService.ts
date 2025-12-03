@@ -1,4 +1,4 @@
-import type { DiscoverResponse, FeedItem } from '../domain/DiscoverDomain'
+import type { DiscoverResponse, FeedItem } from '../types'
 import { get, API_BASE_URL } from '@/services/api'
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))

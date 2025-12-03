@@ -1,14 +1,5 @@
 import { get, put } from '@/services/api'
-
-export type ProfileMe = {
-  id: string
-  nickname: string
-  avatar: string
-  city?: string
-  intro?: string
-  interests?: string[]
-  tags?: { id: string; weight: number }[]
-}
+import type { ProfileMe } from '../types'
 
 export async function fetchProfileMe(): Promise<ProfileMe> {
   try {

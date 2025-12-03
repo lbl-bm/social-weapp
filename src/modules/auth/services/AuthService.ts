@@ -1,26 +1,10 @@
 // 登录认证服务：负责与后端API交互
 import { post } from '@/services/api'
 import type { UserInfo } from '@/store/userStore'
+import type { LoginParams, LoginResponse } from '../types'
 
-// 模拟API请求延迟
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
-// 登录请求参数
-export interface LoginParams {
-  code: string
-  userInfo?: {
-    nickName: string
-    avatarUrl: string
-  }
-}
-
-// 登录响应
-export interface LoginResponse {
-  token: string
-  userInfo: UserInfo
-}
-
-// 微信登录
 export async function loginWithWechat(params: LoginParams): Promise<LoginResponse> {
   try {
     // 这里应该是真实的API调用

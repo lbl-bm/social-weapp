@@ -1,0 +1,27 @@
+export type ProfileMe = {
+  id: string
+  nickname: string
+  avatar: string
+  city?: string
+  intro?: string
+  interests?: string[]
+  tags?: { id: string; weight: number }[]
+}
+
+export type PosterItem = {
+  id: string
+  cover?: string
+  title?: string
+  mood?: string
+  topic?: string
+  stats?: { likes: number; comments: number }
+  date: string
+}
+
+export type TodoItem = {
+  id: string
+  text: string
+  route?: string
+  date: string
+  cofit?: number
+}
