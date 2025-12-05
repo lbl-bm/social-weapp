@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchProfileMe, updateProfileMe } from '../services/ProfileService'
-import { fetchTodolist, createTodolist, createCofit } from '../services/TodolistService'
-import { fetchPostersRange } from '../services/PosterService'
-import type { ProfileMe, TodoItem, PosterItem } from '../types'
+import { fetchTodolist, createTodolist, createCofit, deleteTodolist, updateTodolist } from '../services/TodolistService'
+import { fetchPostersRange, deletePoster, updatePoster } from '../services/PosterService'
+import type { ProfileMe, TodoItem, PosterItem, PosterEditForm, TodoEditForm, EditMode } from '../types'
 import { useUserStore } from '@/store/userStore'
 
 export default function useProfileViewModel() {
@@ -28,6 +28,12 @@ export default function useProfileViewModel() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
   const [drawerItem, setDrawerItem] = useState<any>(null)
+
+  // 编辑相关状态
+  const [editingPoster, setEditingPoster] = useState<PosterItem | null>(null)
+  const [editingTodo, setEditingTodo] = useState<TodoItem | null>(null)
+  const [posterEditMode, setPosterEditMode] = useState<EditMode>('create')
+  const [todoEditMode, setTodoEditMode] = useState<EditMode>('create')
 
   useEffect(() => {
     let mounted = true
@@ -168,7 +174,7 @@ export default function useProfileViewModel() {
   }, [])
 
   const openDrawerPoster = useCallback((p: PosterItem, authorAvatar?: string, authorName?: string) => {
-    setDrawerItem({ type: 'poster', image: p.cover || '', title: p.title || p.mood || '墙纸', authorAvatar, authorName })
+    setDrawerItem({ type: 'poster', id: p.id, image: p.cover || '', title: p.title || p.mood || '墙纸', authorAvatar, authorName })
     setDrawerState('half')
     setDrawerOpen(true)
   }, [])
@@ -183,6 +189,152 @@ export default function useProfileViewModel() {
     setDrawerOpen(false)
     setDrawerItem(null)
   }, [])
+
+  // ========== Poster 管理功能 ==========
+  
+  /**
+   * 删除 Poster
+   */
+  const handleDeletePoster = useCallback(async (posterId: string) => {
+    try {
+      await Taro.showModal({
+        title: '确认删除',
+        content: '删除后无法恢复，是否继续？',
+      })
+    } catch {
+      return // 用户取消
+    }
+
+    setLoading(true)
+    try {
+      await deletePoster(posterId)
+      // 实时更新视图：从 posters 和 posterGroups 中移除
+      setPosters((prev) => prev.filter((p) => p.id !== posterId))
+      setPosterGroups((prev) =>
+        prev
+          .map((group) => ({
+            ...group,
+            items: group.items.filter((p) => p.id !== posterId),
+          }))
+          .filter((group) => group.items.length > 0)
+      )
+      Taro.showToast({ title: '已删除', icon: 'success' })
+      closeDrawer()
+    } catch (error: any) {
+      Taro.showToast({ title: error.message || '删除失败', icon: 'none' })
+    } finally {
+      setLoading(false)
+    }
+  }, [closeDrawer])
+
+  /**
+   * 打开 Poster 编辑模态框
+   */
+  const handleEditPoster = useCallback((poster: PosterItem) => {
+    setEditingPoster(poster)
+    setPosterEditMode('edit')
+    closeDrawer()
+  }, [closeDrawer])
+
+  /**
+   * 关闭 Poster 编辑模态框
+   */
+  const closePosterEdit = useCallback(() => {
+    setEditingPoster(null)
+    setPosterEditMode('create')
+  }, [])
+
+  /**
+   * 提交 Poster 编辑
+   */
+  const submitPosterEdit = useCallback(async (data: PosterEditForm) => {
+    if (!editingPoster) return
+
+    setLoading(true)
+    try {
+      const updated = await updatePoster(editingPoster.id, data)
+      // 实时更新视图
+      setPosters((prev) => prev.map((p) => (p.id === updated.id ? updated : p)))
+      setPosterGroups((prev) =>
+        prev.map((group) => ({
+          ...group,
+          items: group.items.map((p) => (p.id === updated.id ? updated : p)),
+        }))
+      )
+      Taro.showToast({ title: '保存成功', icon: 'success' })
+      closePosterEdit()
+    } catch (error: any) {
+      Taro.showToast({ title: error.message || '保存失败', icon: 'none' })
+    } finally {
+      setLoading(false)
+    }
+  }, [editingPoster, closePosterEdit])
+
+  // ========== TodoList 管理功能 ==========
+
+  /**
+   * 删除 TodoList
+   */
+  const handleDeleteTodo = useCallback(async (todoId: string) => {
+    try {
+      await Taro.showModal({
+        title: '确认删除',
+        content: '删除后无法恢复，是否继续？',
+      })
+    } catch {
+      return // 用户取消
+    }
+
+    setLoading(true)
+    try {
+      await deleteTodolist(todoId)
+      // 实时更新视图
+      setTodos((prev) => prev.filter((t) => t.id !== todoId))
+      Taro.showToast({ title: '已删除', icon: 'success' })
+      closeDrawer()
+    } catch (error: any) {
+      Taro.showToast({ title: error.message || '删除失败', icon: 'none' })
+    } finally {
+      setLoading(false)
+    }
+  }, [closeDrawer])
+
+  /**
+   * 打开 TodoList 编辑模态框
+   */
+  const handleEditTodo = useCallback((todo: TodoItem) => {
+    setEditingTodo(todo)
+    setTodoEditMode('edit')
+    closeDrawer()
+  }, [closeDrawer])
+
+  /**
+   * 关闭 TodoList 编辑模态框
+   */
+  const closeTodoEdit = useCallback(() => {
+    setEditingTodo(null)
+    setTodoEditMode('create')
+  }, [])
+
+  /**
+   * 提交 TodoList 编辑
+   */
+  const submitTodoEdit = useCallback(async (data: TodoEditForm) => {
+    if (!editingTodo) return
+
+    setLoading(true)
+    try {
+      const updated = await updateTodolist(editingTodo.id, data)
+      // 实时更新视图
+      setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)))
+      Taro.showToast({ title: '保存成功', icon: 'success' })
+      closeTodoEdit()
+    } catch (error: any) {
+      Taro.showToast({ title: error.message || '保存失败', icon: 'none' })
+    } finally {
+      setLoading(false)
+    }
+  }, [editingTodo, closeTodoEdit])
 
   const tags = profile?.tags || state.userInfo?.tags || []
   const interests = profile?.interests || state.userInfo?.interests || []
@@ -224,5 +376,19 @@ export default function useProfileViewModel() {
     openDrawerPoster,
     openDrawerTodolist,
     closeDrawer,
+    // Poster 管理
+    handleDeletePoster,
+    handleEditPoster,
+    editingPoster,
+    posterEditMode,
+    closePosterEdit,
+    submitPosterEdit,
+    // TodoList 管理
+    handleDeleteTodo,
+    handleEditTodo,
+    editingTodo,
+    todoEditMode,
+    closeTodoEdit,
+    submitTodoEdit,
   }
 }

@@ -25,3 +25,26 @@ export type TodoItem = {
   date: string
   cofit?: number
 }
+
+/**
+ * 编辑模式枚举
+ */
+export type EditMode = 'create' | 'edit'
+
+/**
+ * Poster 编辑表单数据
+ */
+export type PosterEditForm = {
+  title: string
+  mood: string
+  topic?: string
+  cover?: string
+}
+
+/**
+ * TodoList 编辑表单数据
+ */
+export type TodoEditForm = {
+  text: string
+  route?: string
+}

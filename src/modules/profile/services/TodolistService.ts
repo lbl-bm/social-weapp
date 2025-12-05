@@ -1,5 +1,5 @@
-import { get, post } from '@/services/api'
-import type { TodoItem } from '../types'
+import { get, post, del, put } from '@/services/api'
+import type { TodoItem, TodoEditForm } from '../types'
 
 export async function fetchTodolist(date: string): Promise<TodoItem[]> {
   try {
@@ -26,4 +26,36 @@ export async function createCofit(payload: { id: string }): Promise<{ id: string
     if (resp && resp.id) return resp
   } catch {}
   return { id: payload.id, count: 1 }
+}
+
+/**
+ * 删除 TodoList
+ */
+export async function deleteTodolist(id: string): Promise<void> {
+  try {
+    await del(`/v1/todolist/${id}`)
+  } catch (error) {
+    console.error('[TodolistService] deleteTodolist failed:', error)
+    throw new Error('删除失败，请稍后再试')
+  }
+}
+
+/**
+ * 更新 TodoList
+ */
+export async function updateTodolist(id: string, data: TodoEditForm): Promise<TodoItem> {
+  try {
+    const resp = await put<TodoItem>(`/v1/todolist/${id}`, data)
+    if (resp && resp.id) return resp
+  } catch (error) {
+    console.error('[TodolistService] updateTodolist failed:', error)
+  }
+  // 返回模拟数据
+  return {
+    id,
+    text: data.text,
+    route: data.route,
+    date: new Date().toISOString().split('T')[0],
+    cofit: 0,
+  }
 }

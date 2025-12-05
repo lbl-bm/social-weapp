@@ -1,0 +1,130 @@
+@import '@/styles/design-tokens.scss';
+
+// 详情卡片样式
+.drawer-detail-cover {
+  width: 100%;
+  height: 240px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-secondary;
+}
+
+.drawer-detail-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.drawer-detail-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  background: $color-bg-secondary;
+}
+
+.drawer-detail-title {
+  margin-top: $space-12;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  display: block;
+}
+
+// TodoList 样式
+.drawer-detail-todos {
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+  margin-top: $space-12;
+}
+
+.drawer-detail-todo-item {
+  padding: $space-12;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+}
+
+.drawer-detail-todo-main {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.drawer-detail-todo-text {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.drawer-detail-route {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+// Author 信息样式
+.drawer-detail-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-16;
+  padding-top: $space-16;
+  border-top: 1PX solid $color-border;
+}
+
+.drawer-detail-author-left {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.drawer-detail-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-round;
+  background-size: cover;
+  background-position: center;
+  background-color: $color-bg-secondary;
+}
+
+.drawer-detail-author-name {
+  font-size: $font-size-base;
+  color: $color-text;
+}
+
+.drawer-detail-author-actions {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.drawer-detail-cofit-count {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+// 操作按钮样式
+.drawer-actions {
+  display: flex;
+  gap: $space-12;
+  margin-top: $space-16;
+  padding-top: $space-16;
+  border-top: 1PX solid $color-border;
+}
+
+.action-btn {
+  flex: 1;
+  padding: $space-10;
+  border-radius: $radius-md;
+  text-align: center;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &.edit {
+    background: $color-bg-secondary;
+    color: $color-text;
+  }
+
+  &.delete {
+    background: rgba(#ff4d4f, 0.1);
+    color: #ff4d4f;
+  }
+}

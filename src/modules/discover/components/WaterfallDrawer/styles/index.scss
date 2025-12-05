@@ -1,0 +1,240 @@
+@import '@/styles/design-tokens.scss';
+
+// 详情卡片通用样式
+.wd-cover {
+  width: 100%;
+  height: 240px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-secondary;
+}
+
+.wd-cover-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wd-cover-placeholder {
+  width: 100%;
+  height: 100%;
+  background: $color-bg-secondary;
+}
+
+.wd-title {
+  margin-top: $space-12;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  display: block;
+}
+
+// TodoList 样式
+.wd-todos {
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+  margin-top: $space-12;
+}
+
+.wd-todo-item {
+  display: flex;
+  align-items: center;
+}
+
+.wd-todo-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.wd-todo-text {
+  font-size: $font-size-lg;
+  color: $color-text;
+}
+
+.wd-route {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+// Author 信息样式
+.wd-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-16;
+}
+
+.wd-author-left {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.wd-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+}
+
+.wd-author-name {
+  font-size: $font-size-base;
+  color: $color-text;
+  font-weight: $font-weight-medium;
+}
+
+.wd-author-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.wd-cofit-count {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+// Profile 样式
+.wd-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-8;
+}
+
+.wd-profile-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+}
+
+.wd-profile-name {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.wd-profile-intro {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+}
+
+.wd-profile-sub {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.wd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-6;
+  margin-top: $space-12;
+  justify-content: center;
+}
+
+.wd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-4;
+  padding: $space-4 $space-8;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.wd-tag-weight {
+  color: $color-primary;
+}
+
+// Campaign 样式
+.wd-campaign-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+.wd-topic-desc {
+  font-size: $font-size-base;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  display: block;
+}
+
+.wd-campaign-cta {
+  padding: $space-12 $space-16;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+  text-align: center;
+  font-weight: $font-weight-medium;
+}
+
+.wd-campaign-section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+  margin-top: $space-16;
+}
+
+.wd-section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  display: block;
+}
+
+.wd-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+.wd-timeline-item {
+  padding: $space-12;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+}
+
+.wd-timeline-title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+  display: block;
+}
+
+.wd-timeline-desc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-top: $space-4;
+  display: block;
+}
+
+.wd-campaign-tips {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.wd-campaign-tip {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  padding-left: $space-12;
+  position: relative;
+  display: block;
+
+  &::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: $color-primary;
+  }
+}

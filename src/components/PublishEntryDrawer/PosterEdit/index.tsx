@@ -1,35 +1,21 @@
 import React from 'react'
-import { View, Text, Image, Switch } from '@tarojs/components'
-import Input from '@/components/common/Form/Input'
-import Textarea from '@/components/common/Form/Textarea'
+import { View, Text, Image, Switch, Input, Textarea } from '@tarojs/components'
+import type { PosterFormData, PublishScope, Location } from '../types'
 import './index.scss'
 
-// 位置类型（与父组件保持一致）
-type Location = { latitude: number; longitude: number } | null
-
 type Props = {
-  title: string
-  text: string
-  image?: string
-  useLocation: boolean
-  location?: Location
-  scope: 'activity' | 'topic' | 'profile'
+  form: PosterFormData
   onTitleChange: (v: string) => void
   onTextChange: (v: string) => void
   onChooseImage: () => void
   onToggleLocation: (on: boolean) => void
-  onSelectScope: (s: 'activity' | 'topic' | 'profile') => void
+  onSelectScope: (s: PublishScope) => void
   onBack: () => void
   onSubmit: () => void
 }
 
 export default function PosterEdit({
-  title,
-  text,
-  image,
-  useLocation,
-  location,
-  scope,
+  form,
   onTitleChange,
   onTextChange,
   onChooseImage,
@@ -38,27 +24,12 @@ export default function PosterEdit({
   onBack,
   onSubmit,
 }: Props) {
+  const { title, text, image, useLocation, location, scope } = form
   return (
     <View className="ped-poster">
-      <Text className="ped-title">贴墙纸</Text>
-
-      <Input
-        className="title"
-        value={title}
-        placeholder="输入标题"
-        placeholderStyle="color:#cccccc"
-        onInput={onTitleChange}
-      />
-
-      <Textarea
-        value={text}
-        placeholder="输入文字内容"
-        placeholderStyle="color:#cccccc"
-        onInput={onTextChange}
-      />
-
-      <View className="ped-section">
-        <View className="ped-chips">
+      <View className="ped-header">
+        <Text className="ped-title">贴墙纸</Text>
+        <View className="ped-scope-selector">
           {[
             { key: 'activity', label: '活动墙' },
             { key: 'topic', label: '话题墙' },
@@ -67,7 +38,7 @@ export default function PosterEdit({
             <View
               key={c.key}
               className={scope === (c.key as any) ? 'ped-chip active' : 'ped-chip'}
-              onClick={(e) => { (e as any).stopPropagation?.(); onSelectScope(c.key as any) }}
+              onClick={() => onSelectScope(c.key as any)}
             >
               <Text>{c.label}</Text>
             </View>
@@ -75,37 +46,64 @@ export default function PosterEdit({
         </View>
       </View>
 
-      <View className="ped-section">
-        <View className="ped-image-row">
+      <View className="ped-form-group">
+        <Input
+          className="ped-input ped-input--title"
+          value={title}
+          placeholder="输入标题"
+          placeholderStyle="color:#cccccc"
+          onInput={(e) => onTitleChange(e.detail.value)}
+        />
+        
+        <View className="ped-divider" />
+
+        <Textarea
+          className="ped-textarea"
+          value={text}
+          placeholder="记录这一刻的想法..."
+          placeholderStyle="color:#cccccc"
+          maxlength={500}
+          onInput={(e) => onTextChange(e.detail.value)}
+        />
+      </View>
+
+      <View className="ped-media-section">
+        <View className="ped-image-uploader" onClick={onChooseImage}>
           {image ? (
-            <Image className="ped-image" src={image} mode="aspectFill" />
+            <Image className="ped-image-preview" src={image} mode="aspectFill" />
           ) : (
-            <View className="ped-image placeholder" />
+            <View className="ped-image-placeholder">
+              <Text className="ped-icon">+</Text>
+              <Text className="ped-hint">添加图片</Text>
+            </View>
           )}
-          <View className="ped-mini-btn" hoverClass="ped-mini-btn--hover" hoverStayTime={60} onClick={(e) => { (e as any).stopPropagation?.(); onChooseImage() }}>
-            <Text>选择图片</Text>
+        </View>
+      </View>
+
+      <View className="ped-options">
+        <View className="ped-option-item">
+          <View className="ped-option-label">
+            <Text className="ped-icon-loc">📍</Text>
+            <Text>显示位置</Text>
+          </View>
+          <View className="ped-option-control">
+            {useLocation && location && (
+              <Text className="ped-loc-text">{location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}</Text>
+            )}
+            <Switch
+              checked={useLocation}
+              color="#FF6B6B"
+              onChange={(e) => onToggleLocation(e.detail.value)}
+            />
           </View>
         </View>
       </View>
 
-      <View className="ped-section">
-        <View className="ped-row">
-          <Switch
-            checked={useLocation}
-            onChange={(e) => {
-              (e as any).stopPropagation?.()
-              onToggleLocation(!!(e.detail as any).value)
-            }}
-          />
-          <Text className="ped-loc-text">{location ? `${location.latitude?.toFixed(5)}, ${location.longitude?.toFixed(5)}` : '未关联位置'}</Text>
-        </View>
-      </View>
-
       <View className="ped-actions">
-        <View className="ped-btn secondary" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={(e) => { (e as any).stopPropagation?.(); onBack() }}>
+        <View className="ped-btn secondary" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={onBack}>
           <Text>返回</Text>
         </View>
-        <View className="ped-btn primary" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={(e) => { (e as any).stopPropagation?.(); onSubmit() }}>
+        <View className="ped-btn primary" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={onSubmit}>
           <Text>发布</Text>
         </View>
       </View>

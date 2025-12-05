@@ -1,0 +1,55 @@
+@import '@/styles/design-tokens.scss';
+
+.drawer-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity $transition-base;
+  z-index: $z-index-modal-backdrop;
+}
+
+.drawer-card {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  transform: translateY(100%);
+  background: $color-bg;
+  border-top-left-radius: $radius-lg;
+  border-top-right-radius: $radius-lg;
+  box-shadow: $shadow-elevated;
+  transition: transform $transition-slow, height $transition-slow;
+  will-change: transform, height;
+  z-index: $z-index-modal;
+}
+
+.drawer-card.open {
+  transform: translateY(0);
+}
+
+.drawer-card.state-half.open {
+  height: 60vh;
+}
+
+.drawer-card.state-full.open {
+  height: 92vh;
+}
+
+.drawer-card.reduce {
+  transition: opacity $transition-fade;
+}
+
+.drawer-handle {
+  width: 80px;
+  height: 8px;
+  border-radius: $radius-round;
+  background: $color-border;
+  margin: $space-12 auto;
+}
+
+.drawer-content {
+  padding: $space-12 $space-16;
+  overflow-y: auto;
+  height: calc(100% - 32px);
+}

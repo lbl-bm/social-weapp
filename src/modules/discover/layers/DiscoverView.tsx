@@ -2,7 +2,7 @@ import React from 'react'
 import { View } from '@tarojs/components'
 import type { WaterfallItem } from '@/components/WaterfallList'
 import WaterfallList from '@/components/WaterfallList'
-import WaterfallDrawer from '@/components/WaterfallDrawer'
+import WaterfallDrawer from '../components/WaterfallDrawer'
 import { SearchBar } from '../components/SearchBar'
 import './DiscoverView.scss'
 

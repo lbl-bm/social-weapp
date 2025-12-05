@@ -1,9 +1,9 @@
-// 我的页的纯视图组件：只负责展示与触发事件，不包含业务逻辑
+// Profile 页的纯视图组件：只负责展示与触发事件，不包含业务逻辑
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
-import CalendarWall from '@/components/CalendarWall'
+import CalendarWall from '../components/CalendarWall'
 import WaterfallList, { type WaterfallItem } from '@/components/WaterfallList'
-import WaterfallDrawer from '@/components/WaterfallDrawer'
+import WaterfallDrawer from '../components/WaterfallDrawer'
 import type { TodoItem, PosterItem } from '../types'
 import '@/components/WaterfallList/index.scss'
 import './ProfileView.scss'
@@ -44,9 +44,55 @@ type Props = {
   openDrawerPoster: (p: PosterItem, avatar?: string, nickname?: string) => void
   openDrawerTodolist: (items: TodoItem[], avatar?: string, nickname?: string) => void
   closeDrawer: () => void
+  // 内容管理
+  handleDeletePoster: (posterId: string) => void
+  handleEditPoster: (poster: PosterItem) => void
+  handleDeleteTodo: (todoId: string) => void
+  handleEditTodo: (todo: TodoItem) => void
 }
 
-export default function ProfileView({ title, loading, avatar, nickname, city, intro, tags, interests, date, todos, posters, posterGroups, posterPreview, modalOpen, formText, formRoute, setFormText, setFormRoute, handleDateChange, openPublish, closePublish, submitPublish, loadTodos, openPoster, closePoster, handleSettings, handleMessage, handleCofit, drawerOpen, drawerState, drawerItem, setDrawerState, openDrawerPoster, openDrawerTodolist, closeDrawer }: Props) {
+export default function ProfileView({ 
+  title, 
+  loading, 
+  avatar, 
+  nickname, 
+  city, 
+  intro, 
+  tags, 
+  interests, 
+  date, 
+  todos, 
+  posters, 
+  posterGroups, 
+  posterPreview, 
+  modalOpen, 
+  formText, 
+  formRoute, 
+  setFormText, 
+  setFormRoute, 
+  handleDateChange, 
+  openPublish, 
+  closePublish, 
+  submitPublish, 
+  loadTodos, 
+  openPoster, 
+  closePoster, 
+  handleSettings, 
+  handleMessage, 
+  handleCofit, 
+  drawerOpen, 
+  drawerState, 
+  drawerItem, 
+  setDrawerState, 
+  openDrawerPoster, 
+  openDrawerTodolist, 
+  closeDrawer,
+  // 内容管理
+  handleDeletePoster,
+  handleEditPoster,
+  handleDeleteTodo,
+  handleEditTodo,
+}: Props) {
   const dm = ['今天天气不错，记录一下心情', '跑步5公里，坚持就是胜利', '看展览，收集灵感', '读书30分钟，保持专注', '摄影练习，光影观察']
   const dmOffsets = React.useMemo(() => dm.map((_, i) => (i % 3) * 40 + ((i * 37) % 80)), [dm])
   return (
@@ -111,7 +157,17 @@ export default function ProfileView({ title, loading, avatar, nickname, city, in
         {!posterGroups.length && <View className="wall-empty"><Text>暂无墙纸 </Text></View>}
       </View>
 
-      <WaterfallDrawer open={drawerOpen} state={drawerState} item={drawerItem} onStateChange={setDrawerState} onClose={closeDrawer} />
+      <WaterfallDrawer 
+        open={drawerOpen} 
+        state={drawerState} 
+        item={drawerItem} 
+        onStateChange={setDrawerState} 
+        onClose={closeDrawer}
+        onEditPoster={handleEditPoster}
+        onDeletePoster={handleDeletePoster}
+        onEditTodo={handleEditTodo}
+        onDeleteTodo={handleDeleteTodo}
+      />
 
       <View className="todolist-list"></View>
 

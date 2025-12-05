@@ -1,0 +1,105 @@
+@import '@/styles/design-tokens.scss';
+
+.todo-edit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-index-modal;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  max-width: 500px;
+  background: $color-bg;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-elevated;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-16;
+  border-bottom: 1PX solid $color-border;
+}
+
+.modal-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: $color-text-secondary;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: $space-16;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: $space-16;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $space-8;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+}
+
+.modal-footer {
+  display: flex;
+  gap: $space-12;
+  padding: $space-16;
+  border-top: 1PX solid $color-border;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: $space-12;
+  border-radius: $radius-md;
+  text-align: center;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  &.secondary {
+    background: $color-bg-secondary;
+    color: $color-text;
+  }
+
+  &.primary {
+    background: $color-primary;
+    color: #fff;
+  }
+}
