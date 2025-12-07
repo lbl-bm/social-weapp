@@ -18,7 +18,6 @@ export default function Textarea({ className, value, placeholder, placeholderSty
       placeholder={placeholder}
       placeholderStyle={placeholderStyle}
       onInput={(e) => onInput(e.detail.value)}
-      autoHeight
     />
   )
 }

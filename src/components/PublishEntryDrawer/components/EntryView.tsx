@@ -12,13 +12,13 @@ type EntryViewProps = {
 export default function EntryView({ onSelectPoster, onSelectMood }: EntryViewProps) {
   return (
     <>
-      <Text className="ped-title">选择发布类型</Text>
+      <Text className="ped-title" style={{ fontSize: '24px' }}>选择发布类型</Text>
       <View className="ped-actions">
         <View className="ped-btn" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={onSelectPoster}>
-          <Text>贴墙纸</Text>
+          <Text style={{ fontSize: '18px' }}>贴墙纸</Text>
         </View>
         <View className="ped-btn" hoverClass="ped-btn--hover" hoverStayTime={80} onClick={onSelectMood}>
-          <Text>心情动态</Text>
+          <Text style={{ fontSize: '18px' }}>心情动态</Text>
         </View>
       </View>
     </>

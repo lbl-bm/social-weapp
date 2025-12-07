@@ -1,5 +1,7 @@
 import React from 'react'
-import { View, Text, Picker, Switch, Input, Textarea } from '@tarojs/components'
+import { View, Text, Picker } from '@tarojs/components'
+import Input from '@/components/common/Form/Input'
+import CustomSwitch from '@/components/common/CustomSwitch'
 import type { MoodFormData, PublishScope, Location } from '../types'
 import './index.scss'
 
@@ -31,49 +33,32 @@ export default function MoodEdit({
     <View className="ped-mood">
       <View className="ped-header">
         <Text className="ped-title">心情动态</Text>
-        <View className="ped-scope-selector">
-          {[
-            { key: 'activity', label: '活动墙' },
-            { key: 'topic', label: '话题墙' },
-            { key: 'profile', label: '个人空间' },
-          ].map((c) => (
-            <View
-              key={c.key}
-              className={scope === (c.key as any) ? 'ped-chip active' : 'ped-chip'}
-              onClick={() => onSelectScope(c.key as any)}
-            >
-              <Text>{c.label}</Text>
-            </View>
-          ))}
-        </View>
       </View>
 
-      <View className="ped-form-group">
+      <View className="ped-form-section">
         <Input
-          className="ped-input ped-input--title"
+          className="ped-input--title"
           value={title}
           placeholder="输入标题（可选）"
           placeholderStyle="color:#cccccc"
-          onInput={(e) => onTitleChange(e.detail.value)}
+          onInput={onTitleChange}
         />
 
         <View className="ped-divider" />
 
-        <Textarea
-          className="ped-textarea"
+        <textarea
+          className="ped-textarea-native"
           value={text}
           placeholder="此刻的心情是..."
-          placeholderStyle="color:#cccccc"
-          maxlength={200}
-          onInput={(e) => onTextChange(e.detail.value)}
+          onInput={(e: any) => onTextChange(e.target.value)}
         />
       </View>
 
-      <View className="ped-options">
-        <View className="ped-option-item">
-          <View className="ped-option-label">
+      <View className="ped-options-section">
+        <View className="ped-option-row">
+          <View className="ped-option-left">
             <Text className="ped-icon-time">⏱️</Text>
-            <Text>持续时间</Text>
+            <Text className="ped-option-text">持续时间</Text>
           </View>
           <Picker 
             mode="selector" 
@@ -81,26 +66,26 @@ export default function MoodEdit({
             value={durationIdx} 
             onChange={(e) => onChangeDuration(Number(e.detail.value))}
           >
-            <View className="ped-picker">
+            <View className="ped-picker-btn">
               <Text>{durationRange[durationIdx]}</Text>
               <Text className="ped-arrow">›</Text>
             </View>
           </Picker>
         </View>
 
-        <View className="ped-option-item">
-          <View className="ped-option-label">
+        <View className="ped-option-row">
+          <View className="ped-option-left">
             <Text className="ped-icon-loc">📍</Text>
-            <Text>显示位置</Text>
+            <Text className="ped-option-text">显示位置</Text>
           </View>
-          <View className="ped-option-control">
+          <View className="ped-option-right">
             {useLocation && location && (
-              <Text className="ped-loc-text">{location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}</Text>
+              <Text className="ped-loc-coords">{location.latitude.toFixed(2)}, {location.longitude.toFixed(2)}</Text>
             )}
-            <Switch
+            <CustomSwitch
               checked={useLocation}
               color="#FF6B6B"
-              onChange={(e) => onToggleLocation(e.detail.value)}
+              onChange={onToggleLocation}
             />
           </View>
         </View>

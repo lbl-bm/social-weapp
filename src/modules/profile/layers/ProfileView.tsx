@@ -4,7 +4,9 @@ import { View, Text, Image } from '@tarojs/components'
 import CalendarWall from '../components/CalendarWall'
 import WaterfallList, { type WaterfallItem } from '@/components/WaterfallList'
 import WaterfallDrawer from '../components/WaterfallDrawer'
-import type { TodoItem, PosterItem } from '../types'
+import PosterEditModal from '../components/PosterEditModal'
+import TodoEditModal from '../components/TodoEditModal'
+import type { TodoItem, PosterItem, PosterEditForm, TodoEditForm, EditMode } from '../types'
 import '@/components/WaterfallList/index.scss'
 import './ProfileView.scss'
 
@@ -49,11 +51,18 @@ type Props = {
   handleEditPoster: (poster: PosterItem) => void
   handleDeleteTodo: (todoId: string) => void
   handleEditTodo: (todo: TodoItem) => void
+  // 编辑模态框
+  editingPoster: PosterItem | null
+  posterEditMode: EditMode
+  closePosterEdit: () => void
+  submitPosterEdit: (data: PosterEditForm) => void
+  editingTodo: TodoItem | null
+  todoEditMode: EditMode
+  closeTodoEdit: () => void
+  submitTodoEdit: (data: TodoEditForm) => void
 }
 
 export default function ProfileView({ 
-  title, 
-  loading, 
   avatar, 
   nickname, 
   city, 
@@ -62,23 +71,12 @@ export default function ProfileView({
   interests, 
   date, 
   todos, 
-  posters, 
   posterGroups, 
-  posterPreview, 
   modalOpen, 
-  formText, 
-  formRoute, 
-  setFormText, 
-  setFormRoute, 
   handleDateChange, 
   openPublish, 
   closePublish, 
-  submitPublish, 
   loadTodos, 
-  openPoster, 
-  closePoster, 
-  handleSettings, 
-  handleMessage, 
   handleCofit, 
   drawerOpen, 
   drawerState, 
@@ -92,6 +90,15 @@ export default function ProfileView({
   handleEditPoster,
   handleDeleteTodo,
   handleEditTodo,
+  // 编辑模态框
+  editingPoster,
+  posterEditMode,
+  closePosterEdit,
+  submitPosterEdit,
+  editingTodo,
+  todoEditMode,
+  closeTodoEdit,
+  submitTodoEdit,
 }: Props) {
   const dm = ['今天天气不错，记录一下心情', '跑步5公里，坚持就是胜利', '看展览，收集灵感', '读书30分钟，保持专注', '摄影练习，光影观察']
   const dmOffsets = React.useMemo(() => dm.map((_, i) => (i % 3) * 40 + ((i * 37) % 80)), [dm])
@@ -167,6 +174,24 @@ export default function ProfileView({
         onDeletePoster={handleDeletePoster}
         onEditTodo={handleEditTodo}
         onDeleteTodo={handleDeleteTodo}
+      />
+
+      {/* Poster 编辑模态框 */}
+      <PosterEditModal
+        open={!!editingPoster}
+        mode={posterEditMode}
+        poster={editingPoster}
+        onClose={closePosterEdit}
+        onSubmit={submitPosterEdit}
+      />
+
+      {/* TodoList 编辑模态框 */}
+      <TodoEditModal
+        open={!!editingTodo}
+        mode={todoEditMode}
+        todo={editingTodo}
+        onClose={closeTodoEdit}
+        onSubmit={submitTodoEdit}
       />
 
       <View className="todolist-list"></View>

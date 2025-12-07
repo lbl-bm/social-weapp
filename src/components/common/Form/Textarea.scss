@@ -1,9 +1,12 @@
 .custom-textarea {
   width: 100%;
-  min-height: 120px;
-  font-size: 16px;
+  height: 120px;
+  max-height: 120px;
+  font-size: 17px;
   background-color: transparent;
   border: none;
   padding: 10px 0;
   display: block;
+  box-sizing: border-box;
+  overflow-y: auto;
 }
