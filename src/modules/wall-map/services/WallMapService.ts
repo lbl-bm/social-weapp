@@ -96,6 +96,7 @@ export async function fetchMapDetail(bubble: MapBubble): Promise<MapDetail> {
       id: bubble.id,
       bubbleType: 'user',
       nickname: bubble.nickname,
+      avatar: '',
       moodText: bubble.mood,
       content: '分享了今天的心情与附近的活动，欢迎互动，点击关注即可共同维护这面心墙。',
       gallery: [

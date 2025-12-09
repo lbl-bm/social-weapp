@@ -35,7 +35,7 @@
   justify-content: space-between;
   padding: 0 $space-12 $space-12;
 
-.cw-actions-center {
+  .cw-actions-center {
     display: flex;
     justify-content: space-between;
     gap: $space-4;
@@ -129,3 +129,103 @@
 .cw-item { display: none; }
 
 .cw-more { display: none; }
+
+// 类型选择模态框样式
+.type-select-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-index-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.tsm-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  touch-action: none;
+}
+
+.tsm-content {
+  position: relative;
+  width: 85%;
+  max-width: 400px;
+  background: $color-bg;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-elevated;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.tsm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-20 $space-20 $space-16 $space-20;
+  border-bottom: 1PX solid $color-border;
+}
+
+.tsm-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.tsm-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: $color-text-secondary;
+  cursor: pointer;
+}
+
+.tsm-options {
+  padding: $space-20;
+}
+
+.tsm-option {
+  padding: $space-16;
+  margin-bottom: $space-16;
+  background: $color-bg-secondary;
+  border-radius: $radius-lg;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  // 增加高度，使其看起来像大按钮
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &:active {
+    transform: scale(0.98);
+    background: $color-primary;
+    
+    .tsm-option-text {
+      color: #fff;
+    }
+  }
+}
+
+.tsm-option-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: $color-text;
+}

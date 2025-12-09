@@ -96,28 +96,27 @@ export default function useCalendarWallViewModel(props: CalendarWallProps): Cale
     }
   }, [expanded, startDate, todayStr, todayWeekStart])
 
-  // 发布入口抽屉状态
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
+  // 发布模态框状态
+  const [modalOpen, setModalOpen] = useState(false)
+  const [modalType, setModalType] = useState<'poster' | 'mood' | 'todo'>('poster')
 
-  const closeDrawer = useCallback(() => setDrawerOpen(false), [])
+  const closeModal = useCallback(() => {
+    setModalOpen(false)
+  }, [])
 
-  const openDrawer = useCallback(() => {
+  const openPublishModal = useCallback((type: 'poster' | 'mood' | 'todo') => {
     try { 
       onPublishToday?.() 
     } catch {}
-    setDrawerOpen(true)
+    setModalType(type)
+    setModalOpen(true)
   }, [onPublishToday])
 
-  const handleSubmitPoster = useCallback((payload: any) => {
-    // 发布贴墙纸：此处仅关闭抽屉，实际发布由上层接入
-    setDrawerOpen(false)
-  }, [])
-
-  const handleSubmitMood = useCallback((payload: any) => {
-    // 发布心情动态：此处仅关闭抽屉，实际发布由上层接入
-    setDrawerOpen(false)
-  }, [])
+  const handleSubmit = useCallback((payload: any) => {
+    // 发布内容：此处仅关闭模态框，实际发布由上层接入
+    console.log('发布数据:', modalType, payload)
+    setModalOpen(false)
+  }, [modalType])
 
   return {
     expanded,
@@ -127,12 +126,10 @@ export default function useCalendarWallViewModel(props: CalendarWallProps): Cale
     toggle,
     prevRange,
     nextRange,
-    drawerOpen,
-    drawerState,
-    closeDrawer,
-    openDrawer,
-    setDrawerState,
-    handleSubmitPoster,
-    handleSubmitMood,
+    modalOpen,
+    modalType,
+    closeModal,
+    openPublishModal,
+    handleSubmit,
   }
 }

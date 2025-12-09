@@ -88,27 +88,30 @@ export default function WaterfallDrawer({
             authorAvatar={item.authorAvatar} 
             authorName={item.authorName} 
           />
-          {/* 操作按钮：仅当有单个todo时显示 */}
-          {item.items && item.items.length === 1 && (
-            <View className="drawer-actions">
-              {onEditTodo && (
-                <View 
-                  className="action-btn edit" 
-                  onClick={() => onEditTodo(item.items![0])}
-                >
-                  <Text>编辑</Text>
-                </View>
-              )}
-              {onDeleteTodo && (
-                <View 
-                  className="action-btn delete" 
-                  onClick={() => onDeleteTodo(item.items![0].id)}
-                >
-                  <Text>删除</Text>
-                </View>
-              )}
-            </View>
-          )}
+          <View className="drawer-actions">
+            {onEditTodo && item.items && item.items.length > 0 && (
+              <View 
+                className="action-btn edit" 
+                onClick={() => onEditTodo({
+                    id: item.items![0].id,
+                    text: item.items![0].text || '',
+                    route: item.items![0].route,
+                    date: '', // 需要外部传入或不使用
+                    mood: '' // 
+                })}
+              >
+                <Text>编辑</Text>
+              </View>
+            )}
+            {onDeleteTodo && (
+              <View 
+                className="action-btn delete" 
+                onClick={() => onDeleteTodo(item.id || '')}
+              >
+                <Text>删除</Text>
+              </View>
+            )}
+          </View>
         </>
       )}
     </DrawerContainer>

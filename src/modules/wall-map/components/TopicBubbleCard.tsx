@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text } from '@tarojs/components'
-import type { TopicMapDetail } from '@/modules/wall-map/services/WallMapService'
+import type { TopicMapDetail } from '@/modules/wall-map/types'
+import './TopicBubbleCard.scss'
 
 type Props = {
   data: TopicMapDetail
@@ -8,23 +9,39 @@ type Props = {
 
 export default function TopicBubbleCard({ data }: Props) {
   return (
-    <View className="wd-topic-card">
-      <Text className="wd-title">{data.topicName}</Text>
-      <Text className="wd-topic-desc">{data.description}</Text>
-      <View className="wd-topic-stat">参与墙纸 {data.posters}</View>
-      <View className="wd-topic-comments">
-        {data.comments.map((item) => (
-          <View key={item.id} className="wd-comment">
-            <View className="wd-comment-avatar" />
-            <View className="wd-comment-texts">
-              <Text className="wd-comment-name">{item.nickname}</Text>
-              <Text className="wd-comment-body">{item.text}</Text>
-              <Text className="wd-comment-time">{item.timeText}</Text>
-            </View>
-          </View>
-        ))}
+    <View className="topic-bubble-card">
+      <View className="topic-header">
+        <View className="topic-icon">
+          <Text className="hash">#</Text>
+        </View>
+        <View className="topic-info">
+          <Text className="topic-name">{data.topicName}</Text>
+          <Text className="topic-stat">{data.posters} 人参与 · 刚刚活跃</Text>
+        </View>
+        <View className="join-btn">
+          <Text>参与</Text>
+        </View>
       </View>
+
+      <Text className="topic-desc">{data.description}</Text>
+
+      {data.comments.length > 0 && (
+        <View className="comments-section">
+          <Text className="section-title">精选动态</Text>
+          {data.comments.map((item) => (
+            <View key={item.id} className="comment-item">
+              <View className="comment-avatar" />
+              <View className="comment-content">
+                <View className="comment-header">
+                  <Text className="comment-name">{item.nickname}</Text>
+                  <Text className="comment-time">{item.timeText}</Text>
+                </View>
+                <Text className="comment-text">{item.text}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      )}
     </View>
   )
 }
-

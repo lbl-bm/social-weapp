@@ -3,7 +3,7 @@
  */
 import React, { useCallback, useEffect, useState } from 'react'
 import { View, Text } from '@tarojs/components'
-import Input from '@/components/common/Form/Input'
+import { AtInput, AtButton } from 'taro-ui'
 import type { TodoItem, TodoEditForm, EditMode } from '../../types'
 import './index.scss'
 
@@ -37,15 +37,16 @@ export default function TodoEditModal({ open, mode, todo, onClose, onSubmit }: P
     onSubmit({
       text: text.trim(),
       route: route.trim() || undefined,
+      completed: todo?.completed || false,
     })
-  }, [text, route, onSubmit])
+  }, [text, route, todo, onSubmit])
 
   if (!open) return null
 
   return (
-    <View className="todo-edit-modal">
+    <View className="todo-edit-modal" catchMove>
       <View className="modal-mask" onClick={onClose} />
-      <View className="modal-content">
+      <View className="modal-content" catchMove>
         <View className="modal-header">
           <Text className="modal-title">{mode === 'edit' ? '编辑待办' : '新建待办'}</Text>
           <View className="modal-close" onClick={onClose}>
@@ -55,31 +56,45 @@ export default function TodoEditModal({ open, mode, todo, onClose, onSubmit }: P
 
         <View className="modal-body">
           <View className="form-item">
-            <Text className="form-label">内容</Text>
-            <Input
-              value={text}
+            <Text className="form-label">待办内容</Text>
+            <AtInput
+              name="text"
+              type="text"
               placeholder="请输入待办内容"
-              onInput={setText}
+              value={text}
+              onChange={(val) => setText(val as string)}
+              border={false}
             />
           </View>
 
           <View className="form-item">
             <Text className="form-label">路线（可选）</Text>
-            <Input
-              value={route}
+            <AtInput
+              name="route"
+              type="text"
               placeholder="添加路线信息"
-              onInput={setRoute}
+              value={route}
+              onChange={(val) => setRoute(val as string)}
+              border={false}
             />
           </View>
         </View>
 
         <View className="modal-footer">
-          <View className="modal-btn secondary" onClick={onClose}>
-            <Text>取消</Text>
-          </View>
-          <View className="modal-btn primary" onClick={handleSubmit}>
-            <Text>保存</Text>
-          </View>
+          <AtButton 
+            type="secondary"
+            onClick={onClose}
+            customStyle={{flex: 1}}
+          >
+            取消
+          </AtButton>
+          <AtButton 
+            type="primary"
+            onClick={handleSubmit}
+            customStyle={{flex: 1}}
+          >
+            保存
+          </AtButton>
         </View>
       </View>
     </View>

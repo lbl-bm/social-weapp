@@ -2,9 +2,9 @@
  * CalendarView - 日历主视图组件
  * 
  */
-import React from 'react'
+import React, { useState } from 'react'
 import { View, Text } from '@tarojs/components'
-import PublishEntryDrawer from '@/components/PublishEntryDrawer'
+import UnifiedEditModal from '@/components/UnifiedEditModal'
 import CalendarCell from '../components/CalendarCell'
 import type { CalendarWallViewModel } from '../types'
 import '../styles/index.scss'
@@ -26,21 +26,21 @@ export default function CalendarView({
   prevRange,
   nextRange,
   onPickDate,
-  drawerOpen,
-  drawerState,
-  closeDrawer,
-  openDrawer,
-  setDrawerState,
-  handleSubmitPoster,
-  handleSubmitMood,
+  modalOpen,
+  modalType,
+  closeModal,
+  openPublishModal,
+  handleSubmit,
 }: CalendarViewProps) {
+  // 发布类型选择模态框
+  const [typeSelectOpen, setTypeSelectOpen] = useState(false)
   return (
     <View className={`calendar-wall ${expanded ? 'expanded' : 'compact'}`}>
       {/* 头部 */}
       <View className="cw-header">
         <Text className="cw-title">{expanded ? monthLabel : '最近一周'}</Text>
         <View className="cw-actions">
-          <View className="cw-publish" onClick={openDrawer}>
+          <View className="cw-publish" onClick={() => setTypeSelectOpen(true)}>
             <Text>发布今日</Text>
           </View>
         </View>
@@ -94,15 +94,58 @@ export default function CalendarView({
         </View>
       </View>
 
-      {/* 发布入口抽屉 */}
-      <PublishEntryDrawer
-        open={drawerOpen}
-        state={drawerState}
-        onStateChange={setDrawerState}
-        onClose={closeDrawer}
-        defaultDate={currentDate}
-        onSubmitPoster={handleSubmitPoster}
-        onSubmitMood={handleSubmitMood}
+      {/* 类型选择模态框 */}
+      {typeSelectOpen && (
+        <View className="type-select-modal" catchMove>
+          <View className="tsm-mask" onClick={() => setTypeSelectOpen(false)} catchMove />
+          <View className="tsm-content" catchMove>
+            <View className="tsm-header">
+              <Text className="tsm-title">选择发布类型</Text>
+              <View className="tsm-close" onClick={() => setTypeSelectOpen(false)}>
+                <Text>×</Text>
+              </View>
+            </View>
+            <View className="tsm-options">
+              <View 
+                className="tsm-option"
+                onClick={() => {
+                  setTypeSelectOpen(false)
+                  openPublishModal('poster')
+                }}
+              >
+                <Text className="tsm-option-text">贴墙纸</Text>
+              </View>
+              <View 
+                className="tsm-option"
+                onClick={() => {
+                  setTypeSelectOpen(false)
+                  openPublishModal('mood')
+                }}
+              >
+                <Text className="tsm-option-text">心情动态</Text>
+              </View>
+              <View 
+                className="tsm-option"
+                onClick={() => {
+                  setTypeSelectOpen(false)
+                  openPublishModal('todo')
+                }}
+              >
+                <Text className="tsm-option-text">待办事项</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      )}
+
+      {/* 统一编辑模态框 */}
+      <UnifiedEditModal
+        open={modalOpen}
+        type={modalType}
+        mode="create"
+        data={null}
+        onClose={closeModal}
+        onSubmit={handleSubmit}
       />
     </View>
   )

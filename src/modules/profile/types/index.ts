@@ -27,6 +27,19 @@ export type TodoItem = {
 }
 
 /**
+ * 心情动态数据
+ */
+export type MoodItem = {
+  id: string
+  title?: string
+  text: string
+  durationHours?: number
+  useLocation?: boolean
+  scope?: 'activity' | 'topic' | 'profile'
+  date: string
+}
+
+/**
  * 编辑模式枚举
  */
 export type EditMode = 'create' | 'edit'
@@ -47,4 +60,15 @@ export type PosterEditForm = {
 export type TodoEditForm = {
   text: string
   route?: string
+}
+
+/**
+ * 心情动态编辑表单数据
+ */
+export type MoodEditForm = {
+  title?: string
+  text: string
+  durationHours?: number
+  useLocation?: boolean
+  scope?: 'activity' | 'topic' | 'profile'
 }

@@ -7,6 +7,7 @@
   right: 0;
   bottom: 0;
   z-index: $z-index-modal;
+  touch-action: none;
 }
 
 .modal-mask {
@@ -16,6 +17,7 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.5);
+  touch-action: none;
 }
 
 .modal-content {
@@ -23,24 +25,29 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 80%;
+  width: 85%;
   max-width: 500px;
+  max-height: 80vh;
   background: $color-bg;
   border-radius: $radius-lg;
   box-shadow: $shadow-elevated;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: $space-16;
+  padding: $space-20 $space-20 $space-16 $space-20;
   border-bottom: 1PX solid $color-border;
+  flex-shrink: 0;
 }
 
 .modal-title {
-  font-size: $font-size-lg;
-  font-weight: $font-weight-semibold;
+  font-size: 22px;
+  font-weight: 600;
   color: $color-text;
 }
 
@@ -56,13 +63,14 @@
 }
 
 .modal-body {
-  padding: $space-16;
-  max-height: 60vh;
+  flex: 1;
+  padding: $space-20;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .form-item {
-  margin-bottom: $space-16;
+  margin-bottom: $space-20;
 
   &:last-child {
     margin-bottom: 0;
@@ -72,34 +80,34 @@
 .form-label {
   display: block;
   margin-bottom: $space-8;
-  font-size: $font-size-base;
-  font-weight: $font-weight-medium;
+  font-size: 18px;
+  font-weight: 500;
   color: $color-text;
+}
+
+// 覆盖 taro-ui 输入框样式
+.form-item .at-input {
+  background: $color-bg-secondary;
+  border-radius: $radius-md;
+  padding: $space-10 $space-12;
+  
+  .at-input__input {
+    font-size: 17px;
+  }
 }
 
 .modal-footer {
   display: flex;
-  gap: $space-12;
-  padding: $space-16;
+  gap: $space-14;
+  padding: $space-16 $space-20 $space-20 $space-20;
   border-top: 1PX solid $color-border;
+  flex-shrink: 0;
 }
 
-.modal-btn {
-  flex: 1;
-  padding: $space-12;
+// 覆盖 AtButton 样式
+.modal-footer .at-button {
+  font-size: 18px;
+  height: 48px;
+  line-height: 48px;
   border-radius: $radius-md;
-  text-align: center;
-  font-size: $font-size-base;
-  font-weight: $font-weight-medium;
-  cursor: pointer;
-
-  &.secondary {
-    background: $color-bg-secondary;
-    color: $color-text;
-  }
-
-  &.primary {
-    background: $color-primary;
-    color: #fff;
-  }
 }

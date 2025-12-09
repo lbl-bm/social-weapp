@@ -4,7 +4,8 @@ import Taro from '@tarojs/taro'
 import { fetchProfileMe, updateProfileMe } from '../services/ProfileService'
 import { fetchTodolist, createTodolist, createCofit, deleteTodolist, updateTodolist } from '../services/TodolistService'
 import { fetchPostersRange, deletePoster, updatePoster } from '../services/PosterService'
-import type { ProfileMe, TodoItem, PosterItem, PosterEditForm, TodoEditForm, EditMode } from '../types'
+import type { ProfileMe, TodoItem, PosterItem, MoodItem, PosterEditForm, TodoEditForm, MoodEditForm } from '../types'
+import type { ModalType, ModalMode } from '@/components/UnifiedEditModal'
 import { useUserStore } from '@/store/userStore'
 
 export default function useProfileViewModel() {
@@ -29,11 +30,11 @@ export default function useProfileViewModel() {
   const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
   const [drawerItem, setDrawerItem] = useState<any>(null)
 
-  // 编辑相关状态
-  const [editingPoster, setEditingPoster] = useState<PosterItem | null>(null)
-  const [editingTodo, setEditingTodo] = useState<TodoItem | null>(null)
-  const [posterEditMode, setPosterEditMode] = useState<EditMode>('create')
-  const [todoEditMode, setTodoEditMode] = useState<EditMode>('create')
+  // 编辑模态框状态
+  const [editModalOpen, setEditModalOpen] = useState(false)
+  const [editModalType, setEditModalType] = useState<ModalType>('poster')
+  const [editModalMode, setEditModalMode] = useState<ModalMode>('create')
+  const [editModalData, setEditModalData] = useState<PosterItem | TodoItem | MoodItem | null>(null)
 
   useEffect(() => {
     let mounted = true
@@ -231,44 +232,66 @@ export default function useProfileViewModel() {
    * 打开 Poster 编辑模态框
    */
   const handleEditPoster = useCallback((poster: PosterItem) => {
-    setEditingPoster(poster)
-    setPosterEditMode('edit')
+    setEditModalType('poster')
+    setEditModalMode('edit')
+    setEditModalData(poster)
+    setEditModalOpen(true)
     closeDrawer()
   }, [closeDrawer])
 
   /**
-   * 关闭 Poster 编辑模态框
+   * 打开 TodoList 编辑模态框
    */
-  const closePosterEdit = useCallback(() => {
-    setEditingPoster(null)
-    setPosterEditMode('create')
+  const handleEditTodo = useCallback((todo: TodoItem) => {
+    setEditModalType('todo')
+    setEditModalMode('edit')
+    setEditModalData(todo)
+    setEditModalOpen(true)
+    closeDrawer()
+  }, [closeDrawer])
+
+  /**
+   * 关闭编辑模态框
+   */
+  const closeEditModal = useCallback(() => {
+    setEditModalOpen(false)
+    setEditModalData(null)
   }, [])
 
   /**
-   * 提交 Poster 编辑
+   * 提交编辑表单
    */
-  const submitPosterEdit = useCallback(async (data: PosterEditForm) => {
-    if (!editingPoster) return
+  const submitEditModal = useCallback(async (data: any) => {
+    if (!editModalData) return
 
     setLoading(true)
     try {
-      const updated = await updatePoster(editingPoster.id, data)
-      // 实时更新视图
-      setPosters((prev) => prev.map((p) => (p.id === updated.id ? updated : p)))
-      setPosterGroups((prev) =>
-        prev.map((group) => ({
-          ...group,
-          items: group.items.map((p) => (p.id === updated.id ? updated : p)),
-        }))
-      )
-      Taro.showToast({ title: '保存成功', icon: 'success' })
-      closePosterEdit()
+      if (editModalType === 'poster') {
+        const updated = await updatePoster(editModalData.id, data as PosterEditForm)
+        // 实时更新视图
+        setPosters((prev) => prev.map((p) => (p.id === updated.id ? updated : p)))
+        setPosterGroups((prev) =>
+          prev.map((group) => ({
+            ...group,
+            items: group.items.map((p) => (p.id === updated.id ? updated : p)),
+          }))
+        )
+        Taro.showToast({ title: '保存成功', icon: 'success' })
+      } else if (editModalType === 'todo') {
+        const updated = await updateTodolist(editModalData.id, data as TodoEditForm)
+        setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)))
+        Taro.showToast({ title: '保存成功', icon: 'success' })
+      } else if (editModalType === 'mood') {
+        // TODO: 实现心情动态更新 API
+        Taro.showToast({ title: '心情动态更新功能待实现', icon: 'none' })
+      }
+      closeEditModal()
     } catch (error: any) {
       Taro.showToast({ title: error.message || '保存失败', icon: 'none' })
     } finally {
       setLoading(false)
     }
-  }, [editingPoster, closePosterEdit])
+  }, [editModalType, editModalData, closeEditModal])
 
   // ========== TodoList 管理功能 ==========
 
@@ -298,43 +321,6 @@ export default function useProfileViewModel() {
       setLoading(false)
     }
   }, [closeDrawer])
-
-  /**
-   * 打开 TodoList 编辑模态框
-   */
-  const handleEditTodo = useCallback((todo: TodoItem) => {
-    setEditingTodo(todo)
-    setTodoEditMode('edit')
-    closeDrawer()
-  }, [closeDrawer])
-
-  /**
-   * 关闭 TodoList 编辑模态框
-   */
-  const closeTodoEdit = useCallback(() => {
-    setEditingTodo(null)
-    setTodoEditMode('create')
-  }, [])
-
-  /**
-   * 提交 TodoList 编辑
-   */
-  const submitTodoEdit = useCallback(async (data: TodoEditForm) => {
-    if (!editingTodo) return
-
-    setLoading(true)
-    try {
-      const updated = await updateTodolist(editingTodo.id, data)
-      // 实时更新视图
-      setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)))
-      Taro.showToast({ title: '保存成功', icon: 'success' })
-      closeTodoEdit()
-    } catch (error: any) {
-      Taro.showToast({ title: error.message || '保存失败', icon: 'none' })
-    } finally {
-      setLoading(false)
-    }
-  }, [editingTodo, closeTodoEdit])
 
   const tags = profile?.tags || state.userInfo?.tags || []
   const interests = profile?.interests || state.userInfo?.interests || []
@@ -379,16 +365,15 @@ export default function useProfileViewModel() {
     // Poster 管理
     handleDeletePoster,
     handleEditPoster,
-    editingPoster,
-    posterEditMode,
-    closePosterEdit,
-    submitPosterEdit,
     // TodoList 管理
     handleDeleteTodo,
     handleEditTodo,
-    editingTodo,
-    todoEditMode,
-    closeTodoEdit,
-    submitTodoEdit,
+    // 编辑模态框
+    editModalOpen,
+    editModalType,
+    editModalMode,
+    editModalData,
+    closeEditModal,
+    submitEditModal,
   }
 }

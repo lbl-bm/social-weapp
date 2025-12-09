@@ -17,7 +17,10 @@ export default function Textarea({ className, value, placeholder, placeholderSty
       value={value}
       placeholder={placeholder}
       placeholderStyle={placeholderStyle}
-      onInput={(e) => onInput(e.detail.value)}
+      onInput={(e) => {
+        const val = (e as any)?.detail?.value ?? (e as any)?.target?.value ?? ''
+        onInput(val)
+      }}
     />
   )
 }

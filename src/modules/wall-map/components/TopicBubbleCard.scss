@@ -1,0 +1,119 @@
+@import '@/styles/design-tokens.scss';
+
+.topic-bubble-card {
+  .topic-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: $space-16;
+  }
+
+  .topic-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-md;
+    background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: $space-12;
+
+    .hash {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  }
+
+  .topic-info {
+    flex: 1;
+  }
+
+  .topic-name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .topic-stat {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  .join-btn {
+    padding: 6px 16px;
+    background-color: $color-primary;
+    border-radius: $radius-round;
+    color: #fff;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+  }
+
+  .topic-desc {
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+    line-height: 1.5;
+    margin-bottom: $space-24;
+    display: block;
+  }
+
+  .comments-section {
+    border-top: 1PX solid $color-border-light;
+    padding-top: $space-16;
+
+    .section-title {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text;
+      margin-bottom: $space-12;
+      display: block;
+    }
+  }
+
+  .comment-item {
+    display: flex;
+    margin-bottom: $space-16;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: $color-bg-secondary;
+    margin-right: $space-12;
+    flex-shrink: 0;
+  }
+
+  .comment-content {
+    flex: 1;
+  }
+
+  .comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .comment-name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text;
+  }
+
+  .comment-time {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  .comment-text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+}
+

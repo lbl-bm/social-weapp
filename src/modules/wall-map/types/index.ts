@@ -27,6 +27,7 @@ export type UserMapDetail = {
   id: string
   bubbleType: 'user'
   nickname: string
+  avatar?: string
   moodText: string
   content: string
   gallery: string[]

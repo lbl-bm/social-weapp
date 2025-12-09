@@ -36,6 +36,8 @@ export default defineConfig({
       chain.resolve.alias
         .set('@', require('path').resolve(__dirname, '..', 'src'))
     },
+    // 配置需要额外编译的 npm 包
+    commonChunks: ['runtime', 'vendors', 'taro', 'common'],
     postcss: {
       pxtransform: {
         enable: true,
@@ -64,7 +66,7 @@ export default defineConfig({
   h5: {
     publicPath: '/',
     staticDirectory: 'static',
-    esnextModules: ['@tarojs/components'],
+    esnextModules: ['@tarojs/components', 'taro-ui'],
     postcss: {
       autoprefixer: {
         enable: true,

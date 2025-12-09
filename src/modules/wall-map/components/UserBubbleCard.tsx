@@ -1,38 +1,71 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
-import type { UserMapDetail } from '@/modules/wall-map/services/WallMapService'
+import type { UserMapDetail } from '@/modules/wall-map/types'
+import './UserBubbleCard.scss'
 
 type Props = {
   data: UserMapDetail
 }
 
 export default function UserBubbleCard({ data }: Props) {
-  const cover = data.gallery?.[0]
-  const extra = data.gallery?.slice(1) ?? []
+  const images = data.gallery || []
 
   return (
-    <View className="wd-user-card">
-      <View className="wd-cover">
-        {cover ? <Image className="wd-cover-img" src={cover} mode="aspectFill" /> : <View className="wd-cover-placeholder" />}
-      </View>
-      <Text className="wd-title">{data.nickname}</Text>
-      <Text className="wd-user-mood">{data.moodText}</Text>
-      <Text className="wd-user-content">{data.content}</Text>
-
-      {extra.length > 0 && (
-        <View className="wd-gallery">
-          {extra.map((img, idx) => (
-            <Image key={img + idx} className="wd-gallery-img" src={img} mode="aspectFill" />
-          ))}
+    <View className="user-bubble-card">
+      {/* 头部：用户信息与发布时间 */}
+      <View className="card-header">
+        <View className="user-info">
+          {data.avatar ? (
+            <Image className="avatar" src={data.avatar} mode="aspectFill" />
+          ) : (
+            <View className="avatar placeholder" />
+          )}
+          <View className="info-right">
+            <View className="nickname-row">
+              <Text className="nickname">{data.nickname}</Text>
+              {data.distanceText && <Text className="distance">{data.distanceText}</Text>}
+            </View>
+            <View className="meta-row">
+              <Text className="time">{data.timeText}</Text>
+              {data.locationText && <Text className="location">· {data.locationText}</Text>}
+            </View>
+          </View>
         </View>
-      )}
+      </View>
 
-      <View className="wd-user-meta">
-        <Text>{data.timeText}</Text>
-        <Text>{data.locationText}</Text>
-        <Text>{data.distanceText}</Text>
+      {/* 内容区域 */}
+      <View className="card-content">
+        {/* 心情与文本 */}
+        {data.moodText && <Text className="mood-tag">#{data.moodText}</Text>}
+        <Text className="content-text">{data.content}</Text>
+
+        {/* 图片展示：宫格布局 */}
+        {images.length > 0 && (
+          <View className={`image-grid grid-${Math.min(images.length, 3)}`}>
+            {images.map((img, idx) => (
+              <Image 
+                key={img + idx} 
+                className="grid-image" 
+                src={img} 
+                mode="aspectFill" 
+                lazyLoad
+              />
+            ))}
+          </View>
+        )}
+      </View>
+
+      {/* 底部互动区（预留） */}
+      <View className="card-footer">
+        <View className="action-item">
+          <View className="icon like" />
+          <Text className="count">12</Text>
+        </View>
+        <View className="action-item">
+          <View className="icon comment" />
+          <Text className="count">评论</Text>
+        </View>
       </View>
     </View>
   )
 }
-

@@ -41,18 +41,14 @@ export type CalendarWallViewModel = {
   prevRange: () => void
   /** 切换到下一周/下一月 */
   nextRange: () => void
-  /** 发布抽屉打开状态 */
-  drawerOpen: boolean
-  /** 发布抽屉展示状态 */
-  drawerState: 'half' | 'full'
-  /** 关闭发布抽屉 */
-  closeDrawer: () => void
-  /** 打开发布抽屉 */
-  openDrawer: () => void
-  /** 设置抽屉状态 */
-  setDrawerState: (state: 'half' | 'full') => void
-  /** 提交海报发布 */
-  handleSubmitPoster: (payload: any) => void
-  /** 提交心情发布 */
-  handleSubmitMood: (payload: any) => void
+  /** 发布模态框打开状态 */
+  modalOpen: boolean
+  /** 发布模态框类型 */
+  modalType: 'poster' | 'mood' | 'todo'
+  /** 关闭发布模态框 */
+  closeModal: () => void
+  /** 打开发布模态框 */
+  openPublishModal: (type: 'poster' | 'mood' | 'todo') => void
+  /** 提交发布 */
+  handleSubmit: (payload: any) => void
 }

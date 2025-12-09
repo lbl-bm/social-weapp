@@ -62,6 +62,12 @@ export default function DrawerContainer({
     }
   }
 
+  // 点击展开全屏
+  const handleExpand = (e: any) => {
+    e.stopPropagation() // 阻止事件冒泡
+    onStateChange('full')
+  }
+
   return (
     <>
       {open && (
@@ -69,7 +75,7 @@ export default function DrawerContainer({
           className="drawer-mask" 
           style={{ opacity: maskOpacity }} 
           onClick={onClose} 
-          onTouchStart={onClose} 
+          catchMove // 阻止蒙层滚动穿透
         />
       )}
       <View
@@ -77,7 +83,16 @@ export default function DrawerContainer({
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        <View className="drawer-handle" />
+        {/* 顶部把手区域 - 包含展开按钮 */}
+        <View className="drawer-handle-area">
+            <View className="drawer-handle" />
+            {state === 'half' && (
+                <View className="drawer-expand-btn" onClick={handleExpand}>
+                    <View className="expand-icon" />
+                </View>
+            )}
+        </View>
+        
         <View className="drawer-content">{children}</View>
       </View>
     </>
