@@ -1,11 +1,13 @@
 import React, { PropsWithChildren, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import './app.scss'
-import { UserProvider, useUserStore } from './store/userStore'
+import { Provider } from 'react-redux'
+import { store } from './store'
+import { useAppSelector } from './store/hooks'
 
 // 登录状态检查组件：未登录用户访问需要登录的页面时，自动跳转到登录页面
 function AuthChecker({ children }: { children: React.ReactElement }) {
-  const { state } = useUserStore()
+  const isLoggedIn = useAppSelector((s) => s.user.isLoggedIn)
 
   useEffect(() => {
     // 延迟检查，确保页面已初始化
@@ -22,7 +24,7 @@ function AuthChecker({ children }: { children: React.ReactElement }) {
       }
 
       // 发现页允许未登录访问
-      if (!state.isLoggedIn && !currentRoute.includes('discover')) {
+      if (!isLoggedIn && !currentRoute.includes('discover')) {
         Taro.redirectTo({
           url: '/pages/login/index'
         })
@@ -30,7 +32,7 @@ function AuthChecker({ children }: { children: React.ReactElement }) {
     }, 100)
 
     return () => clearTimeout(timer)
-  }, [state.isLoggedIn])
+  }, [isLoggedIn])
 
   return children
 }
@@ -53,8 +55,8 @@ function AppContent(props: PropsWithChildren<unknown>) {
 // 使用 UserProvider 包裹整个应用
 export default function App(props: PropsWithChildren<unknown>) {
   return (
-    <UserProvider>
+    <Provider store={store}>
       <AppContent {...props} />
-    </UserProvider>
+    </Provider>
   )
 }

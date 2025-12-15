@@ -19,8 +19,6 @@ export type CalendarWallProps = {
   loadItems: (date: string) => Promise<TodoItem[]>
   /** 日期选择回调 */
   onPickDate: (date: string) => void
-  /** 点击"发布今日"回调 */
-  onPublishToday: () => void
 }
 
 /**

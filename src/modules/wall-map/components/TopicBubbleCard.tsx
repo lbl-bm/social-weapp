@@ -28,7 +28,7 @@ export default function TopicBubbleCard({ data }: Props) {
       {data.comments.length > 0 && (
         <View className="comments-section">
           <Text className="section-title">精选动态</Text>
-          {data.comments.map((item) => (
+        {data.comments.map((item) => (
             <View key={item.id} className="comment-item">
               <View className="comment-avatar" />
               <View className="comment-content">
@@ -37,10 +37,10 @@ export default function TopicBubbleCard({ data }: Props) {
                   <Text className="comment-time">{item.timeText}</Text>
                 </View>
                 <Text className="comment-text">{item.text}</Text>
-              </View>
             </View>
-          ))}
-        </View>
+          </View>
+        ))}
+      </View>
       )}
     </View>
   )

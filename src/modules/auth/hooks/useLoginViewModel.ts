@@ -3,10 +3,11 @@ import { useState, useCallback, useRef } from 'react'
 import Taro from '@tarojs/taro'
 import { loginWithWechat } from '../services/AuthService'
 import type { LoginParams } from '../types'
-import { useUserStore } from '@/store/userStore'
+import { useAppDispatch } from '@/store/hooks'
+import { login } from '@/store/slices/userSlice'
 
 export default function useLoginViewModel() {
-  const { actions } = useUserStore()
+  const dispatch = useAppDispatch()
   const [loading, setLoading] = useState(false)
   const loadingRef = useRef(false)
 
@@ -20,7 +21,7 @@ export default function useLoginViewModel() {
     // 注意：不能使用 async/await 包装，必须直接调用
     Taro.getUserProfile({
       desc: '用于完善用户资料',
-      success: async (profileRes) => {
+      success: async (profileRes: any) => {
         const userInfo = {
           nickName: profileRes.userInfo.nickName,
           avatarUrl: profileRes.userInfo.avatarUrl
@@ -44,7 +45,7 @@ export default function useLoginViewModel() {
           const response = await loginWithWechat(params)
 
           // 保存登录状态
-          actions.login(response.userInfo, response.token)
+          dispatch(login({ userInfo: response.userInfo, token: response.token }))
 
           // 登录成功提示
           Taro.showToast({
@@ -95,7 +96,7 @@ export default function useLoginViewModel() {
       }
     })
 
-  }, [actions])
+  }, [dispatch])
 
   return {
     loading,

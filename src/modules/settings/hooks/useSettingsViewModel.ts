@@ -1,14 +1,16 @@
 import { useCallback, useState } from 'react'
 import Taro from '@tarojs/taro'
-import { useUserStore } from '@/store/userStore'
 import { fetchSettings, updateSettings } from '../services/SettingsService'
 import { useEffect } from 'react'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { logout } from '@/store/slices/userSlice'
 
 export default function useSettingsViewModel() {
-  const { state, actions } = useUserStore()
+  const dispatch = useAppDispatch()
+  const userInfo = useAppSelector((s) => s.user.userInfo)
 
-  const avatar = state.userInfo?.avatar || ''
-  const nickname = state.userInfo?.nickname || '匿名用户'
+  const avatar = userInfo?.avatar || ''
+  const nickname = userInfo?.nickname || '匿名用户'
 
   const [notifyLike, setNotifyLike] = useState(true)
   const [notifyComment, setNotifyComment] = useState(true)
@@ -60,9 +62,11 @@ export default function useSettingsViewModel() {
   }, [])
 
   const handleLogout = useCallback(() => {
-    try { actions.logout() } catch {}
+    try {
+      dispatch(logout())
+    } catch {}
     Taro.reLaunch({ url: '/pages/login/index' })
-  }, [actions])
+  }, [dispatch])
 
   return {
     avatar,

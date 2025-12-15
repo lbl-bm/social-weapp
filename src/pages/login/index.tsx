@@ -2,24 +2,24 @@
 import React, { useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import { LoginView, useLoginViewModel } from '@/modules/auth'
-import { useUserStore } from '@/store/userStore'
+import { useAppSelector } from '@/store/hooks'
 import { withLayout } from '../layouts'
 
 function LoginPage() {
-  const { state } = useUserStore()
+  const isLoggedIn = useAppSelector((s) => s.user.isLoggedIn)
   const vm = useLoginViewModel()
 
   // 如果已登录，自动跳转到首页
   useEffect(() => {
-    if (state.isLoggedIn) {
+    if (isLoggedIn) {
       Taro.reLaunch({
         url: '/pages/discover/index'
       })
     }
-  }, [state.isLoggedIn])
+  }, [isLoggedIn])
 
   // 已登录时不渲染登录界面
-  if (state.isLoggedIn) {
+  if (isLoggedIn) {
     return null
   }
 

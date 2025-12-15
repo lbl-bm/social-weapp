@@ -23,15 +23,7 @@ type Props = {
   posters: PosterItem[]
   posterGroups: { date: string; items: PosterItem[] }[]
   posterPreview: PosterItem | null
-  modalOpen: boolean
-  formText: string
-  formRoute: string
-  setFormText: (v: string) => void
-  setFormRoute: (v: string) => void
   handleDateChange: (v: string) => void
-  openPublish: () => void
-  closePublish: () => void
-  submitPublish: () => void
   loadTodos: (d: string) => Promise<TodoItem[]>
   openPoster: (p: PosterItem) => void
   closePoster: () => void
@@ -69,10 +61,7 @@ export default function ProfileView({
   date, 
   todos, 
   posterGroups, 
-  modalOpen, 
   handleDateChange, 
-  openPublish, 
-  closePublish, 
   loadTodos, 
   handleCofit, 
   drawerOpen, 
@@ -119,7 +108,7 @@ export default function ProfileView({
       </View>
 
 
-      <CalendarWall currentDate={date} loadItems={loadTodos} onPickDate={(d) => handleDateChange(d)} onPublishToday={openPublish} />
+      <CalendarWall currentDate={date} loadItems={loadTodos} onPickDate={(d) => handleDateChange(d)} />
 
       <View className="profile-danmaku">
         <View className="dm-title"><Text>留言板</Text></View>
@@ -183,9 +172,6 @@ export default function ProfileView({
 
       <View className="todolist-list"></View>
 
-      {modalOpen && (
-        <View className="modal-mask" onClick={closePublish} />
-      )}
     </View>
   )
 }

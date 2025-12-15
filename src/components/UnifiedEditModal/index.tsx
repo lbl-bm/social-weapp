@@ -2,10 +2,10 @@
  * UnifiedEditModal - 统一编辑模态框
  * 支持墙纸、心情动态、待办事项的创建和编辑
  */
-import React, { useCallback, useEffect, useState } from 'react'
-import { View, Text, Image, Picker } from '@tarojs/components'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { View, Text, Image, Picker, Textarea } from '@tarojs/components'
 import Taro from '@tarojs/taro'
-import { AtInput, AtTextarea, AtButton, AtSwitch } from 'taro-ui'
+import { AtInput, AtButton, AtForm } from 'taro-ui'
 import type { PosterItem, TodoItem } from '@/modules/profile/types'
 import './index.scss'
 
@@ -45,6 +45,16 @@ type Props = {
 }
 
 export default function UnifiedEditModal({ open, type, mode, data, onClose, onSubmit }: Props) {
+  // 编辑态：自动聚焦（仅在 edit 时启用，避免 create 打开就抢焦点导致键盘跳动）
+  const focusKey = useMemo(() => {
+    if (!open || mode !== 'edit') return ''
+    if (type === 'poster') return 'posterTitle'
+    if (type === 'mood') return 'moodText'
+    return 'todoText'
+  }, [open, mode, type])
+
+  const [focusTick, setFocusTick] = useState(0)
+
   // 墙纸表单
   const [posterTitle, setPosterTitle] = useState('')
   const [posterMood, setPosterMood] = useState('')
@@ -103,6 +113,13 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
       setTodoRoute(todo.route || '')
     }
   }, [data, type, mode])
+
+  // 打开编辑态时触发一次 focus（通过 tick 重新渲染触发 focus props）
+  useEffect(() => {
+    if (!open || mode !== 'edit') return
+    const t = setTimeout(() => setFocusTick((x) => x + 1), 0)
+    return () => clearTimeout(t)
+  }, [open, mode, type])
 
   // 选择图片
   const chooseImage = useCallback(() => {
@@ -191,42 +208,53 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
         </View>
 
         <View className="uem-body">
+          <AtForm>
           {/* 墙纸表单 */}
           {type === 'poster' && (
             <>
               <View className="uem-form-item">
                 <Text className="uem-label">标题</Text>
-                <AtInput
-                  name="posterTitle"
-                  type="text"
-                  placeholder="请输入标题"
+                  <AtInput
+                    key={`posterTitle-${focusTick}`}
+                    name="posterTitle"
+                    type="text"
+                    placeholder="请输入标题"
                   value={posterTitle}
-                  onChange={(val) => setPosterTitle(val as string)}
-                  border={false}
+                    onChange={(val) => setPosterTitle(val as string)}
+                    border={false}
+                    focus={focusKey === 'posterTitle'}
                 />
               </View>
 
               <View className="uem-form-item">
                 <Text className="uem-label">心情</Text>
-                <AtTextarea
-                  fixed
-                  value={posterMood}
-                  onChange={(val) => setPosterMood(val)}
-                  maxLength={200}
-                  placeholder="分享你的心情..."
-                  height={120}
-                />
+                <View className="uem-textarea-wrap">
+                  <Textarea
+                    key={`posterMood-${focusTick}`}
+                    className="uem-textarea"
+                    fixed
+                    value={posterMood}
+                    maxlength={200}
+                    placeholder="分享你的心情..."
+                    onInput={(e) => setPosterMood((e as any)?.detail?.value ?? '')}
+                    focus={focusKey === 'posterMood'}
+                  />
+                  <Text className="uem-counter">{`${posterMood.length}/200`}</Text>
+                </View>
               </View>
 
+              {/* 编辑态精简：话题/封面放到创建态，避免编辑时信息噪音 */}
+              {mode === 'create' && (
+                <>
               <View className="uem-form-item">
                 <Text className="uem-label">话题（可选）</Text>
-                <AtInput
-                  name="posterTopic"
-                  type="text"
-                  placeholder="添加话题标签"
+                  <AtInput
+                    name="posterTopic"
+                    type="text"
+                    placeholder="添加话题标签"
                   value={posterTopic}
-                  onChange={(val) => setPosterTopic(val as string)}
-                  border={false}
+                    onChange={(val) => setPosterTopic(val as string)}
+                    border={false}
                 />
               </View>
 
@@ -243,36 +271,48 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
                   )}
                 </View>
               </View>
+                </>
+              )}
             </>
           )}
 
           {/* 心情动态表单 */}
           {type === 'mood' && (
             <>
+              {mode === 'create' && (
               <View className="uem-form-item">
                 <Text className="uem-label">标题（可选）</Text>
-                <AtInput
-                  name="moodTitle"
-                  type="text"
-                  placeholder="输入标题"
+                  <AtInput
+                    name="moodTitle"
+                    type="text"
+                    placeholder="输入标题"
                   value={moodTitle}
-                  onChange={(val) => setMoodTitle(val as string)}
-                  border={false}
+                    onChange={(val) => setMoodTitle(val as string)}
+                    border={false}
                 />
               </View>
+              )}
 
               <View className="uem-form-item">
                 <Text className="uem-label">心情内容</Text>
-                <AtTextarea
-                  fixed
-                  value={moodText}
-                  onChange={(val) => setMoodText(val)}
-                  maxLength={200}
-                  placeholder="此刻的心情是..."
-                  height={120}
-                />
+                <View className="uem-textarea-wrap">
+                  <Textarea
+                    key={`moodText-${focusTick}`}
+                    className="uem-textarea"
+                    fixed
+                    value={moodText}
+                    maxlength={200}
+                    placeholder="此刻的心情是..."
+                    onInput={(e) => setMoodText((e as any)?.detail?.value ?? '')}
+                    focus={focusKey === 'moodText'}
+                  />
+                  <Text className="uem-counter">{`${moodText.length}/200`}</Text>
+                </View>
               </View>
 
+              {/* 编辑态精简：持续时间/范围不常改，减少编辑噪音 */}
+              {mode === 'create' && (
+                <>
               <View className="uem-form-item">
                 <Text className="uem-label">持续时间</Text>
                 <Picker
@@ -302,15 +342,8 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
                   ))}
                 </View>
               </View>
-
-              <View className="uem-form-item">
-                <AtSwitch
-                  title="显示地理位置"
-                  checked={moodUseLocation}
-                  onChange={(val) => setMoodUseLocation(val)}
-                  border={false}
-                />
-              </View>
+                </>
+              )}
             </>
           )}
 
@@ -319,29 +352,35 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
             <>
               <View className="uem-form-item">
                 <Text className="uem-label">待办内容</Text>
-                <AtInput
-                  name="todoText"
-                  type="text"
-                  placeholder="请输入待办内容"
+                  <AtInput
+                    key={`todoText-${focusTick}`}
+                    name="todoText"
+                    type="text"
+                    placeholder="请输入待办内容"
                   value={todoText}
-                  onChange={(val) => setTodoText(val as string)}
-                  border={false}
+                    onChange={(val) => setTodoText(val as string)}
+                    border={false}
+                    focus={focusKey === 'todoText'}
                 />
               </View>
 
+              {/* 编辑态精简：路线放到创建态 */}
+              {mode === 'create' && (
               <View className="uem-form-item">
                 <Text className="uem-label">路线（可选）</Text>
-                <AtInput
-                  name="todoRoute"
-                  type="text"
-                  placeholder="添加路线信息"
+                  <AtInput
+                    name="todoRoute"
+                    type="text"
+                    placeholder="添加路线信息"
                   value={todoRoute}
-                  onChange={(val) => setTodoRoute(val as string)}
-                  border={false}
+                    onChange={(val) => setTodoRoute(val as string)}
+                    border={false}
                 />
               </View>
+              )}
             </>
           )}
+          </AtForm>
         </View>
 
         <View className="uem-footer">

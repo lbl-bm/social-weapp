@@ -50,9 +50,9 @@ export default function UserBubbleCard({ data }: Props) {
                 mode="aspectFill" 
                 lazyLoad
               />
-            ))}
-          </View>
-        )}
+          ))}
+        </View>
+      )}
       </View>
 
       {/* 底部互动区（预留） */}

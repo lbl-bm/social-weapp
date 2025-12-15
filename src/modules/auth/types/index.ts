@@ -1,4 +1,4 @@
-import type { UserInfo } from '@/store/userStore'
+import type { UserInfo } from '@/store/slices/userSlice'
 
 export interface LoginParams {
   code: string

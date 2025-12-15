@@ -1,6 +1,6 @@
 // 登录认证服务：负责与后端API交互
 import { post } from '@/services/api'
-import type { UserInfo } from '@/store/userStore'
+import type { UserInfo } from '@/store/slices/userSlice'
 import type { LoginParams, LoginResponse } from '../types'
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))

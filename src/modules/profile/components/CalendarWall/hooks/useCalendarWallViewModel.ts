@@ -14,7 +14,7 @@ import {
 } from '../services/CalendarService'
 
 export default function useCalendarWallViewModel(props: CalendarWallProps): CalendarWallViewModel {
-  const { currentDate, onPublishToday } = props
+  const { currentDate } = props
 
   // UI 状态
   const [expanded, setExpanded] = useState(false)
@@ -105,12 +105,9 @@ export default function useCalendarWallViewModel(props: CalendarWallProps): Cale
   }, [])
 
   const openPublishModal = useCallback((type: 'poster' | 'mood' | 'todo') => {
-    try { 
-      onPublishToday?.() 
-    } catch {}
     setModalType(type)
     setModalOpen(true)
-  }, [onPublishToday])
+  }, [])
 
   const handleSubmit = useCallback((payload: any) => {
     // 发布内容：此处仅关闭模态框，实际发布由上层接入

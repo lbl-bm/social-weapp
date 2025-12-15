@@ -18,7 +18,7 @@ export default defineConfig({
   compiler: 'webpack5',
   cache: { enable: true },
   alias: {
-    '@': 'src',
+    '@': require('path').resolve(__dirname, '..', 'src'),
   },
   // 小程序端构建配置
   mini: {
@@ -66,7 +66,7 @@ export default defineConfig({
   h5: {
     publicPath: '/',
     staticDirectory: 'static',
-    esnextModules: ['@tarojs/components', 'taro-ui'],
+    esnextModules: ['taro-ui'],
     postcss: {
       autoprefixer: {
         enable: true,

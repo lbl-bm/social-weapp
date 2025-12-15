@@ -85,7 +85,7 @@ export default function DrawerContainer({
       >
         {/* 顶部把手区域 - 包含展开按钮 */}
         <View className="drawer-handle-area">
-            <View className="drawer-handle" />
+        <View className="drawer-handle" />
             {state === 'half' && (
                 <View className="drawer-expand-btn" onClick={handleExpand}>
                     <View className="expand-icon" />

@@ -2,15 +2,17 @@
 import { useCallback, useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchProfileMe, updateProfileMe } from '../services/ProfileService'
-import { fetchTodolist, createTodolist, createCofit, deleteTodolist, updateTodolist } from '../services/TodolistService'
+import { fetchTodolist, createCofit, deleteTodolist, updateTodolist } from '../services/TodolistService'
 import { fetchPostersRange, deletePoster, updatePoster } from '../services/PosterService'
 import type { ProfileMe, TodoItem, PosterItem, MoodItem, PosterEditForm, TodoEditForm, MoodEditForm } from '../types'
 import type { ModalType, ModalMode } from '@/components/UnifiedEditModal'
-import { useUserStore } from '@/store/userStore'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { setUserInfo, updateUserInfo } from '@/store/slices/userSlice'
 
 export default function useProfileViewModel() {
   const [title] = useState('我的')
-  const { state, actions } = useUserStore()
+  const dispatch = useAppDispatch()
+  const userInfo = useAppSelector((s) => s.user.userInfo)
   const [profile, setProfile] = useState<ProfileMe | null>(null)
   const [loading, setLoading] = useState(false)
   const [date, setDate] = useState<string>(() => {
@@ -23,9 +25,6 @@ export default function useProfileViewModel() {
   const [posters, setPosters] = useState<PosterItem[]>([])
   const [posterGroups, setPosterGroups] = useState<{ date: string; items: PosterItem[] }[]>([])
   const [posterPreview, setPosterPreview] = useState<PosterItem | null>(null)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [formText, setFormText] = useState('')
-  const [formRoute, setFormRoute] = useState('')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
   const [drawerItem, setDrawerItem] = useState<any>(null)
@@ -43,21 +42,23 @@ export default function useProfileViewModel() {
       .then((data) => {
         if (!mounted) return
         setProfile(data)
-        actions.setUserInfo({
-          id: data.id,
-          nickname: data.nickname,
-          avatar: data.avatar,
-          city: data.city,
-          intro: data.intro,
-          interests: data.interests,
-          tags: data.tags,
-        } as any)
+        dispatch(
+          setUserInfo({
+            id: data.id,
+            nickname: data.nickname,
+            avatar: data.avatar,
+            city: data.city,
+            intro: data.intro,
+            interests: data.interests,
+            tags: data.tags,
+          } as any)
+        )
       })
       .finally(() => setLoading(false))
     return () => {
       mounted = false
     }
-  }, [actions])
+  }, [dispatch])
 
   useEffect(() => {
     let mounted = true
@@ -110,45 +111,15 @@ export default function useProfileViewModel() {
     try {
       const updated = await updateProfileMe(partial)
       setProfile(updated)
-      actions.updateUserInfo(updated as any)
+      dispatch(updateUserInfo(updated as any))
     } finally {
       setLoading(false)
     }
-  }, [actions])
+  }, [dispatch])
 
   const handleDateChange = useCallback((val: string) => {
     setDate(val)
   }, [])
-
-  const openPublish = useCallback(() => {
-    setModalOpen(true)
-  }, [])
-
-  const closePublish = useCallback(() => {
-    setModalOpen(false)
-    setFormText('')
-    setFormRoute('')
-  }, [])
-
-  const submitPublish = useCallback(async () => {
-    if (!formText.trim()) {
-      Taro.showToast({ title: '请输入内容', icon: 'none' })
-      return
-    }
-    setLoading(true)
-    try {
-      const created = await createTodolist({ text: formText.trim(), route: formRoute.trim() || undefined, date })
-      setTodos((prev) => [created, ...prev])
-      Taro.showToast({ title: '已发布', icon: 'success' })
-      try {
-        const items = await fetchPostersRange(date, 14)
-        setPosters(items)
-      } catch {}
-      closePublish()
-    } finally {
-      setLoading(false)
-    }
-  }, [formText, formRoute, date, closePublish])
 
   const loadTodos = useCallback(async (d: string) => {
     const items = await fetchTodolist(d)
@@ -191,7 +162,7 @@ export default function useProfileViewModel() {
     setDrawerItem(null)
   }, [])
 
-  // ========== Poster 管理功能 ==========
+  // Poster 管理功能
   
   /**
    * 删除 Poster
@@ -322,16 +293,16 @@ export default function useProfileViewModel() {
     }
   }, [closeDrawer])
 
-  const tags = profile?.tags || state.userInfo?.tags || []
-  const interests = profile?.interests || state.userInfo?.interests || []
+  const tags = profile?.tags || userInfo?.tags || []
+  const interests = profile?.interests || userInfo?.interests || []
 
     return {
     title,
     loading,
-    avatar: profile?.avatar || state.userInfo?.avatar || '',
-    nickname: profile?.nickname || state.userInfo?.nickname || '匿名用户',
-    city: profile?.city || state.userInfo?.city || '',
-    intro: profile?.intro || state.userInfo?.intro || '',
+    avatar: profile?.avatar || userInfo?.avatar || '',
+    nickname: profile?.nickname || userInfo?.nickname || '匿名用户',
+    city: profile?.city || userInfo?.city || '',
+    intro: profile?.intro || userInfo?.intro || '',
     tags,
     interests,
     date,
@@ -339,15 +310,7 @@ export default function useProfileViewModel() {
     posters,
     posterGroups,
     posterPreview,
-    modalOpen,
-    formText,
-    formRoute,
-    setFormText,
-    setFormRoute,
     handleDateChange,
-    openPublish,
-    closePublish,
-    submitPublish,
     loadTodos,
     handleCofit,
     openPoster,

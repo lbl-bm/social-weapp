@@ -105,13 +105,33 @@
 }
 
 .uem-form-item .at-textarea {
+  // 已迁移到原生 Textarea：见 .uem-textarea / .uem-textarea-wrap
+}
+
+.uem-textarea-wrap {
+  position: relative;
   background: $color-bg-secondary;
   border-radius: $radius-md;
-  
-  .at-textarea__textarea {
-    font-size: 17px;
-    min-height: 120px;
-  }
+  padding: $space-12 $space-12 $space-10;
+}
+
+.uem-textarea {
+  width: 100%;
+  min-height: 120px;
+  font-size: 17px;
+  line-height: 1.6;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.uem-counter {
+  display: block;
+  text-align: right;
+  margin-top: $space-6;
+  font-size: 14px;
+  color: $color-text-tertiary;
 }
 
 .uem-picker {
