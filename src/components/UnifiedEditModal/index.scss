@@ -114,17 +114,17 @@
   border-radius: $radius-md;
   padding: $space-12 $space-12 $space-10;
 }
-
+  
 .uem-textarea {
   width: 100%;
   min-height: 120px;
-  font-size: 17px;
+    font-size: 17px;
   line-height: 1.6;
   background: transparent;
   border: none;
   padding: 0;
   box-sizing: border-box;
-}
+  }
 
 .uem-counter {
   display: block;

@@ -49,6 +49,8 @@ type Props = {
   editModalData: PosterItem | TodoItem | MoodItem | null
   closeEditModal: () => void
   submitEditModal: (data: any) => void
+  // 发布功能
+  handlePublish: (type: 'poster' | 'mood' | 'todo', payload: any) => Promise<void>
 }
 
 export default function ProfileView({ 
@@ -83,6 +85,8 @@ export default function ProfileView({
   editModalData,
   closeEditModal,
   submitEditModal,
+  // 发布功能
+  handlePublish,
 }: Props) {
   const dm = ['今天天气不错，记录一下心情', '跑步5公里，坚持就是胜利', '看展览，收集灵感', '读书30分钟，保持专注', '摄影练习，光影观察']
   const dmOffsets = React.useMemo(() => dm.map((_, i) => (i % 3) * 40 + ((i * 37) % 80)), [dm])
@@ -108,7 +112,12 @@ export default function ProfileView({
       </View>
 
 
-      <CalendarWall currentDate={date} loadItems={loadTodos} onPickDate={(d) => handleDateChange(d)} />
+      <CalendarWall 
+        currentDate={date} 
+        loadItems={loadTodos} 
+        onPickDate={(d) => handleDateChange(d)} 
+        onPublish={handlePublish}
+      />
 
       <View className="profile-danmaku">
         <View className="dm-title"><Text>留言板</Text></View>

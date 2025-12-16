@@ -6,8 +6,12 @@ import { fetchWallFeed } from '../services/WallFeedService'
 import { fetchProfileMe } from '@/modules/profile/services/ProfileService'
 import { fetchCampaignDetail } from '@/services/campaign'
 import type { WaterfallItem } from '@/components/WaterfallList/index'
+import { useAppSelector } from '@/store/hooks'
+import { createCofit } from '@/modules/profile/services/TodolistService'
 
 export default function useDiscoverViewModel() {
+  const isLoggedIn = useAppSelector((s) => s.user.isLoggedIn)
+
   const [items, setItems] = useState<FeedItem[]>([])
   const [loading, setLoading] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
@@ -57,7 +61,6 @@ export default function useDiscoverViewModel() {
     } catch (err: any) {
       const message = err?.message || '加载失败，请稍后再试'
       setError(message)
-      Taro.showToast({ title: message, icon: 'none' })
     } finally {
       setLoading(false)
       setRefreshing(false)
@@ -70,13 +73,13 @@ export default function useDiscoverViewModel() {
   const [drawerItem, setDrawerItem] = useState<any>(null)
 
   const openDrawerPoster = useCallback((it: any) => {
-    setDrawerItem({ type: 'poster', image: (it as any).image, title: (it as any).title, authorAvatar: (it as any).authorAvatar, authorName: (it as any).authorName })
+    setDrawerItem({ type: 'poster', id: (it as any).id, image: (it as any).image, title: (it as any).title, authorAvatar: (it as any).authorAvatar, authorName: (it as any).authorName })
     setDrawerState('half')
     setDrawerOpen(true)
   }, [])
 
   const openDrawerTodolist = useCallback((it: any) => {
-    setDrawerItem({ type: 'todolist', title: (it as any).title, items: (it as any).items, authorAvatar: (it as any).authorAvatar, authorName: (it as any).authorName })
+    setDrawerItem({ type: 'todolist', id: (it as any).id, title: (it as any).title, items: (it as any).items, authorAvatar: (it as any).authorAvatar, authorName: (it as any).authorName })
     setDrawerState('half')
     setDrawerOpen(true)
   }, [])
@@ -88,7 +91,7 @@ export default function useDiscoverViewModel() {
     // 加载更多画像信息
     fetchProfileMe().then((p) => {
       setDrawerItem({ type: 'profile', avatar: p.avatar || (it as any).avatar, nickname: p.nickname || (it as any).nickname, intro: p.intro || (it as any).intro, city: p.city, tags: p.tags, interests: p.interests })
-    }).catch(() => {})
+    }).catch(() => undefined)
   }, [])
 
   const openDrawerCampaign = useCallback((it: any) => {
@@ -97,8 +100,77 @@ export default function useDiscoverViewModel() {
     setDrawerOpen(true)
     fetchCampaignDetail(it.id).then((detail) => {
       setDrawerItem({ type: 'campaign', title: detail.title, description: detail.description, banner: detail.banner, body: detail.body, tips: detail.tips, timeline: detail.timeline, ctaText: detail.ctaText })
-    }).catch(() => {})
+    }).catch(() => undefined)
   }, [])
+
+  const handleCofit = useCallback(async (id: string) => {
+    if (!id) return
+    if (!isLoggedIn) {
+      Taro.reLaunch({ url: '/pages/login/index' })
+      return
+    }
+
+    let foundType: 'poster' | 'todolist' | null = null
+    setWallItems((prev) =>
+      prev.map((it) => {
+        if (it.type === 'poster' && it.id === id) {
+          foundType = 'poster'
+          return { ...it, cofit: ((it as any).cofit || 0) + 1 }
+        }
+        if (it.type === 'todolist') {
+          const items = (it as any).items || []
+          const hit = items.some((x: any) => x.id === id)
+          if (!hit) return it
+          foundType = 'todolist'
+          return {
+            ...it,
+            items: items.map((x: any) => (x.id === id ? { ...x, cofit: (x.cofit || 0) + 1 } : x)),
+          }
+        }
+        return it
+      })
+    )
+
+    try {
+      const resp = await createCofit({ id })
+      setWallItems((prev) =>
+        prev.map((it) => {
+          if (foundType === 'poster' && it.type === 'poster' && it.id === resp.id) {
+            return { ...it, cofit: resp.count }
+          }
+          if (foundType === 'todolist' && it.type === 'todolist') {
+            const items = (it as any).items || []
+            const hit = items.some((x: any) => x.id === resp.id)
+            if (!hit) return it
+            return {
+              ...it,
+              items: items.map((x: any) => (x.id === resp.id ? { ...x, cofit: resp.count } : x)),
+            }
+          }
+          return it
+        })
+      )
+      Taro.showToast({ title: '已合拍', icon: 'success' })
+    } catch {
+      setWallItems((prev) =>
+        prev.map((it) => {
+          if (foundType === 'poster' && it.type === 'poster' && it.id === id) {
+            return { ...it, cofit: Math.max(0, ((it as any).cofit || 0) - 1) }
+          }
+          if (foundType === 'todolist' && it.type === 'todolist') {
+            const items = (it as any).items || []
+            const hit = items.some((x: any) => x.id === id)
+            if (!hit) return it
+            return {
+              ...it,
+              items: items.map((x: any) => (x.id === id ? { ...x, cofit: Math.max(0, (x.cofit || 0) - 1) } : x)),
+            }
+          }
+          return it
+        })
+      )
+    }
+  }, [isLoggedIn])
 
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false)
@@ -112,8 +184,8 @@ export default function useDiscoverViewModel() {
         setError(null)
         const response = await fetchWallFeed(undefined, { q, scope, date })
         const mapped = (response.items || []).map((it: any) => {
-          if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
-          if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+          if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it), onCofit: handleCofit }
+          if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it), onCofit: handleCofit }
           if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
           if (it.type === 'campaign') return { ...it, onClick: () => openDrawerCampaign(it) }
           return it
@@ -124,22 +196,24 @@ export default function useDiscoverViewModel() {
       } catch (err: any) {
         const message = err?.message || '加载失败，请稍后再试'
         setError(message)
-        Taro.showToast({ title: message, icon: 'none' })
       } finally {
         setLoading(false)
       }
     }
     initLoad()
-  }, [])
+  }, [handleCofit, openDrawerCampaign, openDrawerPoster, openDrawerProfile, openDrawerTodolist])
 
-  const handleRefresh = useCallback(async () => {
+  const refreshWall = useCallback(async (next?: { q?: string; scope?: typeof scope; date?: string }) => {
+    const nextQ = next?.q ?? q
+    const nextScope = next?.scope ?? scope
+    const nextDate = next?.date ?? date
     try {
       setRefreshing(true)
       setWallCursor(undefined)
-      const response = await fetchWallFeed(undefined, { q, scope, date })
+      const response = await fetchWallFeed(undefined, { q: nextQ, scope: nextScope, date: nextDate })
       const mapped = (response.items || []).map((it: any) => {
-        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
-        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it), onCofit: handleCofit }
+        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it), onCofit: handleCofit }
         if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
         if (it.type === 'campaign') return { ...it, onClick: () => openDrawerCampaign(it) }
         return it
@@ -151,11 +225,14 @@ export default function useDiscoverViewModel() {
     } catch (err: any) {
       const message = err?.message || '加载失败，请稍后再试'
       setError(message)
-      Taro.showToast({ title: message, icon: 'none' })
     } finally {
       setRefreshing(false)
     }
-  }, [q, scope, date])
+  }, [date, handleCofit, openDrawerCampaign, openDrawerPoster, openDrawerProfile, openDrawerTodolist, q, scope])
+
+  const handleRefresh = useCallback(async () => {
+    return refreshWall()
+  }, [refreshWall])
 
   const handleLoadMore = useCallback(async () => {
     if (wallLoadingMore || !wallHasMore || !wallCursor) return
@@ -163,8 +240,8 @@ export default function useDiscoverViewModel() {
       setWallLoadingMore(true)
       const response = await fetchWallFeed(wallCursor, { q, scope, date })
       const mapped = (response.items || []).map((it: any) => {
-        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
-        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
+        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it), onCofit: handleCofit }
+        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it), onCofit: handleCofit }
         if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
         if (it.type === 'campaign') return { ...it, onClick: () => openDrawerCampaign(it) }
         return it
@@ -175,11 +252,10 @@ export default function useDiscoverViewModel() {
     } catch (err: any) {
       const message = err?.message || '加载失败，请稍后再试'
       setError(message)
-      Taro.showToast({ title: message, icon: 'none' })
     } finally {
       setWallLoadingMore(false)
     }
-  }, [wallLoadingMore, wallHasMore, wallCursor, q, scope, date])
+  }, [wallLoadingMore, wallHasMore, wallCursor, q, scope, date, handleCofit, openDrawerCampaign, openDrawerPoster, openDrawerProfile, openDrawerTodolist])
 
   const handleChangeQuery = useCallback((value: string) => {
     setQ(value)
@@ -191,14 +267,14 @@ export default function useDiscoverViewModel() {
 
   const handleClearQuery = useCallback(() => {
     setQ('')
-    handleRefresh()
-  }, [handleRefresh])
+    refreshWall({ q: '' })
+  }, [refreshWall])
 
   const handleSelectScope = useCallback((s: 'topic' | 'todolist' | 'poster' | 'profile_summary' | 'campaign' | 'all') => {
     setScope(s)
     setWallCursor(undefined)
-    handleRefresh()
-  }, [handleRefresh])
+    refreshWall({ scope: s })
+  }, [refreshWall])
 
   const handleShiftDate = useCallback((delta: number) => {
     const d = new Date(date)
@@ -206,35 +282,16 @@ export default function useDiscoverViewModel() {
     const y = d.getFullYear()
     const m = String(d.getMonth() + 1).padStart(2, '0')
     const dd = String(d.getDate()).padStart(2, '0')
-    setDate(`${y}-${m}-${dd}`)
+    const nextDate = `${y}-${m}-${dd}`
+    setDate(nextDate)
     setWallCursor(undefined)
-    handleRefresh()
-  }, [date, handleRefresh])
+    refreshWall({ date: nextDate })
+  }, [date, refreshWall])
 
   const handlePickDate = useCallback(async (ds: string) => {
-    try {
-      setRefreshing(true)
-      setDate(ds)
-      setWallCursor(undefined)
-      const response = await fetchWallFeed(undefined, { q, scope, date: ds })
-      const mapped = (response.items || []).map((it: any) => {
-        if (it.type === 'poster') return { ...it, onClick: () => openDrawerPoster(it) }
-        if (it.type === 'todolist') return { ...it, onClick: () => openDrawerTodolist(it) }
-        if (it.type === 'profile_summary') return { ...it, onClick: () => openDrawerProfile(it) }
-        return it
-      })
-      setWallItems(mapped)
-      setWallCursor(response.next_cursor)
-      setWallHasMore(!!response.next_cursor)
-      Taro.pageScrollTo({ scrollTop: 0, duration: 200 })
-    } catch (err: any) {
-      const message = err?.message || '加载失败，请稍后再试'
-      setError(message)
-      Taro.showToast({ title: message, icon: 'none' })
-    } finally {
-      setRefreshing(false)
-    }
-  }, [q, scope])
+    setDate(ds)
+    return refreshWall({ date: ds })
+  }, [refreshWall])
 
   const handleTabChange = useCallback((tab: 'Following' | 'For you' | 'Favorites') => {
     setActiveTab(tab)

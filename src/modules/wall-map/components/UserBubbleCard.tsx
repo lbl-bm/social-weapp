@@ -1,13 +1,15 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import type { UserMapDetail } from '@/modules/wall-map/types'
+import CommentsPanel from '@/modules/discover/components/WaterfallDrawer/components/CommentsPanel'
 import './UserBubbleCard.scss'
 
 type Props = {
   data: UserMapDetail
+  onCofit?: (id: string) => void
 }
 
-export default function UserBubbleCard({ data }: Props) {
+export default function UserBubbleCard({ data, onCofit }: Props) {
   const images = data.gallery || []
 
   return (
@@ -57,15 +59,17 @@ export default function UserBubbleCard({ data }: Props) {
 
       {/* 底部互动区（预留） */}
       <View className="card-footer">
-        <View className="action-item">
+        <View className="action-item" onClick={() => onCofit?.(data.id)}>
           <View className="icon like" />
-          <Text className="count">12</Text>
+          <Text className="count">{data.cofit || 0}</Text>
         </View>
         <View className="action-item">
           <View className="icon comment" />
           <Text className="count">评论</Text>
         </View>
       </View>
+
+      <CommentsPanel targetId={data.id} />
     </View>
   )
 }

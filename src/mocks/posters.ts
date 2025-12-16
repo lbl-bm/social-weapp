@@ -1,5 +1,34 @@
 import type { PosterItem, PosterEditForm } from '@/modules/profile/types'
 
+type PosterCreatePayload = { title: string; mood: string; topic?: string; cover?: string; date: string }
+
+const posterStore: Record<string, PosterItem> = {}
+
+function ensureSeed(date: string) {
+  // 每天只补一次默认数据，避免覆盖用户创建的数据
+  const keyA = `poster-${date}-0`
+  if (posterStore[keyA]) return
+  posterStore[keyA] = {
+    id: keyA,
+    cover: '',
+    title: '阅读打卡',
+    mood: '平静',
+    topic: '兴趣话题',
+    stats: { likes: 10, comments: 5 },
+    date,
+  }
+  const keyB = `poster-${date}-1`
+  posterStore[keyB] = {
+    id: keyB,
+    cover: '',
+    title: '夜跑记录',
+    mood: '活力',
+    topic: '兴趣话题',
+    stats: { likes: 11, comments: 6 },
+    date,
+  }
+}
+
 function formatDate(d: Date): string {
   const y = d.getFullYear()
   const m = String(d.getMonth() + 1).padStart(2, '0')
@@ -16,54 +45,49 @@ export function mockFetchPostersRange(endDate: string, days: number): PosterItem
     d.setDate(d.getDate() - i)
     const ds = formatDate(d)
 
-    const count = 2 + (i % 2)
-
-    for (let j = 0; j < count; j++) {
-      const typeSeed = (i + j) % 2
-      const isPoster = typeSeed === 0
-
-      if (isPoster) {
-        arr.push(
-          {
-            id: `poster-${ds}-${j}`,
-            type: 'poster',
-            cover: '',
-            title: j % 2 === 0 ? '阅读打卡' : '夜跑记录',
-            mood: j % 2 === 0 ? '平静' : '活力',
-            topic: '兴趣话题',
-            stats: { likes: 10 + j, comments: 5 + j },
-            date: ds,
-          } as any
-        )
-      } else {
-        arr.push({
-          id: `todo-${ds}-${j}`,
-          type: 'todolist',
-          title: '今日待办',
-          mood: '专注',
-          date: ds,
-          items: [
-            { id: `i-${ds}-${j}-1`, text: '完成代码重构', cofit: 3 },
-            { id: `i-${ds}-${j}-2`, text: '阅读30分钟', cofit: 5 },
-          ],
-          cover: '',
-          topic: '',
-          stats: { likes: 0, comments: 0 },
-        } as any)
-      }
-    }
+    ensureSeed(ds)
   }
 
-  return arr
+  Object.values(posterStore).forEach((p) => {
+    if (p.date >= formatDate(new Date(new Date(endDate).getTime() - (days - 1) * 24 * 3600 * 1000)) && p.date <= endDate) {
+      arr.push(p)
+    }
+  })
+
+  return arr.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? 1 : -1))
+}
+
+export function mockCreatePoster(payload: PosterCreatePayload): PosterItem {
+  ensureSeed(payload.date)
+  const id = `local-poster-${Date.now()}`
+  const created: PosterItem = {
+    id,
+    cover: payload.cover,
+    title: payload.title,
+    mood: payload.mood,
+    topic: payload.topic,
+    stats: { likes: 0, comments: 0 },
+    date: payload.date,
+  }
+  posterStore[id] = created
+  return created
+}
+
+export function mockDeletePoster(id: string): void {
+  delete posterStore[id]
 }
 
 export function mockUpdatePoster(id: string, data: PosterEditForm): PosterItem {
-  return {
+  const prev = posterStore[id]
+  const next: PosterItem = {
     id,
     cover: data.cover,
     title: data.title,
     mood: data.mood,
     topic: data.topic,
-    date: new Date().toISOString().split('T')[0],
+    date: prev?.date || new Date().toISOString().split('T')[0],
+    stats: prev?.stats,
   }
+  posterStore[id] = next
+  return next
 }

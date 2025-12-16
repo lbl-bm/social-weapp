@@ -6,7 +6,6 @@ import DrawerContainer from '@/components/DrawerContainer'
 import UserBubbleCard from '../components/UserBubbleCard'
 import TopicBubbleCard from '../components/TopicBubbleCard'
 import WallMapBubbleLayer from './WallMapBubbleLayer'
-import MapBackdrop from './MapBackdrop'
 
 // 视图组件：二维格网地图与气泡渲染
 export default function WallMapView() {
@@ -25,9 +24,44 @@ export default function WallMapView() {
     openDrawer,
     closeDrawer,
     locationGranted,
+    locationError,
     requestLocationPermission,
     openSystemLocationSettings,
+    retryLocation,
+    handleCofit,
   } = useWallMapViewModel()
+
+  const locationOverlay = (() => {
+    if (locationGranted !== false) return null
+    if (locationError === 'unavailable') {
+      return {
+        title: '定位服务未开启',
+        desc: '请在系统设置中开启定位服务后重试，以便展示附近气泡。',
+        primaryText: '重试定位',
+        primaryAction: retryLocation,
+        secondaryText: '前往设置',
+        secondaryAction: openSystemLocationSettings,
+      }
+    }
+    if (locationError === 'failed') {
+      return {
+        title: '定位失败',
+        desc: '请检查网络与系统定位设置，或稍后重试。',
+        primaryText: '重试定位',
+        primaryAction: retryLocation,
+        secondaryText: '前往设置',
+        secondaryAction: openSystemLocationSettings,
+      }
+    }
+    return {
+      title: '需要定位权限',
+      desc: '心墙地图依赖实时定位以展示附近气泡，请授权定位后继续使用。',
+      primaryText: '立即授权',
+      primaryAction: requestLocationPermission,
+      secondaryText: '前往设置',
+      secondaryAction: openSystemLocationSettings,
+    }
+  })()
 
   return (
     <View className="wall-map-container">
@@ -48,7 +82,6 @@ export default function WallMapView() {
             if (drawerOpen) closeDrawer()
           }}
         >
-          <MapBackdrop width={contentSize.width} height={contentSize.height} />
           <View className="grid-layer" />
 
           <WallMapBubbleLayer
@@ -65,13 +98,13 @@ export default function WallMapView() {
 
         </MovableView>
       </MovableArea>
-      {locationGranted === false && (
+      {locationOverlay && (
         <View className="location-overlay">
-          <Text className="location-overlay-title">需要定位权限</Text>
-          <Text className="location-overlay-desc">心墙地图依赖实时定位以展示附近气泡，请授权定位后继续使用。</Text>
+          <Text className="location-overlay-title">{locationOverlay.title}</Text>
+          <Text className="location-overlay-desc">{locationOverlay.desc}</Text>
           <View className="location-overlay-actions">
-            <View className="location-btn secondary" onClick={openSystemLocationSettings}><Text>前往设置</Text></View>
-            <View className="location-btn" onClick={requestLocationPermission}><Text>立即授权</Text></View>
+            <View className="location-btn secondary" onClick={locationOverlay.secondaryAction}><Text>{locationOverlay.secondaryText}</Text></View>
+            <View className="location-btn" onClick={locationOverlay.primaryAction}><Text>{locationOverlay.primaryText}</Text></View>
           </View>
         </View>
       )}
@@ -83,10 +116,10 @@ export default function WallMapView() {
         onClose={closeDrawer}
       >
         {drawerData?.bubbleType === 'user' && (
-          <UserBubbleCard data={drawerData} />
+          <UserBubbleCard data={drawerData} onCofit={handleCofit} />
         )}
         {drawerData?.bubbleType === 'topic' && (
-          <TopicBubbleCard data={drawerData} />
+          <TopicBubbleCard data={drawerData} onCofit={handleCofit} />
         )}
       </DrawerContainer>
     </View>

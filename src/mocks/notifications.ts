@@ -1,7 +1,9 @@
 import type { NotificationItem } from '@/modules/notifications/types'
+import { mockGetNotificationStore } from './comments'
 
 export function mockFetchNotifications(): NotificationItem[] {
-  return [
+  const dynamic = mockGetNotificationStore()
+  const base: NotificationItem[] = [
     { id: 'n-1', user: 'starryskies23', timeText: '1d', type: 'follow', actionText: '开始关注了你', alt: false },
     { id: 'n-2', user: 'nebulonomad', timeText: '1d', type: 'like_post', actionText: '赞了你的墙纸', thumb: 'https://picsum.photos/96/96?random=11' },
     { id: 'n-3', user: 'emberecho', timeText: '2d', type: 'like_comment', actionText: '赞了你的评论', quoteText: '生日快乐！！！', alt: false },
@@ -10,4 +12,6 @@ export function mockFetchNotifications(): NotificationItem[] {
     { id: 'n-6', user: 'nebulonomad', timeText: '5d', type: 'share_post', actionText: '分享了一条你可能喜欢的内容', thumb: 'https://picsum.photos/96/96?random=13' },
     { id: 'n-7', user: 'lunavoyager', timeText: '5d', type: 'like_comment', actionText: '赞了你的评论', quoteText: '真的太可爱了！！！', alt: false },
   ]
+
+  return [...dynamic, ...base]
 }

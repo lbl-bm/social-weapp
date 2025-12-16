@@ -3,16 +3,18 @@
  */
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
+import CommentsPanel from './CommentsPanel'
 import '../styles/index.scss'
 
 type Props = {
+  id: string
   image?: string
   title?: string
   authorAvatar?: string
   authorName?: string
 }
 
-export default function PosterDetailCard({ image, title, authorAvatar, authorName }: Props) {
+export default function PosterDetailCard({ id, image, title, authorAvatar, authorName }: Props) {
   return (
     <>
       <View className="wd-cover">
@@ -31,6 +33,8 @@ export default function PosterDetailCard({ image, title, authorAvatar, authorNam
         )}
         {authorName && <Text className="wd-author-name">{authorName}</Text>}
       </View>
+
+      <CommentsPanel targetId={id} />
     </>
   )
 }

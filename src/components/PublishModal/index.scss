@@ -1,0 +1,266 @@
+@import '@/styles/design-tokens.scss';
+
+.publish-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-index-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.pm-content {
+  position: relative;
+  width: 85%;
+  max-width: 520px;
+  max-height: 80vh;
+  background: $color-bg;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-elevated;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+}
+
+// 头部
+.pm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-20 $space-20 $space-16 $space-20;
+  border-bottom: 1PX solid $color-border;
+  flex-shrink: 0;
+}
+
+.pm-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.pm-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: $color-text-secondary;
+}
+
+// 内容区
+.pm-body {
+  flex: 1;
+  padding: $space-20;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pm-field {
+  margin-bottom: $space-20;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.pm-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-12;
+}
+
+.pm-label {
+  display: block;
+  margin-bottom: $space-8;
+  font-size: 18px;
+  font-weight: 500;
+  color: $color-text;
+}
+
+// 输入框
+.pm-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 $space-12;
+  background: $color-bg-secondary;
+  border-radius: $radius-md;
+  font-size: 17px;
+  color: $color-text;
+  box-sizing: border-box;
+}
+
+// 文本域
+.pm-textarea-wrap {
+  position: relative;
+  background: $color-bg-secondary;
+  border-radius: $radius-md;
+  padding: $space-12;
+  overflow: hidden; // 避免原生层溢出
+}
+
+.pm-textarea {
+  width: 100%;
+  min-height: 120px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: $color-text;
+  background: transparent;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.pm-counter {
+  display: block;
+  text-align: right;
+  margin-top: $space-6;
+  font-size: 14px;
+  color: $color-text-tertiary;
+}
+
+// 选择器
+.pm-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-12 $space-14;
+  background: $color-bg-secondary;
+  border-radius: $radius-md;
+}
+
+.pm-picker-text {
+  font-size: 17px;
+  color: $color-text;
+}
+
+.pm-picker-arrow {
+  font-size: 14px;
+  color: $color-text-secondary;
+}
+
+// 芯片选择器
+.pm-chips {
+  display: flex;
+  gap: $space-10;
+  flex-wrap: wrap;
+}
+
+.pm-chip {
+  padding: $space-10 $space-16;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  font-size: 16px;
+  color: $color-text-secondary;
+  transition: all 0.2s;
+
+  &.active {
+    background: $color-primary;
+    color: #fff;
+  }
+}
+
+// 图片上传
+.pm-image-upload {
+  width: 100%;
+  height: 200px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-bg-secondary;
+}
+
+.pm-image-preview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pm-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-8;
+}
+
+.pm-icon {
+  font-size: 48px;
+  color: $color-text-tertiary;
+}
+
+.pm-hint {
+  font-size: 16px;
+  color: $color-text-tertiary;
+}
+
+.pm-location-text {
+  display: block;
+  margin-top: $space-8;
+  font-size: 14px;
+  color: $color-text-secondary;
+  padding: $space-8 $space-12;
+  background: $color-bg-secondary;
+  border-radius: $radius-sm;
+}
+
+// 底部按钮
+.pm-footer {
+  display: flex;
+  gap: $space-14;
+  padding: $space-16 $space-20 $space-20 $space-20;
+  border-top: 1PX solid $color-border;
+  flex-shrink: 0;
+}
+
+.pm-btn {
+  flex: 1;
+  height: 48px;
+  line-height: 48px;
+  border-radius: $radius-md;
+  font-size: 18px;
+  text-align: center;
+  border: none;
+  
+  // 重置button默认样式
+  &::after {
+    border: none;
+  }
+}
+
+.pm-btn-cancel {
+  background: $color-bg-secondary;
+  color: $color-text;
+}
+
+.pm-btn-submit {
+  background: $color-primary;
+  color: #fff;
+  
+  &[disabled] {
+    opacity: 0.6;
+  }
+}
+
+// 防御性处理：即便有 ghost switch 注入，也直接隐藏
+.publish-modal switch,
+.publish-modal .weui-switch {
+  display: none !important;
+}
+

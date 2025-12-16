@@ -50,7 +50,7 @@ export default function WaterfallList({ items, columns = 2, loadingMore, hasMore
           const ratio = res.height / res.width
           setImageRatios((prev) => ({ ...prev, [url]: ratio }))
         })
-        .catch(() => {})
+        .catch(() => undefined)
     })
   }, [items, imageRatios])
 

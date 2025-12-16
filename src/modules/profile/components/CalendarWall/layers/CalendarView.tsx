@@ -4,7 +4,7 @@
  */
 import React, { useState } from 'react'
 import { View, Text } from '@tarojs/components'
-import UnifiedEditModal from '@/components/UnifiedEditModal'
+import PublishModal from '@/components/PublishModal'
 import CalendarCell from '../components/CalendarCell'
 import type { CalendarWallViewModel } from '../types'
 import '../styles/index.scss'
@@ -31,6 +31,7 @@ export default function CalendarView({
   closeModal,
   openPublishModal,
   handleSubmit,
+  submitting,
 }: CalendarViewProps) {
   // 发布类型选择模态框
   const [typeSelectOpen, setTypeSelectOpen] = useState(false)
@@ -138,14 +139,13 @@ export default function CalendarView({
         </View>
       )}
 
-      {/* 统一编辑模态框 */}
-      <UnifiedEditModal
+      {/* 发布模态框 */}
+      <PublishModal
         open={modalOpen}
         type={modalType}
-        mode="create"
-        data={null}
         onClose={closeModal}
         onSubmit={handleSubmit}
+        submitting={submitting}
       />
     </View>
   )

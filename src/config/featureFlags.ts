@@ -1,6 +1,9 @@
 import Taro from '@tarojs/taro'
 import { NODE_ENV } from './env'
 
+const processEnv: any =
+  typeof globalThis === 'undefined' ? undefined : (globalThis as any).process?.env
+
 function parseBool(value: unknown): boolean | undefined {
   if (typeof value === 'boolean') return value
   if (typeof value !== 'string') return undefined
@@ -20,7 +23,7 @@ function readStorageFlag(key: string): boolean | undefined {
 }
 
 function readEnvFlag(key: string): boolean | undefined {
-  const v = (process.env as any)?.[key]
+  const v = processEnv?.[key]
   return parseBool(v)
 }
 

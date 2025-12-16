@@ -69,6 +69,7 @@ export async function mockFetchMapDetail(bubble: MapBubble): Promise<MapDetail> 
       timeText: '今天 14:30',
       locationText: '距您约 500m',
       distanceText: bubble.distanceText,
+      cofit: 3,
     }
   }
   return {
@@ -77,6 +78,7 @@ export async function mockFetchMapDetail(bubble: MapBubble): Promise<MapDetail> 
     topicName: bubble.topicName,
     description: '大家正在围绕该话题交流与发布墙纸，参与即可获得额外的活跃值奖励。',
     posters: bubble.posterCount,
+    cofit: 0,
     comments: Array.from({ length: 4 }).map((_, idx) => ({
       id: `${bubble.id}-c-${idx}`,
       nickname: `心友${idx + 1}`,

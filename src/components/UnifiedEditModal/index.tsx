@@ -233,12 +233,12 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
                     key={`posterMood-${focusTick}`}
                     className="uem-textarea"
                     fixed
-                    value={posterMood}
+                  value={posterMood}
                     maxlength={200}
-                    placeholder="分享你的心情..."
+                  placeholder="分享你的心情..."
                     onInput={(e) => setPosterMood((e as any)?.detail?.value ?? '')}
                     focus={focusKey === 'posterMood'}
-                  />
+                />
                   <Text className="uem-counter">{`${posterMood.length}/200`}</Text>
                 </View>
               </View>
@@ -300,12 +300,12 @@ export default function UnifiedEditModal({ open, type, mode, data, onClose, onSu
                     key={`moodText-${focusTick}`}
                     className="uem-textarea"
                     fixed
-                    value={moodText}
+                  value={moodText}
                     maxlength={200}
-                    placeholder="此刻的心情是..."
+                  placeholder="此刻的心情是..."
                     onInput={(e) => setMoodText((e as any)?.detail?.value ?? '')}
                     focus={focusKey === 'moodText'}
-                  />
+                />
                   <Text className="uem-counter">{`${moodText.length}/200`}</Text>
                 </View>
               </View>

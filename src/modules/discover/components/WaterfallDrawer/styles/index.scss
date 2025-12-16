@@ -238,3 +238,173 @@
     color: $color-primary;
   }
 }
+
+// Comments Panel
+.wd-comments {
+  margin-top: $space-16;
+}
+
+.wd-comments-content {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  padding-bottom: calc(92px + constant(safe-area-inset-bottom));
+}
+
+.wd-comments-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.wd-comments-sub {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.wd-comments-loading,
+.wd-comments-empty {
+  padding: $space-12 0;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.wd-comments-list {
+  margin-top: $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-12;
+}
+
+.wd-comment-item {
+  display: flex;
+  gap: $space-10;
+}
+
+.wd-comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  background-size: cover;
+  background-position: center;
+  flex: 0 0 auto;
+}
+
+.wd-comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.wd-comment-meta {
+  display: flex;
+  align-items: center;
+  gap: $space-8;
+}
+
+.wd-comment-name {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text;
+}
+
+.wd-comment-reply {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.wd-comment-content {
+  margin-top: $space-4;
+  font-size: $font-size-base;
+  color: $color-text;
+  line-height: 1.5;
+  display: block;
+  word-break: break-word;
+}
+
+.wd-comment-actions {
+  margin-top: $space-8;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-12;
+}
+
+.wd-comment-like,
+.wd-comment-reply-btn {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  padding: $space-4 $space-8;
+  border-radius: $radius-sm;
+  background: $color-bg-secondary;
+}
+
+.wd-comment-like.liked {
+  color: $color-primary;
+}
+
+.wd-comments-more {
+  padding: $space-8 0;
+  text-align: center;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.wd-replying {
+  margin-top: $space-12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-8 $space-12;
+  border-radius: $radius-md;
+  background: $color-bg-secondary;
+}
+
+.wd-replying-text {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.wd-replying-cancel {
+  font-size: $font-size-sm;
+  color: $color-primary;
+}
+
+.wd-comment-input {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  bottom: calc(12px + constant(safe-area-inset-bottom));
+  z-index: $z-index-modal + 1;
+  margin-top: $space-12;
+  display: flex;
+  align-items: center;
+  gap: $space-10;
+  padding: $space-10 $space-12;
+  background: $color-bg;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.04);
+  border-radius: $radius-lg;
+}
+
+.wd-comment-input-box {
+  flex: 1;
+  height: 40px;
+  padding: 0 $space-14;
+  border-radius: 999px;
+  background: $color-bg-secondary;
+  font-size: $font-size-base;
+}
+
+.wd-comment-send {
+  height: 40px;
+  padding: 0 $space-14;
+  border-radius: 999px;
+  background: $color-primary;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+}
+
+.wd-comment-send.disabled {
+  opacity: 0.6;
+}

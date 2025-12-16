@@ -36,7 +36,7 @@ export default function useSettingsViewModel() {
     updateSettings(payload).then(() => {
       Taro.showToast({ title: '设置已保存', icon: 'success' })
     }).catch(() => {
-      Taro.showToast({ title: '保存失败', icon: 'none' })
+      return undefined
     })
   }, [notifyLike, notifyComment, notifyFollow, privacyFriendsOnly, privacyAnonymous, locationEnabled])
 

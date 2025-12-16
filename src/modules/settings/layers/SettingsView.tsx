@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text, Image } from '@tarojs/components'
 import { SwitchItem } from '../components/SwitchItem'
+import Toggle from '@/components/common/Toggle'
 import './SettingsView.scss'
 
 type Props = {
@@ -68,9 +69,7 @@ export default function SettingsView({
         <View className="item item-stack">
           <View className="item-row">
             <Text className="label">开启定位权限</Text>
-            <View className={locationEnabled ? 'toggle on' : 'toggle'} onClick={handleToggleLocation}>
-              <View className="knob" />
-            </View>
+            <Toggle checked={locationEnabled} onChange={handleToggleLocation} />
           </View>
           <Text className="item-hint">定位用于展示附近的心墙地图气泡，可在系统设置 &gt; 权限中随时变更。</Text>
         </View>

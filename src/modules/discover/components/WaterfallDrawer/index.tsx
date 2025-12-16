@@ -37,6 +37,7 @@ export default function WaterfallDrawer({
     >
       {item?.type === 'poster' && (
         <PosterDetailCard 
+          id={item.id}
           image={item.image} 
           title={item.title} 
           authorAvatar={item.authorAvatar} 
@@ -45,6 +46,7 @@ export default function WaterfallDrawer({
       )}
       {item?.type === 'todolist' && (
         <TodolistDetailCard 
+          id={item.id}
           title={item.title} 
           items={item.items} 
           authorAvatar={item.authorAvatar} 

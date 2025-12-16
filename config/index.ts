@@ -22,6 +22,15 @@ export default defineConfig({
   },
   // 小程序端构建配置
   mini: {
+    // 增加模板递归层级，避免组件类型映射错误
+    // 默认值是 16，增加到 20 可以支持更深的组件嵌套
+    baseLevel: 20,
+    // 复制原生组件到 dist 目录
+    copy: {
+      patterns: [
+        { from: 'src/components/native-textarea/', to: 'dist/components/native-textarea/' }
+      ]
+    },
     webpackChain(chain) {
       // 修复 Webpack 5 在小程序中的运行时问题
       chain.optimization.runtimeChunk({

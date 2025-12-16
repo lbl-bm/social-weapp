@@ -115,5 +115,29 @@
     color: $color-text-secondary;
     line-height: 1.5;
   }
+
+  .topic-actions {
+    display: flex;
+    gap: $space-10;
+    padding-top: $space-12;
+    border-top: 1PX solid $color-border-light;
+    margin-top: $space-16;
+  }
+
+  .topic-action {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-6;
+    padding: 8px 12px;
+    border-radius: $radius-round;
+    background: $color-bg-secondary;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+
+    .count {
+      color: $color-text;
+      font-weight: $font-weight-medium;
+    }
+  }
 }
 

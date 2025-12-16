@@ -2,9 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchMapBubbles, fetchMapDetail, uploadUserLocation, reportViewport } from '../services/WallMapService'
 import type { MapBubble, MapDetail, ClusterItem, BubbleRenderItem } from '../types'
+import { useAppSelector } from '@/store/hooks'
+import { createCofit } from '@/modules/profile/services/TodolistService'
 
 // 视图模型：负责缩放、平移与数据加载
 export default function useWallMapViewModel() {
+  const isLoggedIn = useAppSelector((s) => s.user.isLoggedIn)
+
   // 视口尺寸（页面宽高）
   const [viewport, setViewport] = useState({ width: 375, height: 667 })
   // 缩放值
@@ -22,6 +26,7 @@ export default function useWallMapViewModel() {
   const [drawerData, setDrawerData] = useState<MapDetail | undefined>(undefined)
 
   const [locationGranted, setLocationGranted] = useState<boolean | null>(null)
+  const [locationError, setLocationError] = useState<'denied' | 'unavailable' | 'failed' | null>(null)
 
   // 初始化视口尺寸与地理中心
   useEffect(() => {
@@ -51,10 +56,19 @@ export default function useWallMapViewModel() {
       const res = await Taro.getLocation({ type: 'gcj02' })
       setCenter({ lat: res.latitude, lng: res.longitude })
       setLocationGranted(true)
+      setLocationError(null)
       try { await uploadUserLocation({ lat: res.latitude, lng: res.longitude }) } catch {}
-    } catch {
+    } catch (err: any) {
       setCenter(undefined)
       setLocationGranted(false)
+      const msg = String(err?.errMsg || err?.message || '')
+      if (msg.includes('auth deny') || msg.includes('authorize') || msg.includes('auth denied')) {
+        setLocationError('denied')
+      } else if (msg.includes('location') || msg.includes('GPS') || msg.includes('定位')) {
+        setLocationError('unavailable')
+      } else {
+        setLocationError('failed')
+      }
     }
   }, [])
 
@@ -67,9 +81,11 @@ export default function useWallMapViewModel() {
         resolveLocation()
       } else {
         setCenter(undefined)
+        setLocationError('denied')
       }
     } catch {
       setLocationGranted(false)
+      setLocationError('failed')
       setCenter(undefined)
     }
   }, [resolveLocation])
@@ -84,13 +100,45 @@ export default function useWallMapViewModel() {
       await resolveLocation()
     } catch {
       setLocationGranted(false)
+      setLocationError('denied')
       Taro.showToast({ title: '需要定位权限以使用心墙地图', icon: 'none' })
     }
+  }, [resolveLocation])
+
+  const retryLocation = useCallback(async () => {
+    await resolveLocation()
   }, [resolveLocation])
 
   const openSystemLocationSettings = useCallback(() => {
     Taro.openSetting()
   }, [])
+
+  const handleCofit = useCallback(async (id: string) => {
+    if (!id) return
+    if (!isLoggedIn) {
+      Taro.reLaunch({ url: '/pages/login/index' })
+      return
+    }
+
+    setDrawerData((prev) => {
+      if (!prev || prev.id !== id) return prev
+      return { ...prev, cofit: ((prev as any).cofit || 0) + 1 } as any
+    })
+
+    try {
+      const resp = await createCofit({ id })
+      setDrawerData((prev) => {
+        if (!prev || prev.id !== resp.id) return prev
+        return { ...prev, cofit: resp.count } as any
+      })
+      Taro.showToast({ title: '已合拍', icon: 'success' })
+    } catch {
+      setDrawerData((prev) => {
+        if (!prev || prev.id !== id) return prev
+        return { ...prev, cofit: Math.max(0, ((prev as any).cofit || 0) - 1) } as any
+      })
+    }
+  }, [isLoggedIn])
 
   const reload = useCallback(async () => {
     setLoading(true)
@@ -197,6 +245,7 @@ export default function useWallMapViewModel() {
 
   const closeDrawer = useCallback(() => {
     setDrawerOpen(false)
+    setDrawerData(undefined)
   }, [])
 
   return {
@@ -216,7 +265,10 @@ export default function useWallMapViewModel() {
     closeDrawer,
     reload,
     locationGranted,
+    locationError,
     requestLocationPermission,
     openSystemLocationSettings,
+    retryLocation,
+    handleCofit,
   }
 }

@@ -34,6 +34,7 @@ export type UserMapDetail = {
   timeText: string
   locationText: string
   distanceText: string
+  cofit?: number
 }
 
 export type TopicMapDetail = {
@@ -42,6 +43,7 @@ export type TopicMapDetail = {
   topicName: string
   description: string
   posters: number
+  cofit?: number
   comments: { id: string; nickname: string; text: string; timeText: string }[]
 }
 

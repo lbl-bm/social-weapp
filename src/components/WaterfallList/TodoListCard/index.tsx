@@ -33,7 +33,12 @@ export default function TodoListCard({ title, items = [], onCofit, authorAvatar,
           {authorName && <Text className="wf-author-name">{authorName}</Text>}
         </View>
         <View className="wf-author-actions">
-          <View className="wf-cofit-btn" onClick={() => onCofit?.(items[0]?.id || '')}>
+          <View className="wf-cofit-btn" onClick={(e) => {
+            try {
+              ;(e as any)?.stopPropagation?.()
+            } catch {}
+            onCofit?.(items[0]?.id || '')
+          }}>
             <Text className="wf-cofit-text">合拍</Text>
           </View>
           <Text className="wf-cofit-count">{totalCofit}</Text>

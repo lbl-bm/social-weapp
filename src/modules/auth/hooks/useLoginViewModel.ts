@@ -63,14 +63,6 @@ export default function useLoginViewModel() {
           }, 1500)
         } catch (error: any) {
           console.error('登录失败:', error)
-          
-          // 错误提示
-          const errorMsg = error?.message || '登录失败，请重试'
-          Taro.showToast({
-            title: errorMsg,
-            icon: 'none',
-            duration: 2000
-          })
         } finally {
           loadingRef.current = false
           setLoading(false)

@@ -2,17 +2,18 @@
 import { useCallback, useEffect, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchProfileMe, updateProfileMe } from '../services/ProfileService'
-import { fetchTodolist, createCofit, deleteTodolist, updateTodolist } from '../services/TodolistService'
-import { fetchPostersRange, deletePoster, updatePoster } from '../services/PosterService'
+import { fetchTodolist, createCofit, deleteTodolist, updateTodolist, createTodolist } from '../services/TodolistService'
+import { fetchPostersRange, deletePoster, updatePoster, createPoster } from '../services/PosterService'
+import { createMood, updateMood, deleteMood } from '../services/MoodService'
 import type { ProfileMe, TodoItem, PosterItem, MoodItem, PosterEditForm, TodoEditForm, MoodEditForm } from '../types'
 import type { ModalType, ModalMode } from '@/components/UnifiedEditModal'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { setUserInfo, updateUserInfo } from '@/store/slices/userSlice'
+import { updateUserInfo } from '@/store/slices/userSlice'
 
 export default function useProfileViewModel() {
   const [title] = useState('我的')
   const dispatch = useAppDispatch()
-  const userInfo = useAppSelector((s) => s.user.userInfo)
+  const userInfo = useAppSelector((state) => state.user.userInfo)
   const [profile, setProfile] = useState<ProfileMe | null>(null)
   const [loading, setLoading] = useState(false)
   const [date, setDate] = useState<string>(() => {
@@ -42,17 +43,15 @@ export default function useProfileViewModel() {
       .then((data) => {
         if (!mounted) return
         setProfile(data)
-        dispatch(
-          setUserInfo({
-            id: data.id,
-            nickname: data.nickname,
-            avatar: data.avatar,
-            city: data.city,
-            intro: data.intro,
-            interests: data.interests,
-            tags: data.tags,
-          } as any)
-        )
+        dispatch(updateUserInfo({
+          id: data.id,
+          nickname: data.nickname,
+          avatar: data.avatar,
+          city: data.city,
+          intro: data.intro,
+          interests: data.interests,
+          tags: data.tags,
+        }))
       })
       .finally(() => setLoading(false))
     return () => {
@@ -162,7 +161,7 @@ export default function useProfileViewModel() {
     setDrawerItem(null)
   }, [])
 
-  // Poster 管理功能
+  // ========== Poster 管理功能 ==========
   
   /**
    * 删除 Poster
@@ -253,8 +252,8 @@ export default function useProfileViewModel() {
         setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)))
         Taro.showToast({ title: '保存成功', icon: 'success' })
       } else if (editModalType === 'mood') {
-        // TODO: 实现心情动态更新 API
-        Taro.showToast({ title: '心情动态更新功能待实现', icon: 'none' })
+        const updated = await updateMood(editModalData.id, data as MoodEditForm)
+        Taro.showToast({ title: '保存成功', icon: 'success' })
       }
       closeEditModal()
     } catch (error: any) {
@@ -292,6 +291,68 @@ export default function useProfileViewModel() {
       setLoading(false)
     }
   }, [closeDrawer])
+
+  // ========== 发布功能（接入 CalendarWall） ==========
+
+  /**
+   * 统一发布处理函数
+   * 由 CalendarWall 调用，根据类型创建对应内容并更新视图
+   */
+  const handlePublish = useCallback(async (type: 'poster' | 'mood' | 'todo', payload: any) => {
+    setLoading(true)
+    try {
+      if (type === 'poster') {
+        // 创建墙纸
+        const newPoster = await createPoster({
+          title: payload.title || '',
+          mood: payload.mood || '',
+          topic: payload.topic,
+          cover: payload.cover,
+          date: date,
+        })
+        // 实时更新视图
+        setPosters((prev) => [newPoster, ...prev])
+        setPosterGroups((prev) => {
+          const targetGroup = prev.find((g) => g.date === date)
+          if (targetGroup) {
+            return prev.map((g) =>
+              g.date === date ? { ...g, items: [newPoster, ...g.items] } : g
+            )
+          } else {
+            return [{ date, items: [newPoster] }, ...prev]
+          }
+        })
+        Taro.showToast({ title: '发布成功', icon: 'success' })
+      } else if (type === 'mood') {
+        // 创建心情动态
+        const newMood = await createMood({
+          title: payload.title,
+          text: payload.text || '',
+          durationHours: payload.durationHours,
+          useLocation: payload.useLocation,
+          scope: payload.scope,
+          date: date,
+        })
+        Taro.showToast({ title: '发布成功', icon: 'success' })
+      } else if (type === 'todo') {
+        // 创建待办事项
+        const newTodo = await createTodolist({
+          text: payload.text || '',
+          route: payload.route,
+          date: date,
+        })
+        // 实时更新视图
+        setTodos((prev) => [newTodo, ...prev])
+        Taro.showToast({ title: '发布成功', icon: 'success' })
+      }
+    } catch (error: any) {
+      console.error('发布失败:', error)
+      Taro.showToast({ title: error.message || '发布失败', icon: 'none' })
+      throw error
+    } finally {
+      setLoading(false)
+    }
+  }, [date])
 
   const tags = profile?.tags || userInfo?.tags || []
   const interests = profile?.interests || userInfo?.interests || []
@@ -338,5 +399,7 @@ export default function useProfileViewModel() {
     editModalData,
     closeEditModal,
     submitEditModal,
+    // 发布功能
+    handlePublish,
   }
 }

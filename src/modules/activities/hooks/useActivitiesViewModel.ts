@@ -22,12 +22,6 @@ export default function useActivitiesViewModel() {
       setError(null)
 
       const response = await fetchActivities()
-      console.log('Activities data loaded:', {
-        hotSearches: response.hotSearches?.length || 0,
-        banners: response.banners?.length || 0,
-        hotTags: response.hotTags?.length || 0,
-        recommendedTopics: response.recommendedTopics?.length || 0,
-      })
       setHotSearches(response.hotSearches || [])
       setBanners(response.banners || [])
       setHotTags(response.hotTags || [])
@@ -35,7 +29,6 @@ export default function useActivitiesViewModel() {
     } catch (err: any) {
       const message = err?.message || '加载失败，请稍后再试'
       setError(message)
-      Taro.showToast({ title: message, icon: 'none' })
     } finally {
       setLoading(false)
       setRefreshing(false)

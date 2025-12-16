@@ -1,5 +1,6 @@
 // 消息提醒页的 ViewModel：负责页面状态、筛选与数据（使用本地mock）
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useDidShow } from '@tarojs/taro'
 import { fetchNotifications } from '../services/NotificationsService'
 import type { NotificationItem } from '../types'
 
@@ -17,11 +18,20 @@ export default function useNotificationsViewModel() {
 
   // 通知数据
   const [allItems, setAllItems] = useState<NotificationItem[]>([])
-  useEffect(() => {
-    let mounted = true
-    fetchNotifications().then((items) => { if (mounted) setAllItems(items) })
-    return () => { mounted = false }
+
+  const reload = useCallback(() => {
+    fetchNotifications().then((next) => {
+      setAllItems(next)
+    })
   }, [])
+
+  useEffect(() => {
+    reload()
+  }, [reload])
+
+  useDidShow(() => {
+    reload()
+  })
 
   // 根据chip筛选
   const items = useMemo(() => {

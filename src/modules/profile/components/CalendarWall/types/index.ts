@@ -19,6 +19,8 @@ export type CalendarWallProps = {
   loadItems: (date: string) => Promise<TodoItem[]>
   /** 日期选择回调 */
   onPickDate: (date: string) => void
+  /** 提交发布回调（由上层提供真正的发布逻辑） */
+  onPublish?: (type: 'poster' | 'mood' | 'todo', payload: any) => Promise<void>
 }
 
 /**
@@ -48,5 +50,7 @@ export type CalendarWallViewModel = {
   /** 打开发布模态框 */
   openPublishModal: (type: 'poster' | 'mood' | 'todo') => void
   /** 提交发布 */
-  handleSubmit: (payload: any) => void
+  handleSubmit: (payload: any) => Promise<void>
+  /** 提交中状态 */
+  submitting: boolean
 }

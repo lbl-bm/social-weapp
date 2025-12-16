@@ -1,0 +1,75 @@
+@import '@/styles/design-tokens.scss';
+
+.mood-list {
+  margin-top: $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+}
+
+.mood-card {
+  padding: $space-12;
+  border: 1PX solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.mood-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-12;
+  margin-bottom: $space-10;
+}
+
+.mood-meta {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.mood-title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.mood-date {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.mood-text {
+  font-size: $font-size-base;
+  color: $color-text;
+  line-height: 1.6;
+  display: block;
+}
+
+.mood-actions {
+  display: inline-flex;
+  gap: $space-8;
+  flex-shrink: 0;
+}
+
+.mood-action {
+  padding: 6px 12px;
+  border-radius: $radius-round;
+  background: $color-bg-secondary;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+}
+
+.mood-action.danger {
+  background: rgba(#ff4d4f, 0.1);
+  color: #ff4d4f;
+}
+
+.mood-list-empty {
+  margin-top: $space-12;
+  padding: $space-12;
+  text-align: center;
+  color: $color-text-secondary;
+  border: 1PX dashed $color-border;
+  border-radius: $radius-md;
+}

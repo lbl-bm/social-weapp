@@ -29,7 +29,12 @@ export default function PosterCard({ id, image, title, height = 280, loading = f
           {authorName && <Text className="wf-author-name">{authorName}</Text>}
         </View>
         <View className="wf-author-actions">
-          <View className="wf-cofit-btn" onClick={() => onCofit?.(id || '')}>
+          <View className="wf-cofit-btn" onClick={(e) => {
+            try {
+              ;(e as any)?.stopPropagation?.()
+            } catch {}
+            onCofit?.(id || '')
+          }}>
             <Text className="wf-cofit-text">合拍</Text>
           </View>
           <Text className="wf-cofit-count">{cofit}</Text>

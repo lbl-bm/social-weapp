@@ -14,7 +14,7 @@ import {
 } from '../services/CalendarService'
 
 export default function useCalendarWallViewModel(props: CalendarWallProps): CalendarWallViewModel {
-  const { currentDate } = props
+  const { currentDate, onPublish } = props
 
   // UI 状态
   const [expanded, setExpanded] = useState(false)
@@ -99,6 +99,7 @@ export default function useCalendarWallViewModel(props: CalendarWallProps): Cale
   // 发布模态框状态
   const [modalOpen, setModalOpen] = useState(false)
   const [modalType, setModalType] = useState<'poster' | 'mood' | 'todo'>('poster')
+  const [submitting, setSubmitting] = useState(false)
 
   const closeModal = useCallback(() => {
     setModalOpen(false)
@@ -109,11 +110,23 @@ export default function useCalendarWallViewModel(props: CalendarWallProps): Cale
     setModalOpen(true)
   }, [])
 
-  const handleSubmit = useCallback((payload: any) => {
-    // 发布内容：此处仅关闭模态框，实际发布由上层接入
+  const handleSubmit = useCallback(async (payload: any) => {
+    if (!onPublish) {
     console.log('发布数据:', modalType, payload)
     setModalOpen(false)
-  }, [modalType])
+      return
+    }
+    
+    setSubmitting(true)
+    try {
+      await onPublish(modalType, payload)
+      setModalOpen(false)
+    } catch (error) {
+      console.error('发布失败:', error)
+    } finally {
+      setSubmitting(false)
+    }
+  }, [modalType, onPublish])
 
   return {
     expanded,
@@ -128,5 +141,6 @@ export default function useCalendarWallViewModel(props: CalendarWallProps): Cale
     closeModal,
     openPublishModal,
     handleSubmit,
+    submitting,
   }
 }

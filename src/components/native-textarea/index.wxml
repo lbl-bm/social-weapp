@@ -1,0 +1,8 @@
+<textarea 
+  class="native-textarea-component"
+  value="{{value}}"
+  placeholder="{{placeholder}}"
+  maxlength="{{maxlength}}"
+  bindinput="onInput"
+/>
+
