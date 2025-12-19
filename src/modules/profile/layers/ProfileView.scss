@@ -397,3 +397,85 @@
   flex-wrap: wrap;
   gap: $space-6;
 }
+
+// 标签管理相关样式
+.profile-tags-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $space-12;
+  gap: $space-12;
+}
+
+.tag-manage-btn {
+  padding: $space-6 $space-12;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  color: #fff;
+  font-size: $font-size-sm;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity $transition-fast;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+// 标签管理模态框
+.tag-manager-modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tag-manager-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.tag-manager-content {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  background: $color-bg;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tag-manager-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-16;
+  border-bottom: 1px solid $color-border;
+}
+
+.tag-manager-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+.tag-manager-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-3xl;
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  &:active {
+    color: $color-text;
+  }
+}

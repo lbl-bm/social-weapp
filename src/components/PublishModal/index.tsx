@@ -17,9 +17,10 @@ type Props = {
   onClose: () => void
   onSubmit: (data: any) => void
   submitting?: boolean
+  initialData?: any // 用于编辑模式
 }
 
-export default function PublishModal({ open, type, onClose, onSubmit, submitting }: Props) {
+export default function PublishModal({ open, type, onClose, onSubmit, submitting, initialData }: Props) {
   // 墙纸表单
   const [posterTitle, setPosterTitle] = useState('')
   const [posterMood, setPosterMood] = useState('')
@@ -48,9 +49,30 @@ export default function PublishModal({ open, type, onClose, onSubmit, submitting
     { key: 'profile' as const, label: '个人空间' },
   ]
 
-  // 重置表单
+  // 初始化或重置表单
   useEffect(() => {
-    if (!open) {
+    if (open && initialData) {
+      // 编辑模式：加载初始数据
+      if (type === 'poster') {
+        setPosterTitle(initialData.title || '')
+        setPosterMood(initialData.mood || '')
+        setPosterTopic(initialData.topic || '')
+        setPosterImage(initialData.cover || '')
+      } else if (type === 'mood') {
+        setMoodTitle(initialData.title || '')
+        setMoodText(initialData.text || '')
+        setMoodScope(initialData.scope || 'profile')
+        setMoodUseLocation(initialData.useLocation || false)
+        if (initialData.durationHours) {
+          const idx = DURATION_HOURS_MAP.indexOf(initialData.durationHours)
+          setMoodDurationIdx(idx >= 0 ? idx : 1)
+        }
+      } else if (type === 'todo') {
+        setTodoText(initialData.text || '')
+        setTodoRoute(initialData.route || '')
+      }
+    } else if (!open) {
+      // 关闭时重置表单
       setPosterTitle('')
       setPosterMood('')
       setPosterTopic('')
@@ -66,7 +88,7 @@ export default function PublishModal({ open, type, onClose, onSubmit, submitting
       setTodoText('')
       setTodoRoute('')
     }
-  }, [open])
+  }, [open, initialData, type, DURATION_HOURS_MAP])
 
   // 选择图片
   const chooseImage = useCallback(() => {

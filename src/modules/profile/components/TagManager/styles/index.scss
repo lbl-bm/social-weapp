@@ -1,0 +1,166 @@
+@import '@/styles/design-tokens.scss';
+
+.tag-manager {
+  padding: $space-16;
+
+  .search-box {
+    margin-bottom: $space-16;
+
+    .search-input {
+      width: 100%;
+      padding: $space-12 $space-16;
+      background: $color-bg-secondary;
+      border-radius: $radius-lg;
+      font-size: $font-size-base;
+    }
+  }
+
+  .category-tabs {
+    display: flex;
+    gap: $space-8;
+    margin-bottom: $space-16;
+    white-space: nowrap;
+
+    .category-tab {
+      padding: $space-8 $space-16;
+      background: $color-bg-secondary;
+      border-radius: 20px;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      transition: $transition-base;
+
+      &.active {
+        background: $color-primary;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .my-tags-section,
+  .all-tags-section {
+    margin-bottom: $space-24;
+
+    .section-title {
+      display: block;
+      margin-bottom: $space-12;
+      font-size: $font-size-base;
+      font-weight: $font-weight-medium;
+      color: $color-text;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $space-12;
+
+      .tag-item {
+        display: flex;
+        align-items: center;
+        gap: $space-8;
+        padding: $space-8 $space-12;
+        background: $color-bg-secondary;
+        border-radius: 8px;
+        font-size: $font-size-sm;
+        transition: $transition-base;
+
+        .tag-name {
+          color: $color-text;
+        }
+
+        .tag-count {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+        }
+
+        .added-mark {
+          color: $color-success;
+          font-weight: $font-weight-bold;
+        }
+
+        &.added {
+          background: $color-bg-muted;
+          opacity: 0.6;
+        }
+
+        &.my-tag {
+          background: linear-gradient(135deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.02));
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          padding: $space-10 $space-14;
+
+          .tag-name {
+            font-weight: $font-weight-medium;
+            color: $color-text;
+          }
+
+          .tag-weight {
+            display: flex;
+            align-items: center;
+            gap: $space-6;
+            margin-left: $space-8;
+            padding-left: $space-8;
+            border-left: 1px solid rgba(0, 0, 0, 0.1);
+
+            .weight-btn {
+              width: 24px;
+              height: 24px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: rgba(255, 255, 255, 0.8);
+              border: 1px solid rgba(0, 0, 0, 0.1);
+              border-radius: 6px;
+              font-size: $font-size-sm;
+              font-weight: $font-weight-semibold;
+              color: $color-text;
+              cursor: pointer;
+              transition: all $transition-fast;
+
+              &:active {
+                background: rgba(255, 255, 255, 1);
+                transform: scale(0.95);
+              }
+            }
+
+            .weight-value {
+              min-width: 24px;
+              text-align: center;
+              font-weight: $font-weight-bold;
+              font-size: $font-size-base;
+              color: $color-primary;
+            }
+          }
+
+          .remove-btn {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 77, 79, 0.1);
+            border: 1px solid rgba(255, 77, 79, 0.2);
+            border-radius: 6px;
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+            color: #ff4d4f;
+            cursor: pointer;
+            margin-left: $space-8;
+            transition: all $transition-fast;
+
+            &:active {
+              background: rgba(255, 77, 79, 0.2);
+              transform: scale(0.95);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .loading-state,
+  .empty-state {
+    padding: $space-32;
+    text-align: center;
+    color: $color-text-tertiary;
+    font-size: $font-size-sm;
+  }
+}

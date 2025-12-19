@@ -201,3 +201,12 @@
   background: $color-bg-secondary;
   color: $color-text;
 }
+
+
+// 抽屉打开时的遮罩层
+.map-drawer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal-backdrop;
+  background: transparent;
+}

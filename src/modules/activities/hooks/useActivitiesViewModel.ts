@@ -48,21 +48,28 @@ export default function useActivitiesViewModel() {
   }, [])
 
   const handleHotSearchClick = useCallback((item: HotSearchItem) => {
-    Taro.navigateTo({ url: `/pages/search/index?keyword=${item.keyword}` })
+    Taro.navigateTo({ url: `/pages/search/index?keyword=${encodeURIComponent(item.keyword)}` })
   }, [])
 
   const handleBannerClick = useCallback((banner: Banner) => {
     if (banner.link) {
-      Taro.navigateTo({ url: banner.link })
+      // 如果是外部链接，使用webview打开
+      if (banner.link.startsWith('http')) {
+        Taro.navigateTo({ url: `/pages/webview/index?url=${encodeURIComponent(banner.link)}` })
+      } else {
+        Taro.navigateTo({ url: banner.link })
+      }
     }
   }, [])
 
   const handleTagClick = useCallback((tag: TagItem) => {
-    Taro.navigateTo({ url: `/pages/tag-detail/index?id=${tag.id}&name=${tag.name}` })
+    // 跳转到搜索页，使用标签名作为关键词
+    Taro.navigateTo({ url: `/pages/search/index?keyword=${encodeURIComponent(tag.name)}` })
   }, [])
 
   const handleTopicClick = useCallback((topic: Topic) => {
-    Taro.navigateTo({ url: `/pages/topic-detail/index?id=${topic.id}&name=${topic.name}` })
+    // 跳转到搜索页，使用话题名作为关键词
+    Taro.navigateTo({ url: `/pages/search/index?keyword=${encodeURIComponent(topic.name)}` })
   }, [])
 
   return {

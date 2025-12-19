@@ -1,7 +1,7 @@
 import type { NotificationItem } from '@/modules/notifications/types'
 import { mockGetNotificationStore } from './comments'
 
-export function mockFetchNotifications(): NotificationItem[] {
+export function mockFetchNotifications(params?: any): Promise<any> {
   const dynamic = mockGetNotificationStore()
   const base: NotificationItem[] = [
     { id: 'n-1', user: 'starryskies23', timeText: '1d', type: 'follow', actionText: '开始关注了你', alt: false },
@@ -13,5 +13,19 @@ export function mockFetchNotifications(): NotificationItem[] {
     { id: 'n-7', user: 'lunavoyager', timeText: '5d', type: 'like_comment', actionText: '赞了你的评论', quoteText: '真的太可爱了！！！', alt: false },
   ]
 
-  return [...dynamic, ...base]
+  const items = [...dynamic, ...base]
+  return Promise.resolve({
+    items,
+    hasMore: false,
+    total: items.length,
+  })
+}
+
+export function mockMarkNotificationsRead(params: any): Promise<void> {
+  return Promise.resolve()
+}
+
+export function mockGetUnreadCount(): Promise<number> {
+  const items = mockGetNotificationStore()
+  return Promise.resolve(items.length)
 }

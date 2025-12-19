@@ -65,6 +65,15 @@ export default function WallMapView() {
 
   return (
     <View className="wall-map-container">
+      {/* 抽屉打开时的遮罩层 */}
+      {drawerOpen && (
+        <View 
+          className="map-drawer-mask" 
+          onClick={closeDrawer}
+          catchMove
+        />
+      )}
+      
       {/* MovableArea 提供可平移缩放的区域 */}
       <MovableArea className="map-area" style={{ width: `${viewport.width}px`, height: `${viewport.height - 100}px` }}>
         <MovableView
@@ -78,9 +87,7 @@ export default function WallMapView() {
           onScale={(e) => handleScale((e.detail as any).scale)}
           style={{ width: `${contentSize.width}px`, height: `${contentSize.height}px` }}
           disabled={drawerOpen}
-          onClick={() => {
-            if (drawerOpen) closeDrawer()
-          }}
+          catchMove={drawerOpen}
         >
           <View className="grid-layer" />
 

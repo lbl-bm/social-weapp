@@ -6,7 +6,6 @@ import { fetchTodolist, createCofit, deleteTodolist, updateTodolist, createTodol
 import { fetchPostersRange, deletePoster, updatePoster, createPoster } from '../services/PosterService'
 import { createMood, updateMood, deleteMood } from '../services/MoodService'
 import type { ProfileMe, TodoItem, PosterItem, MoodItem, PosterEditForm, TodoEditForm, MoodEditForm } from '../types'
-import type { ModalType, ModalMode } from '@/components/UnifiedEditModal'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { updateUserInfo } from '@/store/slices/userSlice'
 
@@ -29,12 +28,15 @@ export default function useProfileViewModel() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerState, setDrawerState] = useState<'half' | 'full'>('half')
   const [drawerItem, setDrawerItem] = useState<any>(null)
+  
+  // 标签管理
+  const [tagManagerOpen, setTagManagerOpen] = useState(false)
 
   // 编辑模态框状态
   const [editModalOpen, setEditModalOpen] = useState(false)
-  const [editModalType, setEditModalType] = useState<ModalType>('poster')
-  const [editModalMode, setEditModalMode] = useState<ModalMode>('create')
+  const [editModalType, setEditModalType] = useState<'poster' | 'mood' | 'todo'>('poster')
   const [editModalData, setEditModalData] = useState<PosterItem | TodoItem | MoodItem | null>(null)
+  const [editSubmitting, setEditSubmitting] = useState(false)
 
   useEffect(() => {
     let mounted = true
@@ -203,7 +205,6 @@ export default function useProfileViewModel() {
    */
   const handleEditPoster = useCallback((poster: PosterItem) => {
     setEditModalType('poster')
-    setEditModalMode('edit')
     setEditModalData(poster)
     setEditModalOpen(true)
     closeDrawer()
@@ -214,7 +215,6 @@ export default function useProfileViewModel() {
    */
   const handleEditTodo = useCallback((todo: TodoItem) => {
     setEditModalType('todo')
-    setEditModalMode('edit')
     setEditModalData(todo)
     setEditModalOpen(true)
     closeDrawer()
@@ -234,7 +234,7 @@ export default function useProfileViewModel() {
   const submitEditModal = useCallback(async (data: any) => {
     if (!editModalData) return
 
-    setLoading(true)
+    setEditSubmitting(true)
     try {
       if (editModalType === 'poster') {
         const updated = await updatePoster(editModalData.id, data as PosterEditForm)
@@ -257,9 +257,11 @@ export default function useProfileViewModel() {
       }
       closeEditModal()
     } catch (error: any) {
+      console.error('编辑失败:', error)
       Taro.showToast({ title: error.message || '保存失败', icon: 'none' })
+      throw error
     } finally {
-      setLoading(false)
+      setEditSubmitting(false)
     }
   }, [editModalType, editModalData, closeEditModal])
 
@@ -357,6 +359,27 @@ export default function useProfileViewModel() {
   const tags = profile?.tags || userInfo?.tags || []
   const interests = profile?.interests || userInfo?.interests || []
 
+  // 打开标签管理
+  const handleOpenTagManager = useCallback(() => {
+    setTagManagerOpen(true)
+  }, [])
+
+  // 关闭标签管理
+  const handleCloseTagManager = useCallback(() => {
+    setTagManagerOpen(false)
+  }, [])
+
+  // 更新标签
+  const handleUpdateTags = useCallback(async (newTags: any[]) => {
+    try {
+      const updated = await updateProfileMe({ tags: newTags })
+      setProfile(updated)
+      dispatch(updateUserInfo({ tags: newTags }))
+    } catch (error) {
+      console.error('Failed to update tags:', error)
+    }
+  }, [dispatch])
+
     return {
     title,
     loading,
@@ -366,6 +389,11 @@ export default function useProfileViewModel() {
     intro: profile?.intro || userInfo?.intro || '',
     tags,
     interests,
+    profile,
+    tagManagerOpen,
+    handleOpenTagManager,
+    handleCloseTagManager,
+    handleUpdateTags,
     date,
     todos,
     posters,
@@ -395,10 +423,10 @@ export default function useProfileViewModel() {
     // 编辑模态框
     editModalOpen,
     editModalType,
-    editModalMode,
     editModalData,
     closeEditModal,
     submitEditModal,
+    editSubmitting,
     // 发布功能
     handlePublish,
   }

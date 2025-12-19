@@ -8,6 +8,7 @@ export default defineAppConfig({
     'pages/notifications/index',
     'pages/profile/index',
     'pages/settings/index',
+    'pages/search/index',
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -21,4 +22,6 @@ export default defineAppConfig({
     },
   },
   requiredPrivateInfos: ['getLocation'],
+  // 启用按需注入，优化启动性能
+  lazyCodeLoading: 'requiredComponents',
 })

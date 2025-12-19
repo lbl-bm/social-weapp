@@ -31,14 +31,33 @@ export default defineConfig({
         { from: 'src/components/native-textarea/', to: 'dist/components/native-textarea/' }
       ]
     },
+    // 配置需要编译的 npm 包（确保所有依赖都被转译为 ES5）
+    esnextModules: ['@reduxjs/toolkit', 'react-redux'],
     webpackChain(chain) {
       // 修复 Webpack 5 在小程序中的运行时问题
       chain.optimization.runtimeChunk({
         name: 'runtime'
       })
+      
+      // 修改 babel-loader 规则，确保处理 node_modules 中的 ES6+ 代码
+      chain.module
+        .rule('script')
+        .test(/\.(js|jsx|ts|tsx)$/)
+        .exclude
+          .clear()
+          .add(/node_modules[\\/](?!(@reduxjs[\\/]toolkit|react-redux))/)
+          .end()
+      
       chain.merge({
         output: {
-          globalObject: 'wx'
+          globalObject: 'wx',
+          // 配置输出环境为 ES5
+          environment: {
+            arrowFunction: false,
+            const: false,
+            destructuring: false,
+            forOf: false,
+          }
         }
       })
       // 确保路径别名正确解析

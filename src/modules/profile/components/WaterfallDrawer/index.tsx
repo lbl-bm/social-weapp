@@ -55,24 +55,29 @@ export default function WaterfallDrawer({
           />
           {/* 操作按钮 */}
           <View className="drawer-actions">
-            {onEditPoster && (
+            {onEditPoster && item.id && (
               <View 
                 className="action-btn edit" 
-                onClick={() => onEditPoster({ 
-                  id: item.id || '', 
-                  cover: item.image, 
-                  title: item.title, 
-                  mood: item.title,
-                  date: '' 
-                })}
+                onClick={() => {
+                  // 传递完整的poster数据
+                  const posterData: PosterItem = {
+                    id: item.id,
+                    cover: item.image,
+                    title: item.title || '',
+                    mood: item.title || '',
+                    date: '',
+                    topic: (item as any).topic || undefined,
+                  }
+                  onEditPoster(posterData)
+                }}
               >
                 <Text>编辑</Text>
               </View>
             )}
-            {onDeletePoster && (
+            {onDeletePoster && item.id && (
               <View 
                 className="action-btn delete" 
-                onClick={() => onDeletePoster(item.id || '')}
+                onClick={() => onDeletePoster(item.id)}
               >
                 <Text>删除</Text>
               </View>
@@ -92,21 +97,25 @@ export default function WaterfallDrawer({
             {onEditTodo && item.items && item.items.length > 0 && (
               <View 
                 className="action-btn edit" 
-                onClick={() => onEditTodo({
+                onClick={() => {
+                  // 传递第一个todo的数据
+                  const todoData: TodoItem = {
                     id: item.items![0].id,
                     text: item.items![0].text || '',
-                    route: item.items![0].route,
-                    date: '', // 需要外部传入或不使用
-                    mood: '' // 
-                })}
+                    route: item.items![0].route || '',
+                    date: item.items![0].date || '',
+                    mood: item.items![0].mood || '',
+                  }
+                  onEditTodo(todoData)
+                }}
               >
                 <Text>编辑</Text>
               </View>
             )}
-            {onDeleteTodo && (
+            {onDeleteTodo && item.items && item.items.length > 0 && (
               <View 
                 className="action-btn delete" 
-                onClick={() => onDeleteTodo(item.id || '')}
+                onClick={() => onDeleteTodo(item.items![0].id)}
               >
                 <Text>删除</Text>
               </View>

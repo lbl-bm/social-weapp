@@ -1,0 +1,112 @@
+@import '@/styles/design-tokens.scss';
+
+.profile-completion {
+  padding: $space-16;
+  background: $color-bg-secondary;
+  border-radius: $radius-lg;
+  margin-bottom: $space-16;
+
+  .completion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $space-12;
+
+    .completion-info {
+      flex: 1;
+
+      .completion-label {
+        display: block;
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-bottom: $space-4;
+      }
+
+      .completion-level {
+        display: flex;
+        align-items: baseline;
+        gap: $space-8;
+
+        .level-text {
+          font-size: $font-size-lg;
+          font-weight: $font-weight-bold;
+        }
+
+        .completion-value {
+          font-size: $font-size-base;
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+
+    .completion-actions {
+      display: flex;
+      gap: $space-8;
+
+      .action-btn {
+        padding: $space-6 $space-12;
+        background: $color-bg;
+        border-radius: 24px;
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        transition: $transition-base;
+
+        &:active {
+          opacity: 0.7;
+        }
+
+        &.primary {
+          background: $color-primary;
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  .completion-bar {
+    height: 8px;
+    background: $color-bg-muted;
+    border-radius: $radius-round;
+    overflow: hidden;
+    margin-bottom: $space-8;
+
+    .completion-progress {
+      height: 100%;
+      border-radius: $radius-round;
+      transition: width 0.3s ease;
+    }
+  }
+
+  .completion-desc {
+    display: block;
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-bottom: $space-12;
+  }
+
+  .quick-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: $space-8;
+      padding: $space-8;
+      background: $color-bg;
+      border-radius: 24px;
+
+      .suggestion-icon {
+        font-size: $font-size-base;
+      }
+
+      .suggestion-text {
+        flex: 1;
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        line-height: 1.4;
+      }
+    }
+  }
+}

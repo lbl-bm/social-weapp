@@ -4,8 +4,9 @@ import { View, Text, Image } from '@tarojs/components'
 import CalendarWall from '../components/CalendarWall'
 import WaterfallList, { type WaterfallItem } from '@/components/WaterfallList'
 import WaterfallDrawer from '../components/WaterfallDrawer'
-import UnifiedEditModal, { type ModalType, type ModalMode } from '@/components/UnifiedEditModal'
-import type { TodoItem, PosterItem, MoodItem, PosterEditForm, TodoEditForm, MoodEditForm } from '../types'
+import PublishModal from '@/components/PublishModal'
+import TagManager from '../components/TagManager'
+import type { TodoItem, PosterItem, MoodItem, PosterEditForm, TodoEditForm, MoodEditForm, TagWithWeight } from '../types'
 import '@/components/WaterfallList/index.scss'
 import './ProfileView.scss'
 
@@ -44,13 +45,18 @@ type Props = {
   handleEditTodo: (todo: TodoItem) => void
   // 编辑模态框
   editModalOpen: boolean
-  editModalType: ModalType
-  editModalMode: ModalMode
+  editModalType: 'poster' | 'mood' | 'todo'
   editModalData: PosterItem | TodoItem | MoodItem | null
   closeEditModal: () => void
-  submitEditModal: (data: any) => void
+  submitEditModal: (data: any) => Promise<void>
+  editSubmitting: boolean
   // 发布功能
   handlePublish: (type: 'poster' | 'mood' | 'todo', payload: any) => Promise<void>
+  // 标签管理
+  tagManagerOpen: boolean
+  handleOpenTagManager: () => void
+  handleCloseTagManager: () => void
+  handleUpdateTags: (tags: TagWithWeight[]) => void
 }
 
 export default function ProfileView({ 
@@ -81,12 +87,17 @@ export default function ProfileView({
   // 编辑模态框
   editModalOpen,
   editModalType,
-  editModalMode,
   editModalData,
   closeEditModal,
   submitEditModal,
+  editSubmitting,
   // 发布功能
   handlePublish,
+  // 标签管理
+  tagManagerOpen,
+  handleOpenTagManager,
+  handleCloseTagManager,
+  handleUpdateTags,
 }: Props) {
   const dm = ['今天天气不错，记录一下心情', '跑步5公里，坚持就是胜利', '看展览，收集灵感', '读书30分钟，保持专注', '摄影练习，光影观察']
   const dmOffsets = React.useMemo(() => dm.map((_, i) => (i % 3) * 40 + ((i * 37) % 80)), [dm])
@@ -101,13 +112,18 @@ export default function ProfileView({
             {!!intro && <Text className="ph-intro">{intro}</Text>}
           </View>
         </View>
-        <View className="profile-tags">
-          {(tags.length ? tags : interests.map((s) => ({ id: s, weight: 1 }))).slice(0, 8).map((t: any, i: number) => (
-            <View key={`${t.id}-${i}`} className="tag">
-              <Text>{t.id}</Text>
-              {!!t.weight && <Text className="tag-weight">×{t.weight}</Text>}
-            </View>
-          ))}
+        <View className="profile-tags-section">
+          <View className="profile-tags">
+            {(tags.length ? tags : interests.map((s) => ({ id: s, weight: 1 }))).slice(0, 8).map((t: any, i: number) => (
+              <View key={`${t.id}-${i}`} className="tag">
+                <Text>{t.id}</Text>
+                {!!t.weight && <Text className="tag-weight">×{t.weight}</Text>}
+              </View>
+            ))}
+          </View>
+          <View className="tag-manage-btn" onClick={handleOpenTagManager}>
+            <Text>管理标签</Text>
+          </View>
         </View>
       </View>
 
@@ -169,15 +185,34 @@ export default function ProfileView({
         onDeleteTodo={handleDeleteTodo}
       />
 
-      {/* 统一编辑模态框 */}
-      <UnifiedEditModal
+      {/* 编辑模态框 - 使用PublishModal */}
+      <PublishModal
         open={editModalOpen}
         type={editModalType}
-        mode={editModalMode}
-        data={editModalData}
         onClose={closeEditModal}
         onSubmit={submitEditModal}
+        submitting={editSubmitting}
+        initialData={editModalData}
       />
+
+      {/* 标签管理模态框 */}
+      {tagManagerOpen && (
+        <View className="tag-manager-modal" catchMove>
+          <View className="tag-manager-mask" onClick={handleCloseTagManager} />
+          <View className="tag-manager-content">
+            <View className="tag-manager-header">
+              <Text className="tag-manager-title">管理标签</Text>
+              <View className="tag-manager-close" onClick={handleCloseTagManager}>
+                <Text>×</Text>
+              </View>
+            </View>
+            <TagManager 
+              userTags={tags as TagWithWeight[]} 
+              onUpdate={handleUpdateTags} 
+            />
+          </View>
+        </View>
+      )}
 
       <View className="todolist-list"></View>
 

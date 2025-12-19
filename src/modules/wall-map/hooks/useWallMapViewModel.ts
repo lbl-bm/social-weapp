@@ -141,15 +141,46 @@ export default function useWallMapViewModel() {
   }, [isLoggedIn])
 
   const reload = useCallback(async () => {
+    // 如果没有定位权限，不加载气泡数据
+    if (locationGranted === false) {
+      setBubbles([])
+      return
+    }
+
     setLoading(true)
     try {
-      try { await reportViewport({ width: viewport.width, height: viewport.height, zoom, center }) } catch {}
-      const data = await fetchMapBubbles({ width: viewport.width, height: viewport.height, zoom, center })
+      // 上报视口信息（用于后端分析）
+      try { 
+        await reportViewport({ 
+          width: viewport.width, 
+          height: viewport.height, 
+          zoom, 
+          center 
+        }) 
+      } catch (error) {
+        // 上报失败不影响主流程
+        console.warn('Failed to report viewport:', error)
+      }
+
+      // 获取气泡数据
+      const data = await fetchMapBubbles({ 
+        width: viewport.width, 
+        height: viewport.height, 
+        zoom, 
+        center 
+      })
+      
       setBubbles(data)
+    } catch (error) {
+      console.error('Failed to load map bubbles:', error)
+      Taro.showToast({ 
+        title: '加载气泡失败', 
+        icon: 'none' 
+      })
     } finally {
       setLoading(false)
     }
-  }, [viewport.width, viewport.height, zoom, center])
+  }, [viewport.width, viewport.height, zoom, center, locationGranted])
 
   useEffect(() => {
     reload()
@@ -237,10 +268,35 @@ export default function useWallMapViewModel() {
   }, [zoom])
 
   const openDrawer = useCallback(async (item: MapBubble) => {
-    setDrawerOpen(true)
-    setDrawerState('half')
-    const detail = await fetchMapDetail(item)
-    setDrawerData(detail)
+    // 先设置状态，避免事件冒泡问题
+    setTimeout(() => {
+      setDrawerOpen(true)
+      setDrawerState('half')
+    }, 0)
+    
+    // 先显示基础信息
+    setDrawerData({
+      id: item.id,
+      bubbleType: (item as any).type || 'user',
+      title: (item as any).nickname || (item as any).name || '加载中...',
+      subtitle: '',
+      distance: (item as any).distance,
+      stats: {},
+      actions: [],
+    } as MapDetail)
+
+    try {
+      // 异步加载详细信息
+      const detail = await fetchMapDetail(item)
+      setDrawerData(detail)
+    } catch (error) {
+      console.error('Failed to load map detail:', error)
+      Taro.showToast({ 
+        title: '加载详情失败', 
+        icon: 'none' 
+      })
+      // 保留基础信息，不关闭抽屉
+    }
   }, [])
 
   const closeDrawer = useCallback(() => {

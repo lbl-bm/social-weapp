@@ -4,11 +4,31 @@ import type { NotificationItem } from '../types'
 
 type Props = {
   item: NotificationItem
+  editMode?: boolean
+  selected?: boolean
+  onToggleSelect?: () => void
+  onClick?: () => void
 }
 
-export const NotificationCard: React.FC<Props> = ({ item }) => {
+export default function NotificationCard({ item, editMode, selected, onToggleSelect, onClick }: Props) {
   return (
-    <View className="item">
+    <View 
+      className={`item ${selected ? 'selected' : ''}`}
+      onClick={onClick}
+    >
+      {editMode && (
+        <View 
+          className="checkbox-wrapper"
+          onClick={(e) => {
+            e.stopPropagation()
+            onToggleSelect?.()
+          }}
+        >
+          <View className={`checkbox ${selected ? 'checked' : ''}`}>
+            {selected && <Text>✓</Text>}
+          </View>
+        </View>
+      )}
       {!!item.alt && <View className="dot alt" />}
       {!item.alt && <View className="dot" />}
       {item.avatar ? <Image className={item.alt ? 'avatar alt' : 'avatar'} src={item.avatar} mode="aspectFill" /> : <View className={item.alt ? 'avatar alt' : 'avatar'} />}
