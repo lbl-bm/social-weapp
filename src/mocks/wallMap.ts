@@ -1,3 +1,4 @@
+import { entries } from '@/modules/journal/entries'
 import type { BackdropBlock, MapBubble, MapDetail, UploadedLocation } from '@/modules/wall-map/types'
 
 type DelayOptions = { min?: number; max?: number }
@@ -16,75 +17,34 @@ export async function mockFetchMapBubbles(params: {
   zoom: number
   center?: UploadedLocation
 }): Promise<MapBubble[]> {
-  const { width, height, zoom } = params
-  await delay({ min: 180, max: 320 })
-
-  const mapW = width * 3
-  const mapH = height * 3
-  const rand = (min: number, max: number) => Math.random() * (max - min) + min
-  const jitter = () => rand(-12, 12)
-  const items: MapBubble[] = []
-  for (let i = 0; i < 28; i++) {
-    const x = rand(0, mapW) + jitter()
-    const y = rand(0, mapH) + jitter()
-    if (i % 2 === 0) {
-      items.push({
-        id: `u-${zoom}-${i}`,
-        type: 'user',
-        x,
-        y,
-        nickname: `用户${i}`,
-        mood: ['今天心情不错', '想分享个故事', '散步遇见了好风景'][i % 3],
-        distanceText: `${Math.floor(rand(200, 1500))}m`,
-      })
-    } else {
-      items.push({
-        id: `t-${zoom}-${i}`,
-        type: 'topic',
-        x,
-        y,
-        topicName: `话题${i}`,
-        activeCount: Math.floor(rand(10, 260)),
-        posterCount: Math.floor(rand(5, 80)),
-      })
-    }
-  }
-  return items
+  const { width, height } = params
+  await delay(140)
+  const positions = [[0.12, 0.15], [0.50, 0.34], [0.15, 0.55]]
+  const spots: MapBubble[] = entries.map((entry, index) => ({
+    id: entry.id, type: 'user',
+    x: Math.round(width * positions[index][0]), y: Math.round(height * positions[index][1]),
+    nickname: entry.author, mood: entry.title, distanceText: entry.place,
+  }))
+  return [...spots, {
+    id: 'weekend-route', type: 'topic', x: Math.round(width * 0.94), y: Math.round(height * 0.5),
+    topicName: '周末散步路线', activeCount: 3, posterCount: entries.length,
+  }]
 }
 
 export async function mockFetchMapDetail(bubble: MapBubble): Promise<MapDetail> {
-  await delay()
+  await delay(120)
   if (bubble.type === 'user') {
+    const entry = entries.find((item) => item.id === bubble.id) || entries[0]
     return {
-      id: bubble.id,
-      bubbleType: 'user',
-      nickname: bubble.nickname,
-      avatar: '',
-      moodText: bubble.mood,
-      content: '分享了今天的心情与附近的活动，欢迎互动，点击关注即可共同维护这面心墙。',
-      gallery: [
-        'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800',
-        'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800',
-      ],
-      timeText: '今天 14:30',
-      locationText: '距您约 500m',
-      distanceText: bubble.distanceText,
-      cofit: 3,
+      id: bubble.id, bubbleType: 'user', nickname: entry.author, moodText: entry.title,
+      content: entry.body[0], gallery: [entry.image], timeText: entry.time,
+      locationText: entry.place, distanceText: '街区手记', cofit: 3,
     }
   }
   return {
-    id: bubble.id,
-    bubbleType: 'topic',
-    topicName: bubble.topicName,
-    description: '大家正在围绕该话题交流与发布墙纸，参与即可获得额外的活跃值奖励。',
-    posters: bubble.posterCount,
-    cofit: 0,
-    comments: Array.from({ length: 4 }).map((_, idx) => ({
-      id: `${bubble.id}-c-${idx}`,
-      nickname: `心友${idx + 1}`,
-      text: ['好喜欢这个话题！', '已经打卡，欢迎一起互动', '分享了一些照片，快来围观'][idx % 3],
-      timeText: `${idx + 1}小时前`,
-    })),
+    id: bubble.id, bubbleType: 'topic', topicName: bubble.topicName,
+    description: '从南岸步道沿河走到青禾巷，在木棉书屋歇脚。', posters: entries.length, cofit: 0,
+    comments: entries.map((entry) => ({ id: entry.id, nickname: entry.author, text: entry.conversation, timeText: entry.time })),
   }
 }
 

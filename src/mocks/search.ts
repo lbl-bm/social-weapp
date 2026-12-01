@@ -1,3 +1,6 @@
+import river from '@/assets/journal/river.jpg'
+import lane from '@/assets/journal/lane.jpg'
+import desk from '@/assets/journal/desk.jpg'
 /**
  * 搜索Mock数据
  */
@@ -22,18 +25,18 @@ export function mockSearchContent(keyword: string): Promise<WaterfallItem[]> {
           {
             id: 's-p-1',
             type: 'poster',
-            image: 'https://picsum.photos/400/600?random=coffee1',
+            image: desk,
             title: '今日份的咖啡时光',
-            authorAvatar: 'https://via.placeholder.com/100',
+            authorAvatar: '',
             authorName: '咖啡爱好者',
             cofit: 42,
           },
           {
             id: 's-p-2',
             type: 'poster',
-            image: 'https://picsum.photos/400/500?random=coffee2',
+            image: desk,
             title: '手冲咖啡的艺术',
-            authorAvatar: 'https://via.placeholder.com/100',
+            authorAvatar: '',
             authorName: '咖啡师',
             cofit: 38,
           }
@@ -45,9 +48,9 @@ export function mockSearchContent(keyword: string): Promise<WaterfallItem[]> {
           {
             id: 's-p-3',
             type: 'poster',
-            image: 'https://picsum.photos/400/550?random=book1',
+            image: desk,
             title: '周末阅读时光',
-            authorAvatar: 'https://via.placeholder.com/100',
+            authorAvatar: '',
             authorName: '书虫',
             cofit: 35,
           }
@@ -59,9 +62,9 @@ export function mockSearchContent(keyword: string): Promise<WaterfallItem[]> {
           {
             id: 's-p-4',
             type: 'poster',
-            image: 'https://picsum.photos/400/600?random=music1',
+            image: lane,
             title: '今日歌单分享',
-            authorAvatar: 'https://via.placeholder.com/100',
+            authorAvatar: '',
             authorName: '音乐人',
             cofit: 56,
           }
@@ -74,18 +77,18 @@ export function mockSearchContent(keyword: string): Promise<WaterfallItem[]> {
           {
             id: 's-p-5',
             type: 'poster',
-            image: 'https://picsum.photos/400/600?random=general1',
+            image: river,
             title: '城市漫步记录',
-            authorAvatar: 'https://via.placeholder.com/100',
+            authorAvatar: '',
             authorName: '城市探索者',
             cofit: 28,
           },
           {
             id: 's-p-6',
             type: 'poster',
-            image: 'https://picsum.photos/400/500?random=general2',
+            image: lane,
             title: '生活的美好瞬间',
-            authorAvatar: 'https://via.placeholder.com/100',
+            authorAvatar: '',
             authorName: '摄影师',
             cofit: 31,
           }

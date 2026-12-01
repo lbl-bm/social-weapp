@@ -1,6 +1,7 @@
 import React, { PropsWithChildren, useEffect } from 'react'
 import Taro from '@tarojs/taro'
 import './app.scss'
+import { USE_MOCK } from './config/featureFlags'
 import { Provider } from 'react-redux'
 import { store } from './store'
 import { useAppSelector } from './store/hooks'
@@ -24,7 +25,7 @@ function AuthChecker({ children }: { children: React.ReactElement }) {
       }
 
       // 发现页允许未登录访问
-      if (!isLoggedIn && !currentRoute.includes('discover')) {
+      if (!USE_MOCK && !isLoggedIn && !currentRoute.includes('discover')) {
         Taro.redirectTo({
           url: '/pages/login/index'
         })

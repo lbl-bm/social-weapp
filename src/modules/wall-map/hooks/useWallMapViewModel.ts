@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { fetchMapBubbles, fetchMapDetail, uploadUserLocation, reportViewport } from '../services/WallMapService'
 import type { MapBubble, MapDetail, ClusterItem, BubbleRenderItem } from '../types'
+import { USE_MOCK } from '@/config/featureFlags'
 import { useAppSelector } from '@/store/hooks'
 import { createCofit } from '@/modules/profile/services/TodolistService'
 
@@ -52,6 +53,12 @@ export default function useWallMapViewModel() {
   const [center, setCenter] = useState<{ lat: number; lng: number } | undefined>(undefined)
 
   const resolveLocation = useCallback(async () => {
+    if (USE_MOCK) {
+      setCenter({ lat: 29.55, lng: 106.57 })
+      setLocationGranted(true)
+      setLocationError(null)
+      return
+    }
     try {
       const res = await Taro.getLocation({ type: 'gcj02' })
       setCenter({ lat: res.latitude, lng: res.longitude })
@@ -73,6 +80,7 @@ export default function useWallMapViewModel() {
   }, [])
 
   const checkLocationPermission = useCallback(async () => {
+    if (USE_MOCK) return resolveLocation()
     try {
       const setting = await Taro.getSetting()
       const granted = !!setting.authSetting?.['scope.userLocation']
@@ -115,7 +123,7 @@ export default function useWallMapViewModel() {
 
   const handleCofit = useCallback(async (id: string) => {
     if (!id) return
-    if (!isLoggedIn) {
+    if (!isLoggedIn && !USE_MOCK) {
       Taro.reLaunch({ url: '/pages/login/index' })
       return
     }
@@ -267,29 +275,25 @@ export default function useWallMapViewModel() {
     setZoom(next)
   }, [zoom])
 
+  const selectedId = useRef<string>()
   const openDrawer = useCallback(async (item: MapBubble) => {
-    // 先设置状态，避免事件冒泡问题
-    setTimeout(() => {
-      setDrawerOpen(true)
-      setDrawerState('half')
-    }, 0)
-    
-    // 先显示基础信息
-    setDrawerData({
-      id: item.id,
-      bubbleType: (item as any).type || 'user',
-      title: (item as any).nickname || (item as any).name || '加载中...',
-      subtitle: '',
-      distance: (item as any).distance,
-      stats: {},
-      actions: [],
-    } as MapDetail)
+    selectedId.current = item.id
+    setDrawerOpen(true)
+    setDrawerState('half')
+    setDrawerData(item.type === 'user' ? {
+      id: item.id, bubbleType: 'user', nickname: item.nickname,
+      moodText: item.mood, distanceText: item.distanceText, content: '', gallery: [], timeText: '', locationText: '',
+    } : {
+      id: item.id, bubbleType: 'topic', topicName: item.topicName,
+      description: '', posters: item.posterCount, comments: [],
+    })
 
     try {
       // 异步加载详细信息
       const detail = await fetchMapDetail(item)
-      setDrawerData(detail)
+      if (selectedId.current === item.id) setDrawerData(detail)
     } catch (error) {
+      if (selectedId.current !== item.id) return
       console.error('Failed to load map detail:', error)
       Taro.showToast({ 
         title: '加载详情失败', 
@@ -300,6 +304,7 @@ export default function useWallMapViewModel() {
   }, [])
 
   const closeDrawer = useCallback(() => {
+    selectedId.current = undefined
     setDrawerOpen(false)
     setDrawerData(undefined)
   }, [])

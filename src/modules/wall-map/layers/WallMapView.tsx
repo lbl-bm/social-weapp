@@ -1,3 +1,4 @@
+import { USE_MOCK } from '@/config/featureFlags'
 import React from 'react'
 import { View, MovableArea, MovableView, Text } from '@tarojs/components'
 import useWallMapViewModel from '../hooks/useWallMapViewModel'
@@ -87,7 +88,6 @@ export default function WallMapView() {
           onScale={(e) => handleScale((e.detail as any).scale)}
           style={{ width: `${contentSize.width}px`, height: `${contentSize.height}px` }}
           disabled={drawerOpen}
-          catchMove={drawerOpen}
         >
           <View className="grid-layer" />
 
@@ -100,7 +100,7 @@ export default function WallMapView() {
 
           {/* 低端机提示或交互说明 */}
           <View className="hint">
-            <Text>拖动平移，双指缩放；坐标为模糊并含随机微偏移</Text>
+            <Text>{USE_MOCK ? '拖动地图，点开街坊的手记' : '拖动平移，双指缩放；坐标为模糊并含随机微偏移'}</Text>
           </View>
 
         </MovableView>

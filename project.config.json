@@ -2,7 +2,7 @@
   "miniprogramRoot": "dist/",
   "projectname": "heartWall-weapp",
   "description": "Taro React 微信小程序",
-  "appid": "wxdac0ca3a1cbde481",
+  "appid": "touristappid",
   "compilerType": "miniprogram",
   "setting": {
     "urlCheck": false,

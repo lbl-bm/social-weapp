@@ -58,6 +58,7 @@ export async function fetchMapDetail(bubble: MapBubble): Promise<MapDetail> {
   try {
     const resp = await get<MapDetail>('/v1/map/detail', { id: bubble.id })
     if (resp && resp.id) return resp
+    throw new Error('地图详情缺少条目标识')
   } catch (e) {
     // mock fallback
     if (USE_MOCK) {

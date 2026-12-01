@@ -11,7 +11,7 @@ export default defineConfig({
     828: 1.81 / 2,
   },
   sourceRoot: 'src',
-  outputRoot: 'dist',
+  outputRoot: process.env.TARO_ENV === 'h5' ? 'dist-h5' : 'dist',
   // 框架与插件配置
   plugins: ['@tarojs/plugin-framework-react'],
   framework: 'react',
@@ -92,7 +92,7 @@ export default defineConfig({
   },
   // H5 端构建配置（可用于本地浏览器调试）
   h5: {
-    publicPath: '/',
+    publicPath: process.env.PUBLIC_PATH || '/',
     staticDirectory: 'static',
     esnextModules: ['taro-ui'],
     postcss: {

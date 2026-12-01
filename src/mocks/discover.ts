@@ -1,3 +1,4 @@
+import lane from '@/assets/journal/lane.jpg'
 import type { DiscoverResponse, FeedItem } from '@/modules/discover/types'
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -21,7 +22,7 @@ function generateMockFeedItems(): FeedItem[] {
           : i % 3 === 2
             ? '分享一些生活中的小确幸。有时候是热门的观点，有时候是想要讨论的问题。'
             : `这是第 ${i} 条动态内容，记录一下今天的心情`,
-      images: i % 5 === 0 ? ['https://via.placeholder.com/400'] : undefined,
+      images: i % 5 === 0 ? [lane] : undefined,
       tags: [{ id: `tag-${i}`, name: i % 2 === 0 ? '生活分享' : '日常记录' }],
       counters: {
         likes: 5 + i,

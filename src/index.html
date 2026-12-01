@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f7ef">
+  <title>心墙 · 街区手记</title>
+  <style>html,body{height:100%;margin:0;background:#e9e8e2}#app{position:relative;max-width:480px;height:100%;margin:auto;background:#faf8f1}</style>
+  <script>
+    function resizeJournal() {
+      var width = Math.min(document.documentElement.clientWidth, 480);
+      document.documentElement.style.fontSize = width * 40 / 750 + 'px';
+    }
+    resizeJournal();
+    window.addEventListener('resize', resizeJournal);
+  </script>
+</head>
+<body><div id="app"></div></body>
+</html>

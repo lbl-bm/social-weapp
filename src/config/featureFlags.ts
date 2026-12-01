@@ -1,5 +1,4 @@
 import Taro from '@tarojs/taro'
-import { NODE_ENV } from './env'
 
 const processEnv: any =
   typeof globalThis === 'undefined' ? undefined : (globalThis as any).process?.env
@@ -28,4 +27,4 @@ function readEnvFlag(key: string): boolean | undefined {
 }
 
 export const USE_MOCK: boolean =
-  readStorageFlag('USE_MOCK') ?? readEnvFlag('USE_MOCK') ?? (NODE_ENV !== 'production')
+  readStorageFlag('USE_MOCK') ?? readEnvFlag('USE_MOCK') ?? true

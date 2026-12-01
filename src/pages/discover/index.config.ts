@@ -1,5 +1,7 @@
-// 发现页页面配置：启用页面级下拉刷新与触底距离
 export default definePageConfig({
+  navigationBarTitleText: '心墙',
+  navigationBarBackgroundColor: '#faf8f1',
+  backgroundColor: '#faf8f1',
   enablePullDownRefresh: true,
   onReachBottomDistance: 50,
   backgroundTextStyle: 'dark'

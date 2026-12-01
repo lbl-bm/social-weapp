@@ -1,3 +1,6 @@
+import river from '@/assets/journal/river.jpg'
+import lane from '@/assets/journal/lane.jpg'
+import desk from '@/assets/journal/desk.jpg'
 import type { CampaignDetail, CampaignSummary } from '@/services/campaign'
 
 const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -10,7 +13,7 @@ export async function mockFetchCampaignSummaries(seed = 0): Promise<CampaignSumm
       type: 'campaign',
       title: '城市心墙打卡月',
       description: '参与城市心墙打卡，上传照片即可获得额外曝光与徽章奖励。',
-      banner: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900',
+      banner: river,
       tag: '官方活动',
       ctaText: '立即参与',
       heat: 3200 + seed,
@@ -23,7 +26,7 @@ export async function mockFetchCampaignSummaries(seed = 0): Promise<CampaignSumm
       type: 'campaign',
       title: '心墙故事征集',
       description: '分享你的心墙故事，通过审核即可登上首页推荐。',
-      banner: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900',
+      banner: desk,
       tag: '征集',
       ctaText: '提交故事',
       heat: 2100 + seed,
@@ -36,7 +39,7 @@ export async function mockFetchCampaignSummaries(seed = 0): Promise<CampaignSumm
       type: 'campaign',
       title: '心墙公益共建',
       description: '与公益组织合作，共建温暖心墙，作品将捐赠至社区展览。',
-      banner: 'https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=900',
+      banner: lane,
       tag: '公益',
       ctaText: '报名参与',
       heat: 1800 + seed,

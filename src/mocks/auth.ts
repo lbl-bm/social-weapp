@@ -8,7 +8,7 @@ export async function mockLoginWithWechat(params: LoginParams): Promise<LoginRes
   const mockUserInfo: UserInfo = {
     id: 'user_' + Date.now(),
     nickname: params.userInfo?.nickName || '微信用户',
-    avatar: params.userInfo?.avatarUrl || 'https://picsum.photos/200/200?random=1',
+    avatar: params.userInfo?.avatarUrl || '',
     gender: 'other',
     bio: '这个人很懒，什么都没有留下',
     interests: [],

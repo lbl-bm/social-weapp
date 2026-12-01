@@ -8,3 +8,7 @@ declare const definePageConfig: (config: Record<string, any>) => any
 declare module '@tarojs/cli' {
   export function defineConfig(config: any): any
 }
+declare module '*.jpg' {
+  const path: string
+  export default path
+}
