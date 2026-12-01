@@ -8,7 +8,8 @@
     "build:weapp": "taro build --type weapp",
     "dev:h5": "taro build --type h5 --watch",
     "build:h5": "taro build --type h5",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "test": "node --test tests/wall-tokens.test.cjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.0",
@@ -34,13 +35,13 @@
     "@types/node": "^24.10.0",
     "@types/react": "^18.2.22",
     "@types/react-dom": "^18.2.7",
+    "ajv": "8.20.0",
     "babel-preset-taro": "^3.6.20",
     "core-js": "^3.47.0",
     "react-refresh": "^0.18.0",
     "sass": "^1.69.0",
     "typescript": "^5.2.2",
     "webpack": "5.103.0",
-    "webpack-cli": "^6.0.1",
-    "ajv": "8.20.0"
+    "webpack-cli": "^6.0.1"
   }
 }

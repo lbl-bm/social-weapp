@@ -1,51 +1,42 @@
-// 设计令牌 - 精简版
-
-// 颜色系统
-// 背景色
+// Neutral surfaces and controls shared by the wall, map and profile.
 $color-bg: #ffffff;
-$color-bg-muted: #f2f2f7;
-$color-bg-secondary: #f2f2f7;
-
-// 文字颜色
-$color-text: #111111;
-$color-text-secondary: #8a8a8e;
-$color-text-tertiary: #aeaeb2;
-$color-text-muted: #8e8e93;
-$color-text-placeholder: #cccccc;
-
-// 主题色
-$color-primary: #000000;
-$color-primary-light: #333333;
-$color-primary-dark: #000000;
-
-// 按钮颜色
-$color-button-primary: #000000;
-$color-button-secondary: #f2f2f7;
-$color-button-disabled: #f2f2f7;
-
-// 边框颜色
-$color-border: #e5e5ea;
-$color-border-light: #eeeeee;
-$color-border-muted: #f2f2f7;
-
-// 功能色
-$color-success: #17bf63;
-$color-warning: #faad14;
-$color-error: #f91880;
-$color-info: #1da1f2;
-
-// 社交特定颜色
-$color-like: #f91880;
-$color-retweet: #17bf63;
-$color-comment: #1da1f2;
-$color-share: #657786;
-
-// 通知类型标识色
-$color-notification-follow: #1da1f2;
-$color-notification-like: #f91880;
-$color-notification-comment: #7f5af0;
-$color-notification-bookmark: #f7b955;
-$color-notification-share: #17bf63;
+$color-bg-muted: #f7f7f7;
+$color-bg-secondary: #ededed;
+$color-text: #181818;
+$color-text-secondary: #616161;
+$color-text-tertiary: #737373;
+$color-text-muted: $color-text-secondary;
+$color-text-placeholder: #787878;
+$color-primary: $color-text;
+$color-primary-light: #393939;
+$color-primary-dark: #101010;
+$color-button-primary: $color-text;
+$color-button-secondary: $color-bg-secondary;
+$color-button-disabled: #dedede;
+$color-border: #dedede;
+$color-border-light: #ececec;
+$color-border-muted: $color-bg-muted;
+$color-success: $color-text;
+$color-warning: $color-text-secondary;
+$color-error: $color-text;
+$color-info: $color-text-secondary;
+$color-like: $color-text;
+$color-retweet: $color-text;
+$color-comment: $color-text-secondary;
+$color-share: $color-text-secondary;
+$color-notification-follow: $color-text;
+$color-notification-like: $color-text;
+$color-notification-comment: $color-text-secondary;
+$color-notification-bookmark: $color-text;
+$color-notification-share: $color-text-secondary;
+$wall-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+$wall-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+$wall-ease: cubic-bezier(.22, .85, .3, 1);
+$wall-press: 110ms;
+$wall-glide: 230ms;
+$wall-hairline: 1PX;
+$wall-art-height: 242px;
+$wall-tab-height: 76px;
 
 // 字体系统
 $font-size-xs: 20px;

@@ -1,3 +1,5 @@
+import Wall from '@/modules/heartwall/Wall'
+import { USE_MOCK } from '@/config/featureFlags'
 // Profile 页面：页面装配 ViewModel 与 View，并使用统一布局包装
 import React from 'react'
 import { View } from '@tarojs/components'
@@ -33,4 +35,6 @@ function ProfilePage() {
   )
 }
 
-export default withLayout(ProfilePage)
+const RemotePage = withLayout(ProfilePage)
+
+export default function Page() { return USE_MOCK ? <Wall page="profile" /> : <RemotePage /> }

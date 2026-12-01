@@ -1,3 +1,5 @@
+import Wall from '@/modules/heartwall/Wall'
+import { USE_MOCK } from '@/config/featureFlags'
 import React from 'react'
 import { View } from '@tarojs/components'
 import { withLayout } from '../layouts'
@@ -31,4 +33,6 @@ function WallMapPage() {
   )
 }
 
-export default withLayout(WallMapPage, { type: 'base' })
+const RemotePage = withLayout(WallMapPage, { type: 'base' })
+
+export default function Page() { return USE_MOCK ? <Wall page="map" /> : <RemotePage /> }

@@ -1,6 +1,6 @@
-import river from '@/assets/journal/river.jpg'
-import lane from '@/assets/journal/lane.jpg'
-import desk from '@/assets/journal/desk.jpg'
+import river from '@/assets/wall/ripple.svg'
+import lane from '@/assets/wall/fold.svg'
+import desk from '@/assets/wall/fold.svg'
 /**
  * 搜索Mock数据
  */

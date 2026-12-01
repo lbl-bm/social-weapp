@@ -1,4 +1,4 @@
-import lane from '@/assets/journal/lane.jpg'
+import lane from '@/assets/wall/fold.svg'
 import type { DiscoverResponse, FeedItem } from '@/modules/discover/types'
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))

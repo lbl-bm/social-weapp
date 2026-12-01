@@ -5,11 +5,11 @@ import { DiscoverView, useDiscoverViewModel } from '../../modules/discover'
 import BaseLayout from '../layouts/BaseLayout'
 import Taro, { usePullDownRefresh, useReachBottom } from '@tarojs/taro'
 import { USE_MOCK } from '@/config/featureFlags'
-import Journal from '@/modules/journal/Journal'
+import Wall from '@/modules/heartwall/Wall'
 import TopFixedBar from '@/components/TopFixedBar'
 
 export default function DiscoverPage() {
-  return USE_MOCK ? <Journal /> : <RemoteDiscover />
+  return USE_MOCK ? <Wall /> : <RemoteDiscover />
 }
 
 function RemoteDiscover() {

@@ -1,44 +1,122 @@
 import React, { useState } from 'react'
 import Taro, { useRouter } from '@tarojs/taro'
-import { Button, Image, Text, Textarea, View } from '@tarojs/components'
-import { entries } from '@/modules/journal/entries'
-import { addReply, readReplies, readSaved, toggleSaved } from '@/modules/journal/storage'
-import '@/modules/journal/journal.scss'
+import { Button, Text, Textarea, View } from '@tarojs/components'
+import { Avatar, Icon, PostBody } from '@/modules/heartwall/components'
+import {
+  allPosts,
+  addReply,
+  readReplies,
+  readFlags,
+  toggleFlag,
+} from '@/modules/heartwall/storage'
+import '@/modules/heartwall/wall.scss'
 
-export default function JournalPost() {
+export default function WallDetail() {
   const id = useRouter().params.id || ''
-  const entry = entries.find((item) => item.id === id)
-  const [saved, setSaved] = useState(() => readSaved().includes(id))
+  const post = allPosts().find((item) => item.id === id)
+  const [saved, setSaved] = useState(() => readFlags('saved').includes(id))
   const [replies, setReplies] = useState(() => readReplies(id))
   const [draft, setDraft] = useState('')
-  if (!entry) return <View className="j-page j-empty"><Text>找不到这篇手记</Text><Button className="j-inline" onClick={() => Taro.reLaunch({ url: '/pages/discover/index' })}>返回发现</Button></View>
-
+  const back = () => {
+    if (Taro.getCurrentPages().length > 1) Taro.navigateBack()
+    else Taro.reLaunch({ url: '/pages/discover/index' })
+  }
+  if (!post)
+    return (
+      <View className="hw hw-empty">
+        <Text>这条动态已下架</Text>
+        <Button className="hw-primary" onClick={back}>
+          返回心墙
+        </Button>
+      </View>
+    )
   function save() {
-    try { setSaved(toggleSaved(id).includes(id)) }
-    catch { Taro.showToast({ title: '无法保存，请重试', icon: 'none' }) }
+    try {
+      setSaved(toggleFlag('saved', id).includes(id))
+    } catch {
+      Taro.showToast({ title: '收藏未保存', icon: 'none' })
+    }
   }
   function submit() {
-    const text = draft.trim()
-    if (!text) return
-    try { setReplies(addReply(id, text)); setDraft('') }
-    catch { Taro.showToast({ title: '留言未保存，请重试', icon: 'none' }) }
+    if (!draft.trim()) return
+    try {
+      setReplies(addReply(id, draft.trim()))
+      setDraft('')
+    } catch {
+      Taro.showToast({ title: '评论未保存，请重试', icon: 'none' })
+    }
   }
-
-  return <View className="j-page j-article">
-    <View className="j-top"><Button className="j-back" onClick={() => {
-      if (Taro.getCurrentPages().length > 1) Taro.navigateBack()
-      else Taro.reLaunch({ url: '/pages/discover/index' })
-    }}>←　发现</Button><Text className="j-kicker">FIELD NOTES</Text></View>
-    <View className="j-story-head"><Text className="j-kicker">{entry.category}　/　{entry.place}</Text><Text className="j-story-title">{entry.title}</Text>
-      <View className="j-byline"><Text>{entry.author}　·　{entry.time}</Text><Button className={'j-bookmark' + (saved ? ' on' : '')} onClick={save}>{saved ? '已收藏' : '收藏'}</Button></View>
+  return (
+    <View className="hw hw-detail">
+      <View className="hw-head">
+        <Button className="hw-back" onClick={back}>
+          <Icon name="back" />
+          心墙
+        </Button>
+        <Button
+          className={'hw-action' + (saved ? ' active' : '')}
+          aria-pressed={saved}
+          onClick={save}
+        >
+          <Icon name="save" />
+          {saved ? '已收藏' : '收藏'}
+        </Button>
+      </View>
+      <View className="hw-detail-post">
+        <View className="hw-meta">
+          <Avatar name={post.author} />
+          <Text className="hw-author">{post.author}</Text>
+          <Text className="hw-time">{post.time}</Text>
+          <Text className="hw-kind">{post.kind}</Text>
+        </View>
+        <PostBody post={post} />
+      </View>
+      <View className="hw-comments">
+        <View className="hw-heading">
+          <Text className="hw-subtitle">评论</Text>
+          <Text className="hw-count">
+            {post.replies.length + replies.length}
+          </Text>
+        </View>
+        {[
+          ...post.replies.map((text, i) => ({
+            id: 'seed-' + i,
+            text,
+            author: ['空行', '留白'][i % 2],
+          })),
+          ...replies.map((reply) => ({ ...reply, author: '我' })),
+        ].map((reply) => (
+          <View key={reply.id} className="hw-comment">
+            <Avatar name={reply.author} />
+            <View>
+              <Text className="hw-author">{reply.author}</Text>
+              <Text className="hw-comment-text">{reply.text}</Text>
+            </View>
+          </View>
+        ))}
+        {!post.replies.length && !replies.length && (
+          <Text className="hw-muted">还没有评论</Text>
+        )}
+        <View className="hw-composer">
+          <Textarea
+            className="hw-textarea"
+            maxlength={240}
+            placeholder="写条评论…"
+            value={draft}
+            onInput={(e) => setDraft(e.detail.value)}
+          />
+          <View className="hw-row">
+            <Text className="hw-muted">仅保存到此设备</Text>
+            <Button
+              className="hw-primary"
+              disabled={!draft.trim()}
+              onClick={submit}
+            >
+              发送
+            </Button>
+          </View>
+        </View>
+      </View>
     </View>
-    <Image className="j-detail-photo" src={entry.image} mode="aspectFill" aria-label={entry.alt} />
-    <View className="j-story-body">{entry.body.map((part) => <Text key={part}>{part}</Text>)}</View>
-    <View className="j-discussion"><Text className="j-section-title">街坊留言 <Text className="j-meta">{replies.length + 1}</Text></Text>
-      <View className="j-reply"><Text className="j-meta">方糖</Text><Text>{entry.conversation}</Text></View>
-      {replies.map((reply) => <View key={reply.id} className="j-reply"><Text className="j-meta">我</Text><Text>{reply.text}</Text></View>)}
-      <Textarea className="j-comment-input" maxlength={240} value={draft} onInput={(e) => setDraft(e.detail.value)} placeholder="写下你的街区见闻…" />
-      <View className="j-submit-row"><Text className="j-hint">留言仅保存在此设备</Text><Button className="j-submit" disabled={!draft.trim()} onClick={submit}>留言</Button></View>
-    </View>
-  </View>
+  )
 }

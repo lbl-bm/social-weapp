@@ -1,4 +1,7 @@
-import { entries } from '@/modules/journal/entries'
+import { seeded } from '@/modules/heartwall/posts'
+import fold from '@/assets/wall/fold.svg'
+import ripple from '@/assets/wall/ripple.svg'
+const entries = seeded.slice(0, 3)
 import type { BackdropBlock, MapBubble, MapDetail, UploadedLocation } from '@/modules/wall-map/types'
 
 type DelayOptions = { min?: number; max?: number }
@@ -23,11 +26,11 @@ export async function mockFetchMapBubbles(params: {
   const spots: MapBubble[] = entries.map((entry, index) => ({
     id: entry.id, type: 'user',
     x: Math.round(width * positions[index][0]), y: Math.round(height * positions[index][1]),
-    nickname: entry.author, mood: entry.title, distanceText: entry.place,
+    nickname: entry.author, mood: entry.title, distanceText: entry.kind,
   }))
   return [...spots, {
     id: 'weekend-route', type: 'topic', x: Math.round(width * 0.94), y: Math.round(height * 0.5),
-    topicName: '周末散步路线', activeCount: 3, posterCount: entries.length,
+    topicName: '今日心情', activeCount: 3, posterCount: entries.length,
   }]
 }
 
@@ -37,14 +40,14 @@ export async function mockFetchMapDetail(bubble: MapBubble): Promise<MapDetail> 
     const entry = entries.find((item) => item.id === bubble.id) || entries[0]
     return {
       id: bubble.id, bubbleType: 'user', nickname: entry.author, moodText: entry.title,
-      content: entry.body[0], gallery: [entry.image], timeText: entry.time,
-      locationText: entry.place, distanceText: '街区手记', cofit: 3,
+      content: entry.body, gallery: entry.art ? [entry.art === 'fold' ? fold : ripple] : [], timeText: entry.time,
+      locationText: entry.kind, distanceText: '心墙', cofit: 3,
     }
   }
   return {
     id: bubble.id, bubbleType: 'topic', topicName: bubble.topicName,
-    description: '从南岸步道沿河走到青禾巷，在木棉书屋歇脚。', posters: entries.length, cofit: 0,
-    comments: entries.map((entry) => ({ id: entry.id, nickname: entry.author, text: entry.conversation, timeText: entry.time })),
+    description: '附近的人分享了墙纸、待办和心情。', posters: entries.length, cofit: 0,
+    comments: entries.map((entry) => ({ id: entry.id, nickname: entry.author, text: entry.replies[0] || entry.title, timeText: entry.time })),
   }
 }
 

@@ -1,6 +1,6 @@
-import river from '@/assets/journal/river.jpg'
-import lane from '@/assets/journal/lane.jpg'
-import desk from '@/assets/journal/desk.jpg'
+import river from '@/assets/wall/ripple.svg'
+import lane from '@/assets/wall/fold.svg'
+import desk from '@/assets/wall/fold.svg'
 import type { CampaignDetail, CampaignSummary } from '@/services/campaign'
 
 const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms))

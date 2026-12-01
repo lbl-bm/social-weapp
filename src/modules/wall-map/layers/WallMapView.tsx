@@ -100,7 +100,7 @@ export default function WallMapView() {
 
           {/* 低端机提示或交互说明 */}
           <View className="hint">
-            <Text>{USE_MOCK ? '拖动地图，点开街坊的手记' : '拖动平移，双指缩放；坐标为模糊并含随机微偏移'}</Text>
+            <Text>{USE_MOCK ? '拖动地图，点开附近的动态' : '拖动平移，双指缩放；坐标为模糊并含随机微偏移'}</Text>
           </View>
 
         </MovableView>
